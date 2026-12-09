@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Browse the library
+    url: https://slidewright.vercel.app
+    about: See every theme with its six previews.
