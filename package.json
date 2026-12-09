@@ -1,0 +1,23 @@
+{
+  "name": "slidewright",
+  "version": "2.1.0",
+  "description": "200 slide design prompts for ChatGPT and Claude, each with six example slides.",
+  "author": "Arush Giri (https://github.com/404rush)",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/404rush/slidewright.git"
+  },
+  "homepage": "https://slidewright.vercel.app",
+  "keywords": ["prompts", "slides", "presentation", "chatgpt", "claude", "design", "themes"],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/check.mjs && node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && npx --yes serve dist -l 3000"
+  }
+}
