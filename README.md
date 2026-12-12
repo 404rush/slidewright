@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://slidewright.vercel.app"><b>Browse the library</b></a> &nbsp;·&nbsp;
+  <a href="https://slidewright-woad.vercel.app/"><b>Browse the library</b></a> &nbsp;·&nbsp;
   <a href="./prompts/INFO.md">Index on GitHub</a> &nbsp;·&nbsp;
   <a href="./CONTRIBUTING.md">Contribute a theme</a> &nbsp;·&nbsp;
   <a href="./CHANGELOG.md">Changelog</a>
@@ -42,7 +42,7 @@ Every theme comes with six example slides, so you can see what a prompt produces
 
 ## How to use it
 
-1. Find a theme on [the website](https://slidewright.vercel.app) or in [`prompts/INFO.md`](./prompts/INFO.md). Search by name, font or use, and filter by category or light and dark.
+1. Find a theme on [the website](https://slidewright-woad.vercel.app/) or in [`prompts/INFO.md`](./prompts/INFO.md). Search by name, font or use, and filter by category or light and dark.
 2. Copy its prompt. On the site there is a copy button; on GitHub, open the theme's `PROMPT.md`.
 3. Paste it into ChatGPT, Claude or another AI chat. The model asks what your presentation is about, then builds every slide in that design.
 
