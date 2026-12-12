@@ -10,6 +10,23 @@ function toast(msg) {
   t.textContent = msg; t.classList.add('on');
   clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1600);
 }
+// light and dark mode: light by default, the visitor's choice is remembered
+const modeBtn = $('.mode-toggle');
+function setMode(dark, save) {
+  const root = document.documentElement;
+  if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+  const meta = $('meta[name="theme-color"]');
+  if (meta) meta.content = dark ? '#15161a' : '#f4f2ec';
+  if (modeBtn) {
+    const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    modeBtn.setAttribute('aria-label', label);
+    modeBtn.title = label;
+  }
+  if (save) { try { localStorage.setItem('slidewright-mode', dark ? 'dark' : 'light'); } catch {} }
+}
+setMode(document.documentElement.dataset.theme === 'dark', false);
+if (modeBtn) modeBtn.addEventListener('click', () => setMode(document.documentElement.dataset.theme !== 'dark', true));
+
 async function copy(text, msg) {
   try { await navigator.clipboard.writeText(text); toast(msg); }
   catch { toast('Copy failed. Select the text and copy it by hand.'); }
