@@ -2,6 +2,12 @@
 
 The detailed, theme-by-theme history is in [docs/CHANGES.md](./docs/CHANGES.md).
 
+## 2.2.0 · December 2026
+
+- Website: a light and dark mode toggle in the header. The site opens in light mode, and the browser remembers the visitor's choice.
+- Tested the prompts in ChatGPT, Claude and Gemini.
+- Fixed old website links in `package.json`, the issue template and the build script.
+
 ## 2.1.0 · December 2026
 
 - Added 14 style themes, taking the library to 200: Isotype, Paperback, Hard Bop, Sumi, Braun, Skeuo, System, Receipt, Zellige, Ankara, Stained Glass, Wood Type, Tarot and Madhubani.
