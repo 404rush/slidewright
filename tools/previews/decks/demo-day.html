@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#fff;font-family:'Poppins';color:#111}.lb{position:absolute;left:110px;top:44px;font-size:12px;color:#9B9B9B;letter-spacing:.35em;text-transform:uppercase}.u{display:inline-block;border-bottom:8px solid #FF6B00;padding-bottom:4px;line-height:1}.big{font-weight:800;letter-spacing:-.04em;line-height:1}.s{font-size:44px;font-weight:600;line-height:1.15}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Company","Problem","Traction","Chart","Team","The ask"],
+"desc":"An accelerator pitch built for a three-minute clock: one idea per slide set huge, hard left alignment against a wide margin, and a thick orange bar under the single key word or figure.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#F4F4F4","border":"#E5E5E5","accent":"#FF6B00","soft":"#FFE3CF","onAccent":"#111111","heading":"#111111","body":"#111111","muted":"#767676"},
+"series":["#111111","#FF6B00"],"roles":[["Poppins","everything"]]}</script>
+<script>
+const L=t=>`<div class="lb">${t}</div>`;
+render([
+`${L('Company')}<div class="big" style="${P(104,200)}font-size:150px"><span class="u">Fernly</span></div><div class="s" style="${P(110,420,900)}">Houseplants that come with a gardener in your phone.</div>`,
+`${L('Problem')}<div class="big" style="${P(104,170)}font-size:150px"><span class="u">62%</span></div><div class="s" style="${P(110,390,1000)}">of new houseplants die in the first year.</div>`,
+`${L('Traction')}<div class="big" style="${P(104,170)}font-size:140px"><span class="u">41,000</span></div><div class="s" style="${P(110,390,1000)}">paying subscribers, up 3x since March.</div>`,
+`${L('Growth')}<div class="s" style="${P(110,110,1000)}">Revenue doubles every five months.</div><div style="${P(110,260,1000,320)}display:flex;align-items:flex-end;gap:30px">${[20,28,40,55,80,118,170,240].map((h,i)=>`<div style="width:90px;height:${h*1.25}px;background:${i==7?'#FF6B00':'#111'}"></div>`).join('')}</div>`,
+`${L('Team')}<div class="s" style="${P(110,200,1050)}font-size:50px">Ex-<span class="u">Kew Gardens</span> botanist and the engineer who built Ocado's app.</div>`,
+`${L('The ask')}<div class="big" style="${P(104,170)}font-size:150px"><span class="u">$2M</span></div><div class="s" style="${P(110,390,1000)}">seed to reach 200,000 homes.</div><div style="${P(110,560)}font-size:18px;color:#767676">maya@fernly.example</div>`
+]);
+</script></body></html>

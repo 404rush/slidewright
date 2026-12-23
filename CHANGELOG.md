@@ -7,6 +7,7 @@ The detailed, theme-by-theme history is in [docs/CHANGES.md](./docs/CHANGES.md).
 - Website: a light and dark mode toggle in the header. The site opens in light mode, and the browser remembers the visitor's choice.
 - Tested the prompts in ChatGPT, Claude and Gemini.
 - Fixed old website links in `package.json`, the issue template and the build script.
+- Added the preview renderer: `tools/previews/` holds the HTML deck behind each theme's previews and a script that renders them. Contributors can now fix previews or make them for a new theme. `npm run check` makes sure that every theme has a deck.
 
 ## 2.1.0 · December 2026
 

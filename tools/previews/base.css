@@ -1,0 +1,4 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-synthesis:none;-webkit-font-smoothing:antialiased}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;margin:0 0 20px 0}
+.tnum{font-variant-numeric:tabular-nums}

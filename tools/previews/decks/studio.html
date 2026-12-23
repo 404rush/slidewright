@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#D9D9D5;font-family:'Funnel Sans';color:#111}
+.fd{font-family:'Funnel Display';letter-spacing:-.04em;line-height:.88;white-space:nowrap}
+.meta{position:absolute;font-size:11px;color:#47453F;line-height:1.4}
+.u{color:#2B2BFF}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover (cropped name)","Statement and items","Section crop","Case slide","Chart","Closing"],
+"desc":"Contemporary design-studio modernism on concrete grey: headlines so large they crop off the edge, a strict 12-column grid with empty columns left empty, tiny meta text in all four corners and one ultramarine accent per slide.",
+"mode":"Light","palette":{"bg":"#D9D9D5","surface":"#CACAC5","border":"#111111","accent":"#2B2BFF","soft":"#D0D0FA","onAccent":"#FFFFFF","heading":"#111111","body":"#111111","muted":"#47453F"},
+"series":["#111111","#2B2BFF","#8A8882"],"roles":[["Funnel Display","oversized headlines and numbers"],["Funnel Sans","body and corner meta"]]}</script>
+<script>
+const col=n=>48+n*((1280-96-11*24)/12+24);const cw=k=>k*((1280-96-11*24)/12)+(k-1)*24;
+const meta=(sec,n)=>`<div class="meta" style="${P(48,28)}">Atelier Nord</div><div class="meta" style="${P(col(6),28)}">HF-0217 · Halden Ferries identity</div><div class="meta" style="${P(48,676)}">${sec} · 2027</div><div class="meta" style="${P(1180,676)}">${n}</div>`;
+render([
+`${meta('Cover','01')}<div class="fd" style="${P(36,170)}font-size:260px;font-weight:800">Halden Fer</div><div class="fd" style="${P(36,400)}font-size:260px;font-weight:800">ries<span class="u">.</span></div><div style="${P(col(8),470,cw(4))}font-size:17px;line-height:1.5">A new identity for a ferry line that carries 2.1 million people a year across the fjord. <span class="u">Review</span> with the board, 18 February.</div>`,
+`${meta('Brief','02')}<div class="fd" style="${P(48,120,cw(8))}font-size:64px;font-weight:600;white-space:normal;line-height:1">Passengers could not tell which boat went where, so we made the route the identity.</div><div style="${P(col(8),130,cw(4))}">${[['01','Each route has one colour, used on hulls, tickets and signs.'],['02','Departure boards list the route before the time.'],['03','The logo is the fjord crossing, drawn as a single line.']].map(r=>`<div style="border-top:1px solid #111;padding:14px 0 30px;font-size:16px;line-height:1.5"><div class="meta" style="position:static;margin-bottom:6px">${r[0]}</div>${r[1]}</div>`).join('')}</div>`,
+`${meta('Section 02','05')}<div class="fd" style="${P(-30,200)}font-size:340px;font-weight:800">Process</div><div style="${P(col(8),600,cw(4))}font-size:15px">Six weeks, 40 interviews, four rounds of sketches</div>`,
+`${meta('Case','08')}<div style="${P(48,90,cw(7),470)}background:#A9A9A4;display:flex;align-items:center;justify-content:center;color:#47453F;font-size:15px">[photo: Route 2 ferry in the new livery]</div><div class="meta" style="${P(48,570)}">Route 2, Halden to Strömstad. Livery applied January 2027.</div><div style="${P(col(8),90,cw(4))}">${[['−38%','wrong-boat boardings, first month',0],['92%','of passengers named their route colour',1],['11','vessels repainted in 9 weeks',0]].map(r=>`<div style="margin-bottom:34px"><div class="fd" style="font-size:96px;font-weight:600" ${r[2]?'class="u"':''}><span ${r[2]?'class="u"':''}>${r[0]}</span></div><div style="font-size:15px;margin-top:6px">${r[1]}</div></div>`).join('')}</div>`,
+`${meta('Results','10')}<div class="fd" style="${P(48,90,cw(9))}font-size:64px;font-weight:600;white-space:normal;line-height:1">Wrong-boat boardings per week</div><svg style="${P(48,250)}" width="${cw(12)}" height="360" font-family="Funnel Sans">${[[0,'Oct',412],[1,'Nov',398],[2,'Dec',405],[3,'Jan',251],[4,'Feb',230]].map(d=>{const x=d[0]*((cw(12)-40)/5)+20,h=d[2]*.7,f=d[0]==3;return `<rect x="${x}" y="${320-h}" width="6" height="${h}" fill="${f?'#2B2BFF':'#111'}"/><text x="${x+14}" y="${330-h}" font-size="15" fill="${f?'#2B2BFF':'#111'}">${d[2]}${f?' · new livery':''}</text><text x="${x}" y="346" font-size="12" fill="#47453F">${d[1]}</text>`}).join('')}<line x1="0" x2="${cw(12)}" y1="320.5" y2="320.5" stroke="#111"/></svg>`,
+`${meta('Close','12')}<div class="fd" style="${P(36,230)}font-size:260px;font-weight:800">Tack<span class="u">.</span></div><div style="${P(col(8),470,cw(4))}font-size:16px;line-height:1.55">Ingrid Holm, creative director<br>ingrid@ateliernord.example<br>Rollout plan in appendix B</div>`
+]);
+</script></body></html>

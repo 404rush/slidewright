@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#0E0E0E;font-family:'Libre Franklin';color:#F4F1EA;font-size:20px;overflow:hidden}.os{font-family:'Oswald';font-weight:700;text-transform:uppercase;line-height:.86}.ab{font-family:'Archivo Black';line-height:.9}.cat{font-family:'Libre Franklin';font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Huge cropped title beside a tinted photo","Words stacked at clashing sizes","Bars as heavy rules, one in blue","Giant figure with an exclamation mark","Line-up set like a back cover","Closing"],
+"desc":"Late-1950s jazz sleeve design in the manner of Reid Miles: huge condensed capitals cropped by the edge of the slide, words stacked at clashing sizes and weights, lower-case asides, exclamation marks, a catalogue number, tinted grainy photographs, and black and white with one accent colour per slide.",
+"mode":"Dark","palette":{"bg":"#0E0E0E","surface":"#F4F1EA","border":"#F4F1EA","accent":"#1F6FB8","soft":"#E8822A","onAccent":"#F4F1EA","heading":"#F4F1EA","body":"#F4F1EA","muted":"#A8A39A"},
+"series":["#1F6FB8","#E8822A","#F4F1EA","#E7C23A"],"roles":[["Oswald","condensed capitals"],["Archivo Black","heavy display"],["Libre Franklin","body and catalogue lines"]]}</script>
+<script>
+const photo=(x,y,w,h,tint,id)=>`<svg style="${P(x,y,w,h)}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><filter id="g${id}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${id}"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter><radialGradient id="l${id}" cx=".62" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient></defs><rect width="${w}" height="${h}" fill="${tint}"/><rect width="${w}" height="${h}" fill="url(#l${id})" style="mix-blend-mode:soft-light"/><path d="M${w*.35} ${h} C${w*.3} ${h*.6} ${w*.42} ${h*.42} ${w*.55} ${h*.4} C${w*.62} ${h*.22} ${w*.78} ${h*.24} ${w*.76} ${h*.42} C${w*.74} ${h*.55} ${w*.66} ${h*.6} ${w*.7} ${h*.72} L${w*.86} ${h} Z" fill="#000" opacity=".7"/><path d="M${w*.2} ${h*.78} L${w*.62} ${h*.52} L${w*.66} ${h*.58} L${w*.26} ${h*.86}Z M${w*.12} ${h*.72} q${w*.04} ${h*.08} ${w*.1} ${h*.12} l-${w*.08} ${h*.06}z" fill="#000" opacity=".75"/><rect width="${w}" height="${h}" filter="url(#g${id})"/></svg>`;
+render([
+`${photo(780,0,500,720,'#1F6FB8',1)}<div class="cat" style="${P(60,40)}">LP 4127 · Stereo · The Harbour Room</div>
+<div class="os" style="${P(40,140)}font-size:330px;letter-spacing:-.01em">LATE</div><div class="os" style="${P(40,420)}font-size:330px;color:#1F6FB8;letter-spacing:-.01em;mix-blend-mode:normal">SET</div>
+<div style="${P(470,610,300)}font-size:22px;line-height:1.3">the spring season,<br>thursdays from 10 pm</div>`,
+{bg:'#F4F1EA',h:`<div class="cat" style="${P(60,40)}color:#0E0E0E">What changes this year</div>
+<div class="ab" style="${P(60,110)}font-size:180px;color:#0E0E0E">thirty</div><div class="os" style="${P(60,290)}font-size:240px;color:#E8822A">NIGHTS</div><div style="${P(640,190,500)}font-size:44px;font-style:italic;color:#0E0E0E;font-weight:700">of live jazz!</div>
+<div style="${P(60,560,700)}font-size:22px;color:#0E0E0E;line-height:1.4">Up from twelve. A resident trio on Thursdays, guest leaders every Friday and Saturday.</div>
+${photo(860,470,420,250,'#E8822A',2)}`},
+`<div class="cat" style="${P(60,40)}">Tickets sold per month, 2026</div>
+<div class="os" style="${P(60,80)}font-size:110px">The room<br>is full</div>
+${[['Jan',310],['Feb',360],['Mar',420],['Apr',540],['May',610]].map((b,i)=>`<div class="os" style="${P(560,150+i*100)}font-size:44px;line-height:1">${b[0]}</div><div style="${P(680,158+i*100,b[1]*0.72,34)}background:${i==4?'#1F6FB8':'#F4F1EA'}"></div><div class="ab" style="${P(696+b[1]*.72,154+i*100)}font-size:36px;color:${i==4?'#1F6FB8':'#F4F1EA'}">${b[1]}</div>`).join('')}`,
+{bg:'#E7C23A',h:`<div class="cat" style="${P(60,40)}color:#0E0E0E">Bar takings on music nights</div>
+<div class="ab" style="${P(40,130)}font-size:400px;color:#0E0E0E;letter-spacing:-.04em">+42%</div>
+<div style="${P(60,580,700)}font-size:26px;color:#0E0E0E">compared with the same nights without a band!</div>`},
+`<div class="cat" style="${P(60,40)}">The line-up</div>
+<div style="${P(60,90,560)}">${[['Ada Mensah','tenor sax, leader'],['Rui Takeda','piano'],['Lola Brandt','bass'],['Sam Okoro','drums'],['Guest leaders','every Friday and Saturday']].map((m,i)=>`<div style="border-top:2px solid #F4F1EA;padding:12px 0 14px"><div class="os" style="font-size:52px;line-height:1;${i==0?'color:#1F6FB8':''}">${m[0]}</div><div style="font-size:19px;color:#A8A39A;margin-top:6px">${m[1]}</div></div>`).join('')}</div>
+${photo(700,90,520,560,'#3A6E4E',3)}`,
+`${photo(0,0,1280,720,'#1F6FB8',4)}<div style="${P(0,0,1280,720)}background:rgba(14,14,14,.45)"></div>
+<div class="os" style="${P(60,180)}font-size:250px">SEE YOU</div><div class="ab" style="${P(70,430)}font-size:96px;color:#E7C23A">thursday!</div>
+<div class="cat" style="${P(60,640)}">bookings@harbourroom.example</div>`
+]);
+</script></body></html>

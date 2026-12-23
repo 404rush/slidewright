@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#F1E6D0;font-family:'Archivo';color:#141414;font-size:19px}.cut{font-family:'Anton';text-transform:uppercase;line-height:1;display:inline-block}.cut span{display:inline-block}.cr{font-family:'Archivo Narrow';text-transform:uppercase;letter-spacing:.14em;font-weight:600}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Title on hand-cut paper shapes","Credits on bars of different lengths","Budget as cut-paper bars","Big number in a spiral","Synopsis in three cut panels","Closing title card"],
+"desc":"Mid-century film title design in the manner of Saul Bass: flat shapes that look cut from paper with scissors, slightly uneven hand-cut capitals, one hot colour with black on cream, credits set in small spaced capitals on bars, and a single symbolic image per slide.",
+"mode":"Light","palette":{"bg":"#F1E6D0","surface":"#EE5A24","border":"#141414","accent":"#EE5A24","soft":"#F4C542","onAccent":"#141414","heading":"#141414","body":"#141414","muted":"#5A5048"},
+"series":["#EE5A24","#141414","#F4C542","#8A8178"],"roles":[["Anton","hand-cut titles"],["Archivo Narrow","credits and labels"],["Archivo","body"]]}</script>
+<script>
+let sd=11;const r=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};
+const cutpoly=(x,y,w,h,f,j=6)=>`<polygon points="${x+r()*j},${y+r()*j} ${x+w-r()*j},${y+r()*j} ${x+w-r()*j},${y+h-r()*j} ${x+r()*j},${y+h-r()*j}" fill="${f}"/>`;
+const cut=(t,size,c='#141414')=>`<span class="cut" style="font-size:${size}px;color:${c}">${[...t].map(ch=>ch===' '?'<span style="width:.3em"></span>':`<span style="transform:rotate(${((r()-.5)*7).toFixed(1)}deg) translateY(${((r()-.5)*size*.06).toFixed(1)}px)">${ch}</span>`).join('')}</span>`;
+const S=(x,y,w,h,i)=>`<svg style="${P(x,y,w,h)}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${i}</svg>`;
+render([
+{bg:'#EE5A24',h:`${S(0,0,1280,720,`${cutpoly(640,0,90,720,'#141414',10)}${cutpoly(760,120,420,70,'#141414')}${cutpoly(820,230,360,40,'#141414')}${cutpoly(700,520,520,120,'#141414')}<path d="M960 300 q60 -20 100 40 q-40 70 -110 40 z" fill="#F1E6D0"/><circle cx="1010" cy="420" r="26" fill="#F4C542"/>`)}
+<div style="${P(80,230,560)}">${cut('Low',150,'#141414')}<br>${cut('Tide',150,'#F1E6D0')}</div>
+<div class="cr" style="${P(80,560,520)}font-size:16px;color:#141414">A feature in development · Investor screening 2027</div>`},
+`<div class="cr" style="${P(80,70)}font-size:16px;color:#EE5A24">The team</div>
+${[['Director','Maren Holt',760],['Writer','Joss Acheri',560],['Producer','Ilse Varga',880],['Cinematographer','Tomas Reyes',620],['Music','Ada Lind',460]].map((d,i)=>`${S(0,130+i*104,d[2]+80,80,cutpoly(0,4,d[2]+76,72,i==2?'#EE5A24':'#141414',5))}<div class="cr" style="${P(80,144+i*104)}font-size:14px;color:${i==2?'#141414':'#F4C542'}">${d[0]}</div><div style="${P(80,164+i*104)}font-family:'Anton';font-size:28px;letter-spacing:.04em;text-transform:uppercase;color:#F1E6D0">${d[1]}</div>`).join('')}
+${S(1000,140,220,440,`<path d="M110 10 L200 200 L150 200 L210 430 L10 430 L70 200 L20 200 Z" fill="#141414"/><circle cx="110" cy="120" r="22" fill="#EE5A24"/>`)}`,
+`<div style="${P(80,60)}">${cut('Where the money goes',58)}</div>
+<div class="cr" style="${P(80,140)}font-size:15px;color:#5A5048">Budget of $4.8M, by department</div>
+${S(80,200,1120,440,(()=>{const d=[['Cast',1.4],['Crew',1.1],['Locations',0.8],['Post',0.9],['Music',0.3],['Contingency',0.3]];let g='';d.forEach((b,i)=>{const w=b[1]*560;g+=cutpoly(220,i*70,w,48,i==0?'#EE5A24':'#141414',5)+`<text x="0" y="${i*70+33}" font-family="Archivo Narrow" font-weight="600" letter-spacing="2" font-size="18" fill="#141414">${b[0].toUpperCase()}</text><text x="${236+w}" y="${i*70+34}" font-family="Anton" font-size="26" fill="#141414">$${b[1]}M</text>`});return g})())}`,
+{bg:'#141414',h:`${S(0,0,1280,720,(()=>{let g='';for(let i=0;i<9;i++){const R=40+i*46;g+=`<path d="M${640-R} 360 A${R} ${R} 0 0 1 ${640+R} 360" fill="none" stroke="${i%2?'#EE5A24':'#F1E6D0'}" stroke-width="16" transform="rotate(${i*24} 640 360)"/>`;}return g})())}
+<div style="${P(390,290,500,140)}background:#141414"></div>
+<div style="${P(390,282,500)}text-align:center">${cut('31 days',110,'#F4C542')}</div>
+<div class="cr" style="${P(390,410,500)}text-align:center;font-size:16px;color:#F1E6D0">of shooting, all on one stretch of coast</div>`},
+`<div style="${P(80,60)}">${cut('The story',58)}</div>
+${[['A harbour pilot','loses her licence the week the port is sold.','#EE5A24'],['Her brother','buys the last boat in the fleet with money he cannot explain.','#141414'],['One tide','strands them both on the sandbar with the buyer.','#F4C542']].map((p,i)=>`${S(80+i*380,180,340,400,cutpoly(0,0,340,400,p[2],8)+(i==0?`<circle cx="250" cy="90" r="50" fill="#141414"/>`:i==1?`<path d="M40 90 H300 L270 150 H70 Z" fill="#EE5A24"/>`:`<path d="M20 120 q80 -60 160 0 t160 0" fill="none" stroke="#141414" stroke-width="14"/>`))}<div style="${P(110+i*380,370,280)}font-family:'Anton';font-size:30px;text-transform:uppercase;color:${i==1?'#F1E6D0':'#141414'}">${p[0]}</div><div style="${P(110+i*380,420,280)}font-size:21px;line-height:1.4;color:${i==1?'#F1E6D0':'#141414'}">${p[1]}</div>`).join('')}`,
+{bg:'#EE5A24',h:`${S(0,0,1280,720,`${cutpoly(0,300,1280,120,'#141414',8)}${cutpoly(180,200,40,320,'#141414',4)}${cutpoly(1060,200,40,320,'#141414',4)}`)}
+<div style="${P(0,316,1280)}text-align:center">${cut('Thank you',84,'#F1E6D0')}</div>
+<div class="cr" style="${P(0,470,1280)}text-align:center;font-size:16px;color:#141414">lowtide@holtfilms.example</div>`}
+]);
+</script></body></html>

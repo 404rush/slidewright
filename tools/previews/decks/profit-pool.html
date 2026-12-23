@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{font-family:'Be Vietnam Pro';color:#3F4E47;background:#fff}
+h1,h2{font-weight:700;color:#12372A;letter-spacing:-0.01em}
+.n{font-size:10px;color:#616D67;line-height:1.5}
+.ft{position:absolute;left:56px;bottom:24px;font-size:10px;color:#616D67}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover (profit pool)","Revenue map","The shift","Player positions","Where margin moves","Implications"],
+"desc":"An industry-economics deck built on variable-width charts. Column width is revenue, height is margin, so the area shows where profit really sits along the value chain, and gold marks only the client.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#F2F6F4","border":"#DADFDC","accent":"#C4952B","soft":"#F5EAD2","onAccent":"#12372A","heading":"#12372A","body":"#3F4E47","muted":"#616D67"},
+"series":["#12372A","#2E6B50","#437F62","#95C2AA","#CFE3D7"],"roles":[["Be Vietnam Pro","headings, body and figures"]]}</script>
+<script>
+const R=['#12372A','#2E6B50','#437F62','#95C2AA','#CFE3D7'],TX=['#fff','#fff','#fff','#12372A','#12372A'];
+const S=[['Cells',22,9],['Pack assembly',14,6],['Vehicle assembly',38,4,1],['Retail and finance',16,14],['After-sales',10,22]];
+function pool(w,h){let x=0,g='';const Y=v=>h-30-v*(h-80)/25;S.forEach(([n,r,m,c],i)=>{const W=w*r/100;g+=`<rect x="${x}" y="${Y(m)}" width="${W-2}" height="${h-30-Y(m)}" fill="${R[i]}" ${c?'stroke="#C4952B" stroke-width="3"':''}/><text x="${x+W/2}" y="${Y(m)-24}" text-anchor="middle" font-size="13" font-weight="700" fill="${c?'#8A6516':'#12372A'}">${n}</text><text x="${x+W/2}" y="${Y(m)-8}" text-anchor="middle" font-size="12" fill="#3F4E47">${m}% margin</text><text x="${x+W/2}" y="${h-10}" text-anchor="middle" font-size="11" fill="#616D67">${r}% of revenue</text>`;x+=W});
+ return `<svg width="${w}" height="${h}" font-family="Be Vietnam Pro">${g}<line x1="0" x2="${w}" y1="${h-30}" y2="${h-30}" stroke="#12372A"/></svg>`}
+const ft=n=>`<div class="ft">Voltra Mobility · Preliminary · ${n}</div>`;
+render([
+`<h1 style="${P(56,50,1100)}font-size:38px;line-height:1.15">Where does profit sit in India's electric two-wheeler value chain?</h1><div style="${P(56,150)}">${pool(1168,440)}</div>
+<div style="${P(56,630)}font-size:14px">Voltra Mobility · Board strategy session · December 2026</div>`,
+`<h2 style="${P(56,50,1100)}font-size:32px">Vehicle assembly is the biggest revenue pool at 38% of $7.9B</h2>
+<div style="${P(56,170,1168)}display:flex;height:120px">${S.map(([n,r,m,c],i)=>`<div style="width:${r}%;background:${R[i]};color:${TX[i]};padding:14px;font-size:14px;${c?'outline:3px solid #C4952B;outline-offset:-3px':''};border-right:2px solid #fff"><b>${n}</b><div style="font-size:26px;font-weight:700;margin-top:8px">$${(7.9*r/100).toFixed(1)}B</div></div>`).join('')}</div>
+<div style="${P(56,340,1100)}font-size:17px;line-height:1.6">Revenue is concentrated where the volume is: every scooter passes through assembly, so assembly books the largest share even at thin margins.</div>
+<div class="n" style="${P(56,600)}">Note: industry revenue 2026E, $7.9B. Source: SIAM, company filings, team analysis</div>${ft(2)}`,
+`<h2 style="${P(56,50,1100)}font-size:32px">Half the industry's profit sits downstream of the factory gate</h2>
+<svg style="${P(56,150)}" width="1168" height="380" font-family="Be Vietnam Pro">${(()=>{const rev=[22,14,38,16,10],pro=[23,10,17,26,24];let g='',x1=120,x2=120;const W=1000;
+rev.forEach((r,i)=>{const w1=W*r/100,w2=W*pro[i]/100;g+=`<rect x="${x1}" y="40" width="${w1-2}" height="70" fill="${R[i]}" ${i==2?'stroke="#C4952B" stroke-width="3"':''}/><text x="${x1+w1/2}" y="81" text-anchor="middle" fill="${TX[i]}" font-size="15" font-weight="700">${r}%</text>`;
+g+=`<rect x="${x2}" y="270" width="${w2-2}" height="70" fill="${R[i]}" ${i==2?'stroke="#C4952B" stroke-width="3"':''}/><text x="${x2+w2/2}" y="311" text-anchor="middle" fill="${TX[i]}" font-size="15" font-weight="700">${pro[i]}%</text>`;
+g+=`<line x1="${x1+w1}" y1="112" x2="${x2+w2}" y2="268" stroke="#616D67" stroke-width="1"/>`;g+=`<text x="${x1+w1/2}" y="28" text-anchor="middle" font-size="12" fill="${i==2?'#8A6516':'#3F4E47'}" font-weight="${i==2?700:400}">${S[i][0]}</text>`;x1+=w1;x2+=w2});
+return g+`<text x="0" y="81" font-size="15" font-weight="700" fill="#12372A">Revenue</text><text x="0" y="311" font-size="15" font-weight="700" fill="#12372A">Profit</text>`})()}</svg>
+<div class="n" style="${P(56,600)}">Note: both bars sum to 100%; slanted lines join matching stage boundaries. Source: company filings, interviews, team analysis</div>${ft(4)}`,
+`<h2 style="${P(56,50,1100)}font-size:32px">Voltra leads premium scooters but is absent from three-wheelers</h2>
+<div style="${P(56,140,1168)}display:flex;height:430px;gap:3px">${[['Mass scooters · 45%',45,[['Voltra',12,1],['Player A',31],['Player B',24],['Player C',18],['Others',15]]],['Premium scooters · 25%',25,[['Voltra',34,1],['Player A',22],['Player B',19],['Player C',8],['Others',17]]],['Motorcycles · 18%',18,[['Player A',8],['Player B',41],['Player C',29],['Others',22]]],['Three-wheelers · 12%',12,[['Player B',14],['Player C',38],['Others',48]]]].map(([n,w,ps])=>`<div style="width:${w}%;display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;font-weight:700;color:#12372A;height:22px">${n}</div>${ps.map((p,i)=>`<div style="flex:${p[1]};background:${p[2]?'#C4952B':R[Math.min(i,4)]};color:${p[2]?'#12372A':TX[Math.min(i,4)]};font-size:12px;padding:6px 8px;${p[2]?'font-weight:700':''}">${p[0]} ${p[1]}%</div>`).join('')}</div>`).join('')}</div>
+<div class="n" style="${P(56,600)}">Note: column width is segment share of 2026 unit sales; blocks are player share within segment. Source: Vahan registrations, Jan to Oct 2026</div>${ft(5)}`,
+`<h2 style="${P(56,50,1100)}font-size:32px">Margins rise at both ends of the chain while assembly stays flat</h2>
+<div style="${P(56,150)}">${line({w:1000,h:400,labels:['2022','2023','2024','2025','2026E'],series:[{data:[12,15,18,20,22],color:'#437F62',name:'After-sales'},{data:[9,11,12,13,14],color:'#2E6B50',name:'Retail and finance'},{data:[11,9,8,9,9],color:'#12372A',name:'Cells'},{data:[5,4,4,4,4],color:'#C4952B',width:3,name:'Vehicle assembly'}],min:0,max:25,grid:'#ECEFED',font:'Be Vietnam Pro',lab:'#616D67',pr:170,yfmt:v=>Math.round(v)+'%'})}</div>
+<div class="n" style="${P(56,600)}">Note: operating margin by stage. Source: company filings, team analysis</div>${ft(6)}`,
+`<h2 style="${P(56,50,1100)}font-size:32px">Three moves take Voltra toward the profit, each tied to a stage</h2>
+${[['Retail and finance','#2E6B50','Launch captive financing for premium buyers, aiming at 30% attach within two years'],['After-sales','#437F62','Sell the battery health plan through Voltra service centres'],['Cells','#12372A','Take a minority stake in a cell supplier to lock 2028 pricing']].map((m,i)=>`<div style="${P(56,150+i*140,1168)}display:flex;gap:28px;border-top:1px solid #DADFDC;padding-top:22px"><div style="width:16px;height:60px;background:${m[1]}"></div><div style="width:260px;font-size:20px;font-weight:700;color:#12372A">${m[0]}</div><div style="flex:1;font-size:19px;line-height:1.45">${m[2]}</div></div>`).join('')}${ft(8)}`
+]);
+</script></body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{font-family:'Epilogue';color:#14201C;background:#FFFFFF}
+.m{font-family:'Azeret Mono'} h1,h2{font-weight:800;letter-spacing:-0.02em}
+.k{font-family:'Azeret Mono';font-size:12px;color:#5F6B65;letter-spacing:.05em}
+.pg{position:absolute;right:56px;bottom:26px;font-family:'Azeret Mono';font-size:11px;color:#5F6B65}
+.st{display:flex;position:absolute}.st div{flex:1}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover","Problem","Cost curve","Impact","Measurement","The ask"],
+"desc":"A climate-tech pitch where every claim is measured in tonnes and dollars per tonne. Warming stripes open the deck, the abatement cost curve is the signature slide, and green marks only avoided emissions.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#14201C","border":"#D9DCD6","accent":"#18794F","soft":"#DCEFE5","onAccent":"#FFFFFF","heading":"#14201C","body":"#3E4A45","muted":"#5F6B65"},
+"series":["#18794F","#B83D18","#C9CFCC","#14201C"],"roles":[["Epilogue","heading and body"],["Azeret Mono","figures and units"]]}</script>
+<script>
+const pal=['#08306B','#2171B5','#6BAED6','#C6DBEF','#F7F7F7','#FEE0D2','#FC9272','#EF3B2C','#CB181D','#67000D'];
+function stripes(n,x,y,w,h){let s=7,out='';for(let i=0;i<n;i++){s=(s*9301+49297)%233280;let v=Math.round(i/(n-1)*7.6+(s/233280-.5)*3.2+.6);v=Math.max(0,Math.min(9,v));out+=`<div style="background:${pal[v]}"></div>`}return `<div class="st" style="${P(x,y,w,h)}">${out}</div>`}
+function curve(){const L=[['Waste heat',-38,.9],['Kiln efficiency',-12,.7],['Kilnway LC3',-18,2.6,1],['Alt. fuels',9,1.1],['Solar captive',24,1.0],['H2 kiln',95,.6],['CCS',140,1.4]];
+ L.sort((a,b)=>a[1]-b[1]);let x=60,g='';const Z=330,k=1.6;L.forEach(([n,c,w,o])=>{const W=w*120,H=Math.abs(c)*k,y=c>=0?Z-H:Z;g+=`<rect x="${x}" y="${y}" width="${W-3}" height="${H}" fill="${o?'#18794F':'#C9CFCC'}"/>`;
+ g+=`<text x="${x+3}" y="${c>=0?y-22:y+H+18}" font-size="${o?15:11}" font-weight="${o?800:400}" fill="${o?'#18794F':'#3E4A45'}" font-family="${o?'Epilogue':'Azeret Mono'}">${n}</text><text x="${x+3}" y="${c>=0?y-7:y+H+33}" font-size="11" fill="#5F6B65">${c<0?'−':''}$${Math.abs(c)}/t · ${w} Mt</text>`;x+=W});
+ return `<svg width="1170" height="440" font-family="Azeret Mono"><line x1="40" y1="330" x2="1160" y2="330" stroke="#14201C" stroke-width="1.5"/><text x="30" y="334" text-anchor="end" font-size="11" fill="#5F6B65">0</text><text x="30" y="${330-100*1.6+4}" text-anchor="end" font-size="11" fill="#5F6B65">100</text><line x1="40" y1="${330-160}" x2="1160" y2="${330-160}" stroke="#E4E7E2"/>${g}<text x="40" y="12" font-size="11" fill="#5F6B65">$/tCO2e</text><text x="1160" y="430" text-anchor="end" font-size="11" fill="#5F6B65">Abatement potential, MtCO2e per year (bar width)</text></svg>`}
+render([
+{bg:'#14201C',h:`${stripes(60,0,0,1280,240)}<div class="k" style="${P(64,300)}color:#A9B6B0">KILNWAY · SERIES A · DECEMBER 2026</div>
+<h1 style="${P(64,330,900)}font-size:72px;line-height:1.02;color:#F7F6F1">Low-clinker cement that removes 1.2 million tonnes a year</h1>
+<div style="${P(64,560,800)}font-size:17px;color:#A9B6B0">Calcined clay replaces a third of the clinker in every bag, at <span class="m" style="color:#F7F6F1">−$18/t</span> abatement cost.</div><div class="pg" style="color:#A9B6B0">01</div>`},
+`${stripes(60,0,0,1280,12)}<div class="k" style="${P(64,56)}">02 · PROBLEM</div><h2 style="${P(64,84,1000)}font-size:42px;line-height:1.1">Cement makes 7% of India's emissions, and clinker is most of it</h2>
+<div style="${P(64,280)}"><div class="m" style="font-size:120px;color:#B83D18;font-weight:500;letter-spacing:-0.04em;line-height:1">0.86<span style="font-size:36px"> tCO2e</span></div><div style="font-size:18px;color:#3E4A45;margin-top:12px">per tonne of ordinary Portland cement, the industry baseline</div></div>
+<div style="${P(820,300,380)}font-size:17px;line-height:1.55;color:#3E4A45;border-left:1px solid #14201C;padding-left:26px">India will build more cement capacity this decade than Europe has today. Every plant built on the old recipe locks in its baseline for 40 years.<div class="m" style="font-size:11px;color:#5F6B65;margin-top:14px">Source: GCCA India 2025; CEA</div></div><div class="pg">02</div>`,
+`${stripes(60,0,0,1280,12)}<div class="k" style="${P(64,56)}">05 · ABATEMENT COST CURVE, CEMENT SECTOR, INDIA</div><h2 style="${P(64,84,1100)}font-size:40px;line-height:1.1">Ours is the cheapest lever that scales past 2 MtCO2e</h2><div style="${P(56,190)}">${curve()}</div>
+<div class="m" style="${P(64,660)}font-size:11px;color:#5F6B65">All figures tCO2e unless stated · Source: Kilnway analysis of sector MAC data, 2026</div><div class="pg">05</div>`,
+{bg:'#14201C',h:`${stripes(60,0,0,1280,12)}<div class="k" style="${P(64,70)}color:#A9B6B0">06 · FIRST COMMERCIAL PLANT, 2027</div>
+<div class="m" style="${P(64,140)}font-size:150px;color:#F7F6F1;letter-spacing:-0.05em;line-height:1">43,300<span style="font-size:44px"> tCO2e/yr</span></div>
+<div style="${P(68,330)}font-size:20px;color:#A9B6B0">The yearly emissions of 9,400 petrol cars, at 4.6 tCO2e per car per year</div>
+<div style="${P(64,470,1150)}display:flex;gap:90px;border-top:1px solid #33433D;padding-top:26px">${[['Baseline','0.86 t/t','OPC cement'],['Kilnway LC3','0.52 t/t','third-party LCA'],['Output','127,000 t','cement per year at 85%']].map(x=>`<div><div class="k" style="color:#A9B6B0">${x[0]}</div><div class="m" style="font-size:34px;color:#F7F6F1;margin-top:8px">${x[1]}</div><div style="font-size:14px;color:#A9B6B0;margin-top:4px">${x[2]}</div></div>`).join('')}</div><div class="pg" style="color:#A9B6B0">06</div>`},
+`${stripes(60,0,0,1280,12)}<div class="k" style="${P(64,56)}">07 · MEASUREMENT, REPORTING AND VERIFICATION</div><h2 style="${P(64,84,1000)}font-size:40px;line-height:1.1">Every tonne is counted at the kiln and checked by a third party</h2>
+${[['Measure','Clinker factor logged per batch from the kiln control system'],['Report','Monthly tCO2e statement against the 0.86 t/t baseline'],['Verify','Annual audit by an accredited verifier under ISO 14064-3']].map((s,i)=>`<div style="${P(64,290+i*110,1100)}display:flex;gap:40px;border-top:1px solid #D9DCD6;padding-top:22px"><div class="m" style="width:60px;font-size:28px;color:#18794F">${i+1}</div><div style="width:200px;font-size:24px;font-weight:800">${s[0]}</div><div style="font-size:18px;color:#3E4A45">${s[1]}</div></div>`).join('')}<div class="pg">07</div>`,
+`${stripes(60,0,0,1280,12)}<div class="k" style="${P(64,56)}">11 · THE ASK</div><div class="m" style="${P(64,110)}font-size:140px;letter-spacing:-0.05em;line-height:1">$14M</div><div style="${P(68,270)}font-size:22px;color:#3E4A45">Series A to build the first commercial line in Rajasthan</div>
+<div style="${P(64,380,700)}">${hbars({w:700,data:[['Plant and calciner',9.2],['Offtake and sales',2.1],['MRV and certification',1.1],['Team, 24 months',1.6]],color:'#C9CFCC',focus:0,fc:'#18794F',font:'Azeret Mono',lab:'#14201C',lw:240,fs:13,valFmt:v=>'$'+v+'M'})}</div>
+<div style="${P(860,400,360)}font-size:17px;line-height:1.6;color:#3E4A45">meera@kilnway.in<br>Kilnway Materials, Jaipur</div><div class="pg">11</div>`
+]);
+</script></body></html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:radial-gradient(ellipse at 20% 10%,#FFFFFF 0%,#E9EDF4 45%,#C9D1DE 100%);font-family:'Exo 2';color:#1B2340;font-size:19px}
+.chrome{font-family:'Rubik Bubbles';background:linear-gradient(180deg,#FFFFFF 0%,#C9D3E3 30%,#59657E 50%,#EEF3FA 54%,#9AA8C2 78%,#FFFFFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #1B2340;line-height:1}
+.mi{font-family:'Michroma';letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:#3E4A6B}
+.candy{position:absolute;border-radius:34px;border:2px solid rgba(255,255,255,.9);box-shadow:inset 0 -14px 30px rgba(0,0,0,.12),0 14px 30px rgba(30,50,90,.18);overflow:hidden}
+.candy:before{content:'';position:absolute;left:8%;right:8%;top:6px;height:38%;border-radius:30px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0))}
+.pill{position:absolute;border-radius:999px;background:linear-gradient(180deg,#7FE0FF 0%,#1BA6E0 55%,#0B78B8 100%);border:2px solid #0A5C8E;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(11,120,184,.35);overflow:hidden}
+.pill:before{content:'';position:absolute;left:10%;right:10%;top:3px;height:45%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.1))}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Chrome bubble title with stars and a lens flare","Stats on translucent candy plastic","Bars as glossy candy capsules","Steps as glossy aqua buttons","Quote in a soap bubble","Closing"],
+"desc":"Y2K as it looked around 1998 to 2004: liquid chrome bubble lettering with a dark outline, translucent candy plastic in Bondi blue, grape, strawberry and tangerine like the iMac G3, glossy aqua pill buttons, chrome sparkles and lens flares on a silver ground, with techno labels.",
+"mode":"Light","palette":{"bg":"#E9EDF4","surface":"#5FC4E0","border":"#1B2340","accent":"#1BA6E0","soft":"#FF6FB5","onAccent":"#FFFFFF","heading":"#1B2340","body":"#1B2340","muted":"#3E4A6B"},
+"series":["#1BA6E0","#8A5CF6","#FF6FB5","#FF9F1C","#7CD34B"],"roles":[["Rubik Bubbles","chrome titles"],["Michroma","techno labels"],["Exo 2","body"]]}</script>
+<script>
+const S=(x,y,w,h,i)=>`<svg style="${P(x,y,w,h)}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${i}</svg>`;
+const star=(x,y,s,id)=>S(x-s,y-s,s*2,s*2,`<defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#9AA8C2"/><stop offset=".55" stop-color="#4A5672"/><stop offset="1" stop-color="#E8EEF7"/></linearGradient></defs><path d="M${s} 0 Q${s*1.12} ${s*.88} ${s*2} ${s} Q${s*1.12} ${s*1.12} ${s} ${s*2} Q${s*.88} ${s*1.12} 0 ${s} Q${s*.88} ${s*.88} ${s} 0Z" fill="url(#${id})" stroke="#1B2340" stroke-width="1.5"/>`);
+const flare=(x,y)=>`<div style="${P(x-90,y-90,180,180)}background:radial-gradient(circle,rgba(255,255,255,1) 0%,rgba(190,235,255,.7) 18%,rgba(255,255,255,0) 60%)"></div><div style="${P(x-160,y-2,320,4)}background:linear-gradient(90deg,transparent,#fff,transparent)"></div><div style="${P(x+120,y+70,34,34)}border-radius:50%;background:rgba(140,200,255,.35)"></div><div style="${P(x+170,y+110,18,18)}border-radius:50%;background:rgba(255,150,220,.35)"></div>`;
+const candy=(x,y,w,h,c)=>`<div class="candy" style="${P(x,y,w,h)}background:linear-gradient(160deg,${c}CC,${c}88)"></div>`;
+render([
+`${flare(1020,150)}${star(150,120,34,'s1')}${star(1120,560,26,'s2')}${star(1060,420,16,'s3')}
+<div class="mi" style="${P(120,180)}">[ online ] · 14.07.2027</div>
+<div class="chrome" style="${P(110,220)}font-size:150px">PIXELCAMP</div>
+<div style="${P(120,420,640)}font-size:24px;font-weight:500">A summer coding camp for 11 to 14 year olds</div>
+<div class="pill" style="${P(120,500,330,64)}font-size:20px">Join from 14 July</div>`,
+`<div class="chrome" style="${P(80,60)}font-size:64px">Last summer</div>
+${[['186','campers','#1BA6E0'],['94%','would come back','#8A5CF6'],['31','games shipped','#FF6FB5']].map((d,i)=>`${candy(80+i*385,200,345,360,d[2])}<div style="${P(80+i*385,280,345)}text-align:center;font-family:'Rubik Bubbles';font-size:110px;color:#fff;-webkit-text-stroke:2px #1B2340">${d[0]}</div><div class="mi" style="${P(80+i*385,440,345)}text-align:center;color:#1B2340;font-size:15px">${d[1]}</div>`).join('')}
+${star(1180,130,22,'s4')}`,
+`<div class="chrome" style="${P(80,60)}font-size:56px">Sign-ups by track</div>
+<div class="mi" style="${P(84,140)}">campers per track · summer 2026</div>
+${[['Games',57,'#1BA6E0'],['Robots',49,'#8A5CF6'],['Web',44,'#FF6FB5'],['Music',36,'#FF9F1C']].map((b,i)=>{const h=b[1]*6.2,x=150+i*250,y=600-h;return `${candy(x,y,140,h,b[2])}<div style="${P(x,y-50,140)}text-align:center;font-family:'Rubik Bubbles';font-size:36px;color:#1B2340">${b[1]}</div><div class="mi" style="${P(x-20,616,180)}text-align:center;color:#1B2340">${b[0]}</div>`}).join('')}`,
+`<div class="chrome" style="${P(80,60)}font-size:56px">How a week works</div>
+${['Pick a track','Build every morning','Play-test after lunch','Show it on Friday'].map((t,i)=>`<div class="pill" style="${P(120+i*20,190+i*110,90,90)}font-family:'Rubik Bubbles';font-size:44px;font-weight:400">${i+1}</div><div style="${P(240+i*20,212+i*110,600)}font-size:30px;font-weight:600">${t}</div>`).join('')}
+${flare(1060,240)}${star(1040,520,40,'s5')}`,
+`${S(390,110,500,500,`<defs><radialGradient id="bub" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#DFF6FF" stop-opacity=".55"/><stop offset=".8" stop-color="#9AD9F5" stop-opacity=".35"/><stop offset="1" stop-color="#FF9BD2" stop-opacity=".55"/></radialGradient></defs><circle cx="250" cy="250" r="240" fill="url(#bub)" stroke="#fff" stroke-width="4"/><ellipse cx="170" cy="120" rx="70" ry="34" fill="#fff" opacity=".9" transform="rotate(-30 170 120)"/>`)}
+<div style="${P(470,260,340)}text-align:center;font-size:30px;font-weight:600;line-height:1.35">“I made a game my little brother actually plays.”</div>
+<div class="mi" style="${P(470,420,340)}text-align:center">Camper, age 12</div>
+${star(250,200,28,'s6')}${star(1030,500,22,'s7')}`,
+`${flare(640,250)}${star(300,180,36,'s8')}${star(980,520,30,'s9')}
+<div class="chrome" style="${P(0,300,1280)}text-align:center;font-size:110px">See you there</div>
+<div class="pill" style="${P(470,470,340,60)}font-size:19px">hi@pixelcamp.example</div>`
+]);
+</script></body></html>

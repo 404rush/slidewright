@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#FCF9F1;font-family:'Cormorant Garamond';color:#2B2B28;font-size:20px;text-align:center}.fr1{position:absolute;inset:24px;border:1px solid #B49A5B}.fr2{position:absolute;inset:30px;border:1px solid #B49A5B}.hd{text-transform:uppercase;letter-spacing:.35em;color:#2B2B28}.gd{color:#B49A5B}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Title with monogram seal","Letter of introduction","Figures in serif","Services","Hairline table","Closing seal"],
+"desc":"Engraved stationery from a private firm: ivory paper, a double gold hairline border, Cormorant Garamond throughout, letterspaced uppercase headers, a circular monogram seal on the opening and closing slides and a small gold wave between header and content.",
+"mode":"Light","palette":{"bg":"#FCF9F1","surface":"#F5EFE1","border":"#D9CDB0","accent":"#B49A5B","soft":"#F0E7D2","onAccent":"#FCF9F1","heading":"#2B2B28","body":"#2B2B28","muted":"#6E6A5E"},
+"series":["#B49A5B","#2B2B28","#D9CDB0"],"roles":[["Cormorant Garamond","everything"]]}</script>
+<script>
+const fr=`<div class="fr1"></div><div class="fr2"></div>`;
+const seal=y=>`<svg style="${P(592,y)}" width="96" height="96"><circle cx="48" cy="48" r="46" fill="none" stroke="#B49A5B"/><circle cx="48" cy="48" r="40" fill="none" stroke="#B49A5B"/><text x="48" y="57" text-anchor="middle" font-family="Cormorant Garamond" font-size="28" fill="#2B2B28">A&amp;H</text></svg>`;
+const wv=y=>`<svg style="${P(605,y)}" width="70" height="12"><path d="M1 6 C10 0 18 0 24 6 S38 12 46 6 S60 0 69 6" fill="none" stroke="#B49A5B"/></svg>`;
+const H=(t,y=90)=>`<div class="hd" style="${P(0,y,1280)}font-size:22px">${t}</div>${wv(y+44)}`;
+render([
+`${fr}${seal(140)}<div class="hd" style="${P(0,280,1280)}font-size:44px">Ashcombe &amp; Hale</div><div class="gd" style="${P(0,350,1280)}font-style:italic;font-size:22px">Private wealth counsel since 1911</div>${wv(400)}<div style="${P(0,440,1280)}">A review for the Whitcombe family · March 2027</div>`,
+`${fr}${H('A note before we begin')}<div style="${P(290,200,700)}font-size:24px;line-height:1.6">It has been our privilege to look after the family's affairs for three generations. This review sets out how the trust has fared in the year past, and what we propose for the years ahead.</div><div class="gd" style="${P(0,460,1280)}font-style:italic">Edward Hale, senior partner</div>`,
+`${fr}${H('The year in figures')}<div style="${P(200,240,880)}display:flex;justify-content:space-around">${[['£48.6m','total assets'],['6.8%','return for the year'],['£1.2m','distributed to beneficiaries']].map(f=>`<div><div style="font-size:52px">${f[0]}</div><div class="hd gd" style="font-size:13px;margin-top:10px">${f[1]}</div></div>`).join('')}</div>`,
+`${fr}${H('Our counsel')}<div style="${P(340,220,600)}">${['Trust administration','Estate and succession planning','Investment stewardship','Philanthropic advice'].map((t,i)=>`<div style="padding:14px 0;${i?'border-top:1px solid #D9CDB0':''};font-size:24px">${t}</div>`).join('')}</div>`,
+`${fr}${H('Allocation')}<div style="${P(340,220,600)}">${[['Equities','52%'],['Bonds','26%'],['Property','14%'],['Cash','8%']].map((r,i)=>`<div style="display:flex;justify-content:space-between;padding:12px 0;${i?'border-top:1px solid #D9CDB0':''};font-size:23px"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>`,
+`${fr}${seal(180)}<div class="hd" style="${P(0,320,1280)}font-size:30px">With our compliments</div>${wv(370)}<div style="${P(0,410,1280)}">14 Bury Street, London</div><div class="gd" style="${P(0,446,1280)}font-style:italic">correspondence@ashcombehale.example</div>`
+]);
+</script></body></html>

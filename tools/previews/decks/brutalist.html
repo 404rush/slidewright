@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#fff;font-family:'Familjen Grotesk';color:#000}
+.k{position:absolute;border:3px solid #000;box-shadow:6px 6px 0 #000}
+h1,h2{font-weight:700;letter-spacing:-0.03em}
+.btn{display:inline-block;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:10px 18px;font-weight:700;font-size:18px;background:#fff}
+td,th{border:3px solid #000}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover","Statement","Comparison table","Chart","How it works","Next step"],
+"desc":"Neo-brutalist web design taken back to its roots. Thick black borders and hard offset shadows frame real interface parts, tables, form fields and checkboxes, and each deck commits to exactly two fill colors.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#FFFFFF","border":"#000000","accent":"#FFD60A","soft":"#FFF3B0","onAccent":"#000000","heading":"#000000","body":"#000000","muted":"#3A3A3A"},
+"series":["#FFD60A","#2756FF","#000000","#FFFFFF"],"roles":[["Familjen Grotesk","headlines, body and numbers"]]}</script>
+<script>
+render([
+`<h1 style="${P(64,70,1100)}font-size:110px;line-height:.95">Doodlebox turns a folder of work into a portfolio site</h1>
+<div class="k" style="${P(64,440,440,150)}background:#FFD60A;padding:22px 24px"><div style="font-size:16px;font-weight:500">Public launch</div><div style="font-size:54px;font-weight:700;margin-top:6px;letter-spacing:-0.02em">2 March 2027</div></div>
+<div class="k" style="${P(550,500)}background:#2756FF;color:#fff;font-size:24px;font-weight:700;padding:18px 28px">Join the waitlist at doodlebox.app</div>`,
+`<div class="k" style="${P(64,90,1150,460)}background:#2756FF;color:#fff;padding:56px"><h2 style="font-size:84px;line-height:1">Illustrators lose a weekend every time they update their site.</h2></div>
+<div style="${P(64,600)}font-size:17px">From 64 interviews with illustrators and photographers, November 2026.</div>`,
+`<h2 style="${P(64,56)}font-size:56px">What you get on day one</h2>
+<table style="${P(64,170,1150)}border-collapse:collapse;font-size:20px;box-shadow:6px 6px 0 #000">${[['','Doodlebox','Site builder','Hand-coded'],['Drag in a folder, get a site','☑','☐','☐'],['Custom domain','☑','☑','☑'],['Image sizes handled for you','☑','☐','☐'],['Price per month','$8','$16','Your weekends']].map((r,i)=>`<tr>${r.map((c,j)=>`<td style="padding:16px 18px;${i==0?'font-weight:700;':''}${j==1?'background:#FFD60A;font-weight:700;':''}${c=='☑'||c=='☐'?'font-size:30px;text-align:center':''}">${c}</td>`).join('')}</tr>`).join('')}</table>`,
+`<h2 style="${P(64,56,1000)}font-size:56px;line-height:1.02">Median time from sign-up to a published site, in minutes</h2>
+<div style="${P(64,230,1150)}">${[['Doodlebox',9,1],['Site builder A',48],['Site builder B',71],['Hand-coded',420]].map(([n,v,f])=>`<div style="display:flex;align-items:center;margin-bottom:30px"><div style="width:230px;font-size:22px;font-weight:${f?700:500}">${n}</div><div style="height:60px;width:${Math.max(70,v/420*820)}px;border:3px solid #000;box-shadow:6px 6px 0 #000;background:${f?'#FFD60A':'#fff'};display:flex;align-items:center;padding-left:14px;font-size:24px;font-weight:700">${v}</div></div>`).join('')}</div>
+<div style="${P(64,640)}font-size:15px">Timed sessions with 64 illustrators and photographers, November 2026.</div>`,
+`<h2 style="${P(64,56)}font-size:56px">Three steps, no settings page</h2>
+<div class="k" style="${P(64,180,700,400)}padding:32px;background:#fff">${['Drop your work folder in the window','Pick one of six layouts','Press publish'].map((s,i)=>`<div style="display:flex;align-items:center;gap:18px;font-size:30px;font-weight:700;padding:18px 0;border-bottom:${i<2?'3px solid #000':'none'}"><span style="width:40px;height:40px;border:3px solid #000;display:inline-flex;align-items:center;justify-content:center;background:${i<2?'#FFD60A':'#fff'};font-size:26px">${i<2?'✓':''}</span>${i+1}. ${s}</div>`).join('')}</div>
+<div style="${P(830,180,380)}"><div style="font-size:18px;font-weight:700">Folder</div><div style="border:3px solid #000;padding:12px 14px;font-size:18px;margin-top:8px;box-shadow:3px 3px 0 #000">~/Work/2026-portfolio</div><div style="font-size:18px;font-weight:700;margin-top:28px">Layout</div>${['Grid','Index','Single column'].map((l,i)=>`<div style="font-size:18px;margin-top:10px"><span style="display:inline-block;width:22px;height:22px;border:3px solid #000;border-radius:50%;vertical-align:-5px;margin-right:10px;background:${i==1?'#2756FF':'#fff'}"></span>${l}</div>`).join('')}</div>`,
+`<div class="k" style="${P(64,110,1150,300)}background:#FFD60A;padding:48px"><h2 style="font-size:72px;line-height:1">Beta opens to 2,000 people on 1 February.</h2></div>
+<div style="${P(64,470)}"><span class="btn" style="background:#2756FF;color:#fff;font-size:24px;padding:16px 26px">Join the waitlist at doodlebox.app</span></div><div style="${P(64,580)}font-size:18px">Questions: hello@doodlebox.app</div>`
+]);
+</script></body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#fff;font-family:'Tinos';color:#000;font-size:21px;line-height:1.35}
+.pd{position:absolute;left:40px;right:40px;top:56px}
+.ad{position:absolute;left:40px;top:16px;font-family:'Cousine';font-size:15px}
+.lm{position:absolute;left:40px;bottom:16px;font-size:16px;font-style:italic}
+h1{font-size:64px;font-weight:bold;margin:.3em 0 .4em}h2{font-size:34px;font-weight:bold;margin:.2em 0 .5em}
+p{margin:0 0 .8em}a{color:#0000EE;text-decoration:underline}a.v{color:#551A8B}
+hr{border:1px inset #808080;border-style:inset;margin:18px 0;height:2px}
+ul{margin:0 0 .8em 40px;list-style:disc}li{margin:.15em 0}
+pre,code,tt{font-family:'Cousine';font-size:19px;line-height:1.3}
+table{border:1px outset #808080;border-spacing:2px}td,th{border:1px inset #808080;padding:3px 8px;text-align:left}td.r{text-align:right;font-family:'Cousine'}
+button{font-family:Arial,sans-serif;font-size:16px;background:#EFEFEF;border:2px outset #C0C0C0;padding:3px 10px;margin-right:6px;color:#000}
+input[type=checkbox]{width:16px;height:16px;margin-right:8px;vertical-align:-2px}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover with link agenda","Content with link emphasis","ASCII chart","Default table","Checkboxes and buttons","Closing"],
+"desc":"Web brutalism: every slide looks like an unstyled HTML page in the browser's default stylesheet. Times-style headings, disc bullets, inset rules and bevelled buttons, with hyperlink blue as the only colour and emphasis made by turning a phrase into a link.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#EFEFEF","border":"#808080","accent":"#0000EE","soft":"#DDDDFF","onAccent":"#FFFFFF","heading":"#000000","body":"#000000","muted":"#555555"},
+"series":["#0000EE","#551A8B","#000000","#808080"],"roles":[["Tinos","headings and body (Times New Roman metrics)"],["Cousine","code, paths, numbers and ASCII charts (Courier metrics)"]]}</script>
+<script>
+const pg=(path,inner,d='12 January 2027')=>`<div class="ad">file:///status/${path}</div><div class="pd">${inner}</div><div class="lm">Last modified: ${d}</div>`;
+render([
+pg('index.html',`<h1>ledgerd: Q4 2026 status report</h1><p>ledgerd is a small open-source accounting daemon. This report covers October to December 2026 for maintainers and sponsors.</p><hr><ul><li><a class="v" href="#">Usage</a></li><li><a href="#">Releases</a></li><li><a href="#">Funding</a></li><li><a href="#">Decisions for Q1 2027</a></li></ul>`),
+pg('usage/index.html',`<h2>Usage</h2><p>Weekly downloads passed 40,000 in December, and <a href="#">three accounting firms now run ledgerd in production</a>.</p><ul><li>Docker pulls: 61% of installs</li><li>Most common host: Debian 12</li><li>Bug reports per release: down from 34 to 19</li></ul><p>Full numbers are in <code>stats/2026-q4.csv</code>.</p>`),
+pg('usage/downloads.txt',`<h2>Weekly downloads, thousands</h2><pre>Oct wk1  ████████████████            16.2
+Oct wk3  ██████████████████          18.9
+Nov wk1  ███████████████████████     23.4
+Nov wk3  ███████████████████████████ 27.8
+Dec wk1  ████████████████████████████████████ 36.1
+Dec wk3  ████████████████████████████████████████ 40.4</pre><p>Source: package registry API, 31 December 2026.</p>`),
+pg('releases/index.html',`<h2>Releases</h2><table><tr><th>Version</th><th>Date</th><th>Fixes</th><th>New features</th><th>Downloads</th></tr><tr><td><code>2.4.0</code></td><td>3 Oct</td><td class="r">12</td><td class="r">4</td><td class="r">58,210</td></tr><tr><td><code>2.4.1</code></td><td>21 Oct</td><td class="r">7</td><td class="r">0</td><td class="r">41,880</td></tr><tr><td><code>2.5.0</code></td><td>2 Dec</td><td class="r">19</td><td class="r">6</td><td class="r">72,904</td></tr></table><p>Release notes: <a href="#">CHANGELOG.md</a></p>`),
+pg('decisions/q1-2027.html',`<h2>Decisions for Q1 2027</h2><p><input type="checkbox" checked>Move CI to the sponsor's runners (agreed on 9 January)</p><p><input type="checkbox">Drop support for PostgreSQL 12</p><p><input type="checkbox">Hire a part-time maintainer with the <a href="#">£18,000 grant</a></p><hr><p><button>Approve all</button><button>Discuss on the call</button></p>`),
+pg('contact.html',`<h1>Thank you</h1><p>Questions go to the maintainers' list or the issue tracker.</p><ul><li><a href="#">maintainers@ledgerd.example</a></li><li><a class="v" href="#">github.com/ledgerd/ledgerd</a></li></ul><hr><p><tt>Next report: April 2027</tt></p>`)
+]);
+</script></body></html>

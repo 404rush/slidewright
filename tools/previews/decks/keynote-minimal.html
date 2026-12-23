@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:radial-gradient(ellipse 70% 80% at 50% 95%,#2e3138,#0a0a0c 75%);font-family:'Source Sans 3';color:#d2d2d7;text-align:center}.h{font-family:'Albert Sans';font-weight:600;color:#f5f5f7;letter-spacing:-.02em;line-height:1.05}.c{position:absolute;left:0;right:0}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Title","Statement","Big number","Product hero","Chart","Final reveal"],
+"desc":"An homage to the minimalist product keynote: a soft glow on near-black, one idea per slide in seven words or fewer, everything centered with most of the slide left empty, and one blue accent at most.",
+"mode":"Dark","palette":{"bg":"#0A0A0C","surface":"#1D1D1F","border":"#3A3A3C","accent":"#0071E3","soft":"#10314E","onAccent":"#F5F5F7","heading":"#F5F5F7","body":"#D2D2D7","muted":"#86868B"},
+"series":["#0071E3","#F5F5F7"],"roles":[["Albert Sans","headlines"],["Source Sans 3","captions"]]}</script>
+<script>
+render([
+`<div class="c h" style="top:250px;font-size:110px">Lumen.</div><div class="c" style="top:390px;font-size:28px;color:#86868b">A reading lamp that learns your eyes.</div>`,
+`<div class="c h" style="top:270px;font-size:120px">It reads <span style="color:#0071e3">with</span> you.</div>`,
+`<div class="c h" style="top:200px;font-size:220px">3 hours</div><div class="c" style="top:470px;font-size:28px;color:#86868b">more reading a week, per beta owner.</div>`,
+`<div style="${P(560,120,160,300)}"><div style="position:absolute;left:74px;top:60px;width:12px;height:240px;background:#1d1d1f;border:1px solid #5a5a60"></div><div style="position:absolute;left:10px;top:20px;width:140px;height:54px;border-radius:70px 70px 8px 8px;background:#1d1d1f;border:1px solid #5a5a60;box-shadow:0 22px 40px -10px rgba(0,113,227,.35)"></div><div style="position:absolute;left:30px;top:296px;width:100px;height:14px;border-radius:7px;background:#1d1d1f;border:1px solid #5a5a60"></div></div><div style="${P(560,432,160,200)}transform:scaleY(-1);opacity:.25;-webkit-mask:linear-gradient(transparent 55%,#000)"><div style="position:absolute;left:74px;top:-180px;width:12px;height:240px;background:#1d1d1f"></div><div style="position:absolute;left:30px;top:-4px;width:100px;height:14px;border-radius:7px;background:#1d1d1f"></div></div><div class="c" style="top:600px;font-size:24px;color:#86868b">Lumen, in graphite.</div>`,
+`<div class="c h" style="top:90px;font-size:72px">Half the glare.</div><div style="${P(390,230,500,340)}display:flex;align-items:flex-end;justify-content:center;gap:90px">${[['Desk lamp',100],['Lumen',48]].map((d,i)=>`<div style="width:150px;text-align:center"><div class="h" style="font-size:44px;margin-bottom:12px;${i?'color:#0071e3':''}">${d[1]}</div><div style="height:${d[1]*2.4}px;background:${i?'#0071e3':'#f5f5f7'}"></div><div style="font-size:22px;color:#86868b;margin-top:12px">${d[0]}</div></div>`).join('')}</div>`,
+`<div class="c" style="top:230px;font-size:28px;color:#86868b">And it ships this spring.</div><div class="c h" style="top:290px;font-size:130px">May 12.</div>`
+]);
+</script></body></html>

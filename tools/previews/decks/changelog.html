@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{font-family:'Atkinson Hyperlegible';color:#424A53;background:#fff}
+h1,h2{font-weight:700;color:#1F2328}.m{font-family:'Atkinson Hyperlegible Mono'}
+.vh{position:absolute;left:56px;top:32px;font-family:'Atkinson Hyperlegible Mono';font-size:13px;color:#6E7781}
+.lb{display:inline-block;font-family:'Atkinson Hyperlegible Mono';font-size:12px;font-weight:700;padding:1px 8px;border:1px solid;margin-right:10px;min-width:86px;text-align:center}
+.code{background:#F6F8FA;border:1px solid #D8DEE4;border-radius:6px;font-family:'Atkinson Hyperlegible Mono';font-size:14px;line-height:1.75;overflow:hidden}
+.code div{display:flex}.code span.n{width:44px;color:#6E7781;text-align:right;padding-right:12px;flex:none}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover (version and diff)","Summary","Added","Fixed","Breaking change","Unreleased"],
+"desc":"Release notes laid out like a well-kept changelog file. The six change types are the only color in the deck, every slide carries the version, and features are shown as before-and-after diffs.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#F6F8FA","border":"#D8DEE4","accent":"#0969DA","soft":"#DDF4FF","onAccent":"#FFFFFF","heading":"#1F2328","body":"#424A53","muted":"#6E7781"},
+"series":["#1A7F37","#0969DA","#8250DF","#9A6700","#CF222E","#BC4C00"],"roles":[["Atkinson Hyperlegible","titles and body"],["Atkinson Hyperlegible Mono","versions, hashes and code"]]}</script>
+<script>
+const LC={Added:'#1A7F37',Changed:'#0969DA',Fixed:'#8250DF',Deprecated:'#9A6700',Removed:'#CF222E',Security:'#BC4C00'};
+const lb=t=>`<span class="lb" style="color:${LC[t]};border-color:${LC[t]};background:${LC[t]}1A">${t}</span>`;
+const vh=`<div class="vh">v4.2.0 · 2026-12-07 · minor</div>`;
+const diff=(rows,start)=>`<div class="code">${rows.map((r,i)=>`<div style="background:${r[0]=='+'?'#E6FFEC':r[0]=='-'?'#FFEBE9':'transparent'}"><span class="n">${start+i}</span><span style="width:22px;color:${r[0]=='+'?'#1A7F37':r[0]=='-'?'#CF222E':'#6E7781'}">${r[0]=='+'?'+':r[0]=='-'?'−':''}</span><span style="white-space:pre;color:#1F2328">${r[1]}</span></div>`).join('')}</div>`;
+render([
+`<div class="m" style="${P(56,70)}font-size:15px;color:#6E7781">Relay API · released 2026-12-07</div><div class="m" style="${P(52,110)}font-size:96px;color:#1F2328">v4.2.0</div>
+<div style="${P(56,250,460)}font-size:19px;line-height:1.5">Webhook retries you can configure per endpoint, a streaming batch endpoint, and the end of API keys in query strings.</div>
+<div style="${P(600,80,620)}">${diff([[' ','webhooks:'],[' ','  endpoint: https://hooks.example.com/relay'],['-','  retries: true'],['+','  retries:'],['+','    max_attempts: 8'],['+','    backoff: exponential'],['+','    max_interval: 30m'],[' ','  events:'],[' ','    - payment.settled']],12)}</div><div class="m" style="${P(600,420)}font-size:12px;color:#6E7781">config/webhooks.yaml · PR #2184</div>`,
+`${vh}<h2 style="${P(56,70)}font-size:36px">What's in this release</h2>
+<div style="${P(56,160,1168)}display:flex;gap:0">${[['Added',4],['Changed',3],['Fixed',9],['Deprecated',1],['Removed',0],['Security',2]].map(([t,n])=>`<div style="flex:1">${lb(t)}<div class="m" style="font-size:56px;color:${n?'#1F2328':'#D8DEE4'};margin-top:10px">${n}</div></div>`).join('')}</div>
+<div style="${P(56,330,1168)}">${[['Added','Configurable webhook retries with per-endpoint backoff'],['Changed','Batch endpoint now streams results; p95 latency down from 840 ms to 210 ms'],['Fixed','Pagination cursor skipped records created in the same millisecond'],['Deprecated','API keys in query strings; use the Authorization header before v5.0.0'],['Security','Signing secrets rotate without downtime']].map(r=>`<div style="padding:10px 0;border-bottom:1px solid #EAEEF2;font-size:16px;color:#1F2328">${lb(r[0])}${r[1]}</div>`).join('')}</div>`,
+`${vh}<h2 style="${P(56,70,1100)}font-size:34px">${lb('Added')}The batch endpoint streams results as they finish</h2>
+<div style="${P(56,170,640)}">${diff([['-','const res = await relay.batch(items)'],['-','for (const r of res.results) handle(r)'],['+','for await (const r of relay.batch.stream(items)) {'],['+','  handle(r)'],['+','}']],40)}</div>
+<div style="${P(760,170,460)}"><div class="m" style="font-size:12px;color:#6E7781">p95 latency, 1,000-item batch</div>${hbars({w:440,data:[['v4.1',840],['v4.2',210]],color:'#D8DEE4',focus:1,fc:'#1A7F37',font:'Atkinson Hyperlegible Mono',lab:'#1F2328',lw:60,bh:34,valFmt:v=>v+' ms'})}</div>`,
+`${vh}<h2 style="${P(56,70,1100)}font-size:34px">${lb('Fixed')}Nine bugs, including one that skipped records</h2>
+<div style="${P(56,160,1168)}">${table([['Issue','Fix','Commit'],['#2091','Pagination cursor skipped records created in the same millisecond','a41f9c2'],['#2104','Retry header ignored when the response had no body','77be310'],['#2112','Timezone offset dropped from settlement dates in CSV export','c0d1e44'],['#2120','Idempotency keys expired after 1 hour instead of 24','9f2a5b8'],['#2133','SDK threw on empty event arrays','e5c7a01']],{col:'#1F2328',hcol:'#6E7781',rule:'1px solid #EAEEF2',fs:15,font:"'Atkinson Hyperlegible'",pad:'10px 18px 10px 0'})}</div><div class="m" style="${P(56,560)}font-size:13px;color:#6E7781">Plus four smaller fixes listed in CHANGELOG.md</div>`,
+`${vh}<div style="${P(56,64)}"><span class="lb" style="color:#CF222E;border-color:#CF222E;background:#CF222E1A">Breaking</span></div><h2 style="${P(56,104,1100)}font-size:34px">API keys in query strings stop working in v5.0.0</h2>
+<div style="${P(56,200,560)}">${[['Find calls that pass ?api_key= in your logs or code'],['Move the key into the Authorization header as Bearer [key]'],['Deploy before 1 March 2027, when v5.0.0 ships']].map((s,i)=>`<div style="display:flex;gap:18px;padding:16px 0;border-bottom:1px solid #EAEEF2;font-size:18px;color:#1F2328"><span class="m" style="color:#CF222E;font-weight:700">${i+1}</span>${s[0]}</div>`).join('')}</div>
+<div style="${P(680,200,540)}">${diff([['-','GET /v4/payments?api_key=sk_live_...'],['+','GET /v4/payments'],['+','Authorization: Bearer sk_live_...']],1)}</div>`,
+`${vh}<h2 style="${P(56,70)}font-size:36px;color:#6E7781">Unreleased</h2>
+<div style="${P(56,160,1100)}">${['Webhook replay from the dashboard','Per-endpoint IP allowlists','Go SDK v2 with context support','Rate-limit headers on every response'].map(t=>`<div style="padding:16px 0;border-bottom:1px solid #EAEEF2;font-size:20px;color:#6E7781">${t}</div>`).join('')}</div><div class="m" style="${P(56,540)}font-size:13px;color:#6E7781">Next minor: v4.3.0, planned for 2027-01-18</div>`
+]);
+</script></body></html>

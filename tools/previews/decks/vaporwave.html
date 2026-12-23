@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:linear-gradient(180deg,#7FE3E0 0%,#B9C8F2 46%,#F9B8DE 100%);font-family:'Noto Serif JP';color:#2B1B4F;font-size:18px}
+.win{position:absolute;background:#C0C0C0;border:2px solid;border-color:#FFFFFF #404040 #404040 #FFFFFF;box-shadow:1px 1px 0 #000}
+.tb{height:28px;background:linear-gradient(90deg,#000080,#1084D0);color:#fff;font-family:'DotGothic16';font-size:15px;display:flex;align-items:center;padding:0 6px;justify-content:space-between}
+.bt{display:inline-block;width:20px;height:18px;background:#C0C0C0;border:2px solid;border-color:#fff #404040 #404040 #fff;margin-left:3px;color:#000;font-size:12px;line-height:13px;text-align:center}
+.wb{padding:18px 22px;font-family:'DotGothic16';color:#111}
+.fw{font-family:'Noto Serif JP';letter-spacing:.35em}
+.vhs{position:absolute;font-family:'VT323';color:#fff;font-size:34px;text-shadow:2px 2px 0 rgba(0,0,0,.35);letter-spacing:.04em}
+.glitch{text-shadow:-3px 0 #FF2BD6,3px 0 #01CDFE}
+.floor{position:absolute;left:-400px;width:2080px;height:520px;top:470px;transform-origin:50% 0;transform:perspective(380px) rotateX(62deg);background-color:#fff;background-image:conic-gradient(#FF71CE 25%,#fff 0 50%,#FF71CE 0 75%,#fff 0);background-size:120px 120px}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Title window over a checkerboard floor","Glitched full-width statement","Two stat windows","Chart in a desktop window","Quote with a dolphin","Closing with a column and a palm"],
+"desc":"Vaporwave as the 2010s internet made it: a teal-to-pink sky over a perspective checkerboard floor, marble columns, palm trees and dolphins, Windows 95 windows with grey bevels and blue title bars, full-width spaced type and Japanese, chromatic glitch offsets and a VHS play overlay.",
+"mode":"Light","palette":{"bg":"#B9C8F2","surface":"#C0C0C0","border":"#404040","accent":"#FF71CE","soft":"#7FE3E0","onAccent":"#2B1B4F","heading":"#2B1B4F","body":"#111111","muted":"#4B3F6B"},
+"series":["#FF71CE","#01CDFE","#05FFA1","#B967FF"],"roles":[["DotGothic16","window text and labels"],["Noto Serif JP","full-width titles and Japanese"],["VT323","VHS overlay"]]}</script>
+<script>
+const W=(x,y,w,h,title,body)=>`<div class="win" style="${P(x,y,w,h)}"><div class="tb"><span>${title}</span><span><span class="bt">_</span><span class="bt">□</span><span class="bt">×</span></span></div><div class="wb">${body}</div></div>`;
+const vhs=(t='PLAY ▶',c='SP 00:04:27')=>`<div class="vhs" style="${P(40,26)}">${t}</div><div class="vhs" style="${P(1240-300,26,300)}text-align:right;font-size:30px">${c}</div>`;
+const col=(x,y,s=1)=>`<svg style="${P(x,y)}" width="${170*s}" height="${470*s}" viewBox="0 0 170 470"><defs><linearGradient id="mb${x}" x1="0" x2="1"><stop offset="0" stop-color="#D9D6E3"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B8B3C9"/></linearGradient></defs>
+<path d="M10 40 q-14 -26 12 -30 q14 0 18 16 h90 q4 -16 18 -16 q26 4 12 30 z" fill="url(#mb${x})" stroke="#8C86A3" stroke-width="2"/><circle cx="26" cy="22" r="7" fill="none" stroke="#8C86A3" stroke-width="2"/><circle cx="144" cy="22" r="7" fill="none" stroke="#8C86A3" stroke-width="2"/>
+<rect x="25" y="40" width="120" height="16" fill="url(#mb${x})" stroke="#8C86A3" stroke-width="2"/><rect x="32" y="56" width="106" height="390" fill="url(#mb${x})" stroke="#8C86A3" stroke-width="2"/>${[0,1,2,3,4,5].map(i=>`<line x1="${44+i*17}" y1="62" x2="${44+i*17}" y2="440" stroke="#A9A3BD" stroke-width="2"/>`).join('')}
+<path d="M60 120 q20 40 -6 80 q-10 30 18 70" fill="none" stroke="#C4BFD4" stroke-width="1.5"/><rect x="18" y="446" width="134" height="22" fill="url(#mb${x})" stroke="#8C86A3" stroke-width="2"/></svg>`;
+const palm=(x,y,s=1,c='#2B1B4F')=>`<svg style="${P(x,y)}" width="${240*s}" height="${380*s}" viewBox="0 0 240 380"><path d="M126 380 C112 300 112 200 128 110" fill="none" stroke="${c}" stroke-width="14" stroke-linecap="round"/>${[[-110,40],[-90,-10],[-40,-60],[20,-70],[80,-30],[110,30],[-60,60],[60,70]].map(a=>{const ex=128+a[0],ey=110+a[1],mx=128+a[0]*.5,my=110+a[1]*.5-40;return `<path d="M128 110 Q${mx} ${my} ${ex} ${ey} Q${mx+6} ${my+26} 128 118 Z" fill="${c}"/>`}).join('')}<circle cx="122" cy="122" r="9" fill="#5B3A1E"/><circle cx="136" cy="126" r="9" fill="#5B3A1E"/></svg>`;
+const dolphin=(x,y)=>`<svg style="${P(x,y)}" width="300" height="170" viewBox="0 0 300 170"><path d="M20 120 C70 40 170 10 250 50 L292 40 L268 66 C280 80 282 96 276 108 L258 92 C220 120 170 120 130 112 L112 140 L104 110 C70 106 40 116 20 120 Z" fill="#01CDFE" stroke="#2B1B4F" stroke-width="3"/><circle cx="232" cy="62" r="4" fill="#2B1B4F"/></svg>`;
+render([
+`<div class="floor"></div>${col(80,120)}${palm(1000,170,1,'#2B1B4F')}${vhs()}
+${W(360,150,560,300,'mall_radio.exe','<div class="fw" style="font-size:46px;color:#2B1B4F;line-height:1.2;letter-spacing:.12em;white-space:nowrap">Ｍａｌｌ Ｒａｄｉｏ</div><div style="font-family:Noto Serif JP;font-size:30px;margin-top:6px;color:#4B3F6B">モール・ラジオ</div><div style="margin-top:24px;font-size:17px">A 24-hour stream for the food court. Launch review, 4 February 2027</div>')}`,
+`<div class="floor"></div>${vhs('PLAY ▶','SP 00:11:02')}
+<div class="fw glitch" style="${P(80,120,1120)}text-align:center;font-size:80px;color:#fff">ＭＯＲＥ ＭＵＳＩＣ</div>
+<div style="${P(80,230,1120)}text-align:center;font-size:30px;color:#2B1B4F;letter-spacing:.2em">もっと音楽を</div>
+${W(300,300,680,150,'why_a_stream.txt','<div style="font-size:18px;line-height:1.55">Shoppers stay 11 minutes longer in the food court when music plays, and the old CD player played the same 40 tracks for six years.</div>')}`,
+`<div class="floor"></div>${col(1070,110,.8)}${vhs('PLAY ▶','SP 00:16:40')}
+${W(120,140,420,250,'listeners.xls','<div style="font-size:15px">Weekly listeners</div><div class="fw" style="font-size:58px;letter-spacing:0;white-space:nowrap;color:#2B1B4F">１８，４００</div><div style="font-size:15px;margin-top:6px">across the mall and the app</div>')}
+${W(580,210,420,250,'artists.txt','<div style="font-size:15px">Local artists played</div><div class="fw" style="font-size:72px;letter-spacing:.08em;color:#2B1B4F">６２</div><div style="font-size:15px;margin-top:6px">all paid per play from a shared fund of $1.2M</div>')}`,
+`${vhs('PLAY ▶','SP 00:21:15')}
+${W(200,90,880,520,'hours_listened.chart','<div style="font-size:16px;margin-bottom:6px">Listening hours per week, thousands</div><div style="background:#fff;border:2px solid;border-color:#404040 #fff #fff #404040;padding:10px 16px 0">'+bars({w:800,h:380,data:[['W1',4.1],['W2',5.6],['W3',6.2],['W4',8.9],['W5',7.4],['W6',9.6]],fill:i=>['#FF71CE','#01CDFE','#05FFA1','#FF71CE','#01CDFE','#B967FF'][i],font:'DotGothic16',lab:'#111',stroke:'#2B1B4F',sw:2,vfs:16,fs:15,base:'#2B1B4F'})+'</div>')}`,
+`<div class="floor"></div>${dolphin(860,110)}${vhs('PLAY ▶','SP 00:29:48')}
+${W(160,200,700,220,'feedback_01.txt','<div style="font-family:Noto Serif JP;font-size:28px;line-height:1.5;color:#111">“I come for the noodles, and now I stay for the late set on Fridays.”</div><div style="font-size:15px;margin-top:12px">Yui, student, Friday regular</div>')}`,
+`<div class="floor"></div>${col(70,120)}${palm(1010,180)}${vhs('STOP ■','SP 00:31:00')}
+<div class="fw glitch" style="${P(240,150,800)}text-align:center;font-size:76px;color:#fff">ありがとう</div>
+${W(390,300,500,150,'thank_you.txt','<div class="fw" style="font-size:34px;letter-spacing:.25em">Ｔｈａｎｋ ｙｏｕ</div><div style="font-size:15px;margin-top:10px">radio@mall.example · stream at mall.example/radio</div>')}`
+]);
+</script></body></html>

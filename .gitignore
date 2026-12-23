@@ -2,6 +2,11 @@
 dist/
 .vercel/
 
+# preview tools: downloaded fonts, generated font CSS, test renders
+tools/previews/.fonts/
+tools/previews/fonts.css
+tools/previews/out/
+
 # dependencies
 node_modules/
 

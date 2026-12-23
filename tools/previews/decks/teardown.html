@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#E7E9EC;color:#1D2125;font-family:'Chivo'}
+.m{font-family:'Chivo Mono'} h1,h2{font-weight:800;letter-spacing:-0.02em}
+.k{font-family:'Chivo Mono';font-size:12px;color:#5F666E;letter-spacing:.04em}
+.pg{position:absolute;right:56px;bottom:26px;font-family:'Chivo Mono';font-size:11px;color:#5F666E}
+.pn{background:#fff}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover","Problem","How it works","Unit economics","Manufacturing plan","The ask"],
+"desc":"A hardware pitch told through an exploded view. The product comes apart in flat isometric layers, every part is labeled with its cost, and the one part that matters is anodized orange.",
+"mode":"Light","palette":{"bg":"#E7E9EC","surface":"#FFFFFF","border":"#D5D9DE","accent":"#FF6A13","soft":"#FFE2D1","onAccent":"#1D2125","heading":"#1D2125","body":"#464C53","muted":"#5F666E"},
+"series":["#FF6A13","#4A6A85","#1D2125","#D5D9DE"],"roles":[["Chivo","heading and body"],["Chivo Mono","part numbers and figures"]]}</script>
+<script>
+const layer=(y,fill,side)=>`<polygon points="80,${y} 240,${y+80} 240,${y+94} 80,${y+14}" fill="${side}"/><polygon points="240,${y+80} 400,${y} 400,${y+14} 240,${y+94}" fill="${side}"/><polygon points="240,${y-80} 400,${y} 240,${y+80} 80,${y}" fill="${fill}"/>`;
+const parts=[['P-01','Top shell, PC/ABS','$2.40'],['P-04','E-ink display 1.5 in','$6.20'],['P-07','Li-ion cell 1200 mAh','$4.10'],['P-03','Main PCB, 4-layer','$11.80'],['P-09','PM2.5 sensor module','$9.30'],['P-02','Base shell, PC/ABS','$2.10']];
+let ex=`<g stroke="#1D2125" stroke-width="1.5" stroke-linejoin="round">`;
+[5,4,3,2,1,0].forEach(i=>{const y=100+i*92;ex+=layer(y,i==2?'#FF6A13':'#FFFFFF',i==2?'#D9530A':'#D5D9DE')});
+ex+=`</g><g stroke="#1D2125" stroke-width="1" stroke-dasharray="4 4" opacity=".5"><line x1="80" y1="100" x2="80" y2="560"/><line x1="400" y1="100" x2="400" y2="560"/></g>`;
+parts.forEach((p,i)=>{const y=100+i*92;ex+=`<line x1="400" y1="${y}" x2="460" y2="${y}" stroke="#1D2125"/><circle cx="460" cy="${y}" r="3.5" fill="#FF6A13"/><text x="472" y="${y-2}" font-size="13" ${i==2?'font-weight="700"':''}>${p[0]} · ${p[1]}</text><text x="472" y="${y+15}" font-size="12" fill="#5F666E">${p[2]}</text>`});
+render([
+`<div style="${P(56,150,440)}"><div class="k">FIELDNOTE INSTRUMENTS · SEED ROUND 2026</div><h1 style="font-size:96px;line-height:.92;margin-top:18px">Fieldnote</h1>
+<p style="font-size:21px;line-height:1.4;color:#464C53;margin-top:22px">A pocket air-quality logger that costs <b class="m" style="color:#1D2125">$38.60</b> to build and sells for $129.</p></div>
+<svg style="${P(560,10)}" width="720" height="700" font-family="Chivo Mono" fill="#1D2125">${ex}</svg><div class="pg">01</div>`,
+`<div style="${P(56,56)}" class="k">02 · PROBLEM</div><h2 style="${P(56,84,900)}font-size:44px;line-height:1.08">Air-quality monitors that people trust cost $600 and sit on a wall</h2>
+<div style="${P(56,300,1168)}display:grid;grid-template-columns:1.6fr 1fr;gap:56px">
+<div><div class="m" style="font-size:120px;font-weight:600;letter-spacing:-0.04em;line-height:1">$600</div><div style="font-size:18px;color:#464C53;margin-top:10px;max-width:500px">median price of a reference-grade indoor monitor sold in India in 2026, 11 models surveyed</div></div>
+<div style="border-left:1px solid #1D2125;padding-left:28px;font-size:18px;line-height:1.5;color:#464C53">Cheap sensors under $50 drift by up to 40% within six months, so schools and clinics stop reading them.</div></div><div class="pg">02</div>`,
+`<div style="${P(56,56)}" class="k">03 · HOW IT WORKS</div><h2 style="${P(56,84,1000)}font-size:44px;line-height:1.08">Clip it on, read it, and the device recalibrates itself every night</h2>
+${[['1','Clip on','The 38 g logger hangs on a bag strap or a classroom wall hook.'],['2','Read','The e-ink face shows PM2.5 and a 24-hour trend without a phone.'],['3','Recalibrate','Each night it checks itself against the nearest government station.']].map((s,i)=>`<div style="${P(56+i*400,300,350)}"><div class="m" style="font-size:72px;color:${i==2?'#FF6A13':'#1D2125'};font-weight:600">${s[0]}</div><div style="font-size:26px;font-weight:800;margin-top:8px">${s[1]}</div><div style="font-size:17px;color:#464C53;margin-top:10px;line-height:1.45">${s[2]}</div></div>`).join('')}
+<div style="${P(56,290,1168)}border-top:2px solid #1D2125"></div><div class="pg">03</div>`,
+`<div style="${P(56,56)}" class="k">05 · UNIT ECONOMICS AT 10K UNITS</div><h2 style="${P(56,84,1000)}font-size:44px;line-height:1.08">57% gross margin from the first production run</h2>
+<div style="${P(96,220,130,420)}display:flex;flex-direction:column-reverse;font-family:'Chivo Mono';font-size:13px">
+<div style="height:117px;background:#1D2125;color:#fff;padding:8px">BOM<br>$35.90</div><div style="height:9px;background:#464C53"></div><div style="height:10px;background:#4A6A85"></div><div style="height:284px;background:#FF6A13;padding:8px;font-weight:600">Margin + channel<br>$87.30</div></div>
+<div class="m" style="${P(240,222)}font-size:13px">← Retail $129.00</div><div class="m" style="${P(240,523)}font-size:12px;color:#464C53">← Logistics $3.10 · Assembly $2.70</div>
+<div style="${P(560,220)}"><div class="m" style="font-size:150px;color:#FF6A13;font-weight:600;letter-spacing:-0.05em;line-height:1">57%</div><div style="font-size:17px;color:#464C53;margin-top:8px">gross margin after a 25% channel share</div></div>
+<div class="pn" style="${P(560,430,560)}padding:16px 22px">${table([['','Per unit'],['Retail price','$129.00'],['Channel share (25%)','−$32.25'],['Landed cost','−$41.70'],['Gross profit','$55.05']],{col:'#1D2125',hcol:'#5F666E',rule:'1px solid #D5D9DE',num:[1],bold:[4],fs:14,pad:'7px 0'})}</div><div class="pg">05</div>`,
+`<div style="${P(56,56)}" class="k">06 · MANUFACTURING PLAN</div><h2 style="${P(56,84,1000)}font-size:44px;line-height:1.08">Mass production starts in Pune in month 11</h2>
+<div style="${P(56,380,1168)}border-top:2px solid #1D2125"></div>
+${[['EVT','Mar 2027','40 units, hand-built'],['DVT','Jun 2027','300 units, drop and dust tests'],['PVT','Sep 2027','2,000 units on the line'],['Mass production','Nov 2027','10,000 units a month']].map((g,i)=>`<div style="${P(56+i*300,366)}"><div style="width:26px;height:26px;background:${i==3?'#FF6A13':'#1D2125'};transform:rotate(45deg)"></div><div style="font-size:24px;font-weight:800;margin-top:22px">${g[0]}</div><div class="m" style="font-size:13px;margin-top:4px">${g[1]}</div><div style="font-size:15px;color:#464C53;margin-top:8px">${g[2]}</div></div>`).join('')}<div class="pg">06</div>`,
+`<div style="${P(56,56)}" class="k">10 · THE ASK</div><div class="m" style="${P(56,130)}font-size:150px;font-weight:600;letter-spacing:-0.05em;line-height:1">$2.4M</div>
+<div style="${P(60,300)}font-size:22px;color:#464C53">seed round to reach mass production</div>
+<div style="${P(56,400,620)}">${hbars({w:620,data:[['Tooling and EVT to PVT',1.1],['First 10,000 units',0.8],['Team, 18 months',0.5]],color:'#4A6A85',focus:0,fc:'#FF6A13',font:'Chivo',lab:'#1D2125',lw:230,valFmt:v=>'$'+v+'M'})}</div>
+<div style="${P(820,420,400)}font-size:17px;line-height:1.5;color:#464C53">arjun@fieldnote.in<br>Fieldnote Instruments, Pune</div><div class="pg">10</div>`
+]);
+</script></body></html>

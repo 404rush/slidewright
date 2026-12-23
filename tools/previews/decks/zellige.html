@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#EFE6D5;font-family:'Mulish';color:#2B211B;font-size:20px}.k{font-family:'Reem Kufi';font-weight:700;line-height:1.1;color:#2B211B}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Title in an arch over a field of zellige","Plaster wall over a tiled dado and a frieze","Bars glazed in different colours","Big figure in an eight-point star","Quote under a horseshoe arch","Closing"],
+"desc":"Moroccan zellige: hand-cut glazed tile mosaic in radiating eight-point star patterns with white grout lines and slight variation from tile to tile, laid as a dado below a lettered frieze and a cream plaster wall, in emerald, cobalt, turquoise, ochre and manganese brown.",
+"mode":"Light","palette":{"bg":"#EFE6D5","surface":"#F7F1E6","border":"#4A2F23","accent":"#0F6B4F","soft":"#2E9C9A","onAccent":"#F7F1E6","heading":"#2B211B","body":"#2B211B","muted":"#6E5B4C"},
+"series":["#0F6B4F","#1F4E9C","#D9A43A","#2E9C9A","#4A2F23"],"roles":[["Reem Kufi","titles and frieze lettering"],["Mulish","body"]]}</script>
+<script>
+const E='#0F6B4F',B='#1F4E9C',Y='#D9A43A',T='#2E9C9A',M='#4A2F23',W='#F2EEE4';
+const star=(cx,cy,R,rot=0)=>{let p=[];for(let i=0;i<16;i++){const a=i/16*Math.PI*2+rot,rr=i%2?R*.72:R;p.push([cx+rr*Math.cos(a),cy+rr*Math.sin(a)])}return p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')};
+const tile=(id,a,b,c,s=90)=>`<pattern id="${id}" width="${s}" height="${s}" patternUnits="userSpaceOnUse"><rect width="${s}" height="${s}" fill="${W}"/><polygon points="${star(s/2,s/2,s*.44,Math.PI/16)}" fill="${a}" stroke="${W}" stroke-width="3"/><polygon points="${star(0,0,s*.44,Math.PI/16)}" fill="${b}" stroke="${W}" stroke-width="3"/><polygon points="${star(s,0,s*.44,Math.PI/16)}" fill="${b}" stroke="${W}" stroke-width="3"/><polygon points="${star(0,s,s*.44,Math.PI/16)}" fill="${b}" stroke="${W}" stroke-width="3"/><polygon points="${star(s,s,s*.44,Math.PI/16)}" fill="${b}" stroke="${W}" stroke-width="3"/><polygon points="${star(s/2,s/2,s*.16,0)}" fill="${c}"/><polygon points="${star(0,0,s*.16,0)}" fill="${c}"/><polygon points="${star(s,s,s*.16,0)}" fill="${c}"/><polygon points="${star(s,0,s*.16,0)}" fill="${c}"/><polygon points="${star(0,s,s*.16,0)}" fill="${c}"/><rect x="${s/2-4}" y="0" width="8" height="8" fill="${M}" transform="rotate(45 ${s/2} 4)"/><rect x="0" y="${s/2-4}" width="8" height="8" fill="${M}" transform="rotate(45 4 ${s/2})"/></pattern>`;
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute"><defs>${tile('z1',E,B,Y)}${tile('z2',B,T,Y)}${tile('z3',Y,E,M,60)}${tile('z4',T,M,Y,60)}${tile('z5',M,Y,T,60)}${tile('z6',E,M,Y,60)}
+<filter id="glaze"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .18 0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="screen"/></filter></defs></svg>`);
+const S=(x,y,w,h,i)=>`<svg style="${P(x,y,w,h)}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${i}</svg>`;
+const field=(x,y,w,h,pat)=>S(x,y,w,h,`<rect width="${w}" height="${h}" fill="url(#${pat})" filter="url(#glaze)"/>`);
+const frieze=(y,t)=>`<div style="${P(0,y,1280,58)}background:${M};border-top:4px solid ${Y};border-bottom:4px solid ${Y}"></div><div class="k" style="${P(0,y+8,1280)}text-align:center;font-size:30px;color:#F2EEE4;letter-spacing:.12em">${t}</div>`;
+const dado=(h=170)=>field(0,720-h,1280,h,'z1');
+const archP=(w,h)=>`M0 ${h} V${w*.52} Q0 0 ${w/2} 0 Q${w} 0 ${w} ${w*.52} V${h} Z`;
+const horse=(w,h)=>`M${w*.12} ${h} V${w*.5} A${w*.5} ${w*.5} 0 1 1 ${w*.88} ${w*.5} V${h} Z`;
+render([
+`${field(0,0,1280,720,'z1')}${S(360,60,560,660,`<path d="${archP(560,660)}" fill="${M}"/><path d="${archP(520,620)}" transform="translate(20 40)" fill="#F7F1E6"/>`)}
+<div style="${P(400,250,480)}text-align:center;font-size:16px;letter-spacing:.2em;color:#6E5B4C">RIAD LUNE · MARRAKESH</div>
+<div class="k" style="${P(400,290,480)}text-align:center;font-size:64px">A year in the riad</div>
+<div style="${P(430,450,420)}text-align:center;font-size:21px;line-height:1.45">Results for the owners' meeting, January 2027</div>`,
+`${dado()}${frieze(492,'WHAT GUESTS COME FOR')}
+${[['The courtyard','A fountain and orange trees under an open sky'],['The hammam','Booked by four in five guests'],['The roof','Breakfast and sunset over the medina']].map((c,i)=>`<div class="k" style="${P(90+i*380,110,340)}font-size:36px">${c[0]}</div><div style="${P(90+i*380,170,320)}font-size:21px;line-height:1.45">${c[1]}</div>`).join('')}
+${S(90,300,1100,40,Array.from({length:23},(_,i)=>`<polygon points="${star(24+i*48,20,14,Math.PI/16)}" fill="${[E,B,Y][i%3]}"/>`).join(''))}`,
+`<div class="k" style="${P(90,50)}font-size:46px">Nights booked by season</div><div style="${P(92,114)}font-size:18px;color:#6E5B4C">Nine rooms, 2026</div>
+${[['Winter',410,'z4'],['Spring',690,'z3'],['Summer',520,'z5'],['Autumn',760,'z6']].map((b,i)=>{const h=b[1]*.5,x=150+i*260;return `${field(x,640-h,160,h,b[2])}<div style="${P(x,640-h,160,h)}border:5px solid ${M}"></div><div class="k" style="${P(x,640-h-50,160)}text-align:center;font-size:32px">${b[1]}</div><div style="${P(x,650,160)}text-align:center;font-size:18px">${b[0]}</div>`}).join('')}`,
+`${field(0,0,1280,720,'z2')}${S(340,60,600,600,`<polygon points="${star(300,300,300,Math.PI/16)}" fill="${M}"/><polygon points="${star(300,300,270,Math.PI/16)}" fill="#F7F1E6"/>`)}
+<div class="k" style="${P(340,250,600)}text-align:center;font-size:120px;color:${E}">81%</div><div style="${P(440,400,400)}text-align:center;font-size:21px;line-height:1.4">of rooms filled across the year, up from 64%</div>`,
+`${dado(140)}${frieze(522,'IN OUR GUESTS’ WORDS')}${S(380,20,520,520,`<path d="${horse(520,330)}" transform="translate(0 175)" fill="none" stroke="${M}" stroke-width="10"/>`)}
+<div class="k" style="${P(440,180,400)}text-align:center;font-size:32px;line-height:1.35;font-weight:400">“We meant to stay two nights and asked for five more at breakfast.”</div>
+<div style="${P(400,400,480)}text-align:center;font-size:18px;color:#6E5B4C">Guest from Lyon, October</div>`,
+`${field(0,0,1280,720,'z1')}${S(390,110,500,500,`<polygon points="${star(250,250,250,Math.PI/16)}" fill="${M}"/><polygon points="${star(250,250,224,Math.PI/16)}" fill="#F7F1E6"/>`)}
+<div class="k" style="${P(390,300,500)}text-align:center;font-size:54px">Shukran</div><div style="${P(390,380,500)}text-align:center;font-size:19px">hello@riadlune.example</div>`
+]);
+</script></body></html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#0C0C0C;font-family:'Jost';color:#F5F5F3}.j{font-weight:300;letter-spacing:.04em;line-height:1.05}.m{font-family:'Martian Mono';font-size:11px;text-transform:uppercase;letter-spacing:.35em;color:#8A8A86}.r{position:absolute;height:1px;background:rgba(245,245,243,.2)}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover","Statement","Stats row","Section","Statement low","Closing"],
+"desc":"Luxury-brand dark minimalism: flat near-black, huge thin display type, tiny spaced mono labels, no more than two hairlines per slide, and content placed high or low with at least half the slide left empty.",
+"mode":"Dark","palette":{"bg":"#0C0C0C","surface":"#0C0C0C","border":"#333332","accent":"#F5F5F3","soft":"#1A1A1A","onAccent":"#0C0C0C","heading":"#F5F5F3","body":"#F5F5F3","muted":"#8A8A86"},
+"series":["#F5F5F3","#8A8A86"],"roles":[["Jost","thin display type (300)"],["Martian Mono","spaced uppercase labels"]]}</script>
+<script>
+const hdr=n=>`<div class="m" style="${P(72,40)}">Maison Ardent</div><div class="m" style="${P(1150,40)}">${String(n).padStart(2,'0')}</div><div class="r" style="${P(72,70,1136)}"></div>`;
+render([
+`${hdr(1)}<div class="j" style="${P(72,480,900)}font-size:100px">Maison Ardent</div><div class="m" style="${P(76,610)}">Investor brief · Spring 2027</div>`,
+`${hdr(2)}<div class="j" style="${P(72,130,980)}font-size:64px;line-height:1.15">Eleven scents, made in Grasse, sold in four rooms.</div>`,
+`${hdr(3)}<div class="r" style="${P(72,470,1136)}"></div><div style="${P(72,500,1136)}display:flex">${[['€9.4M','Revenue 2026'],['64%','Gross margin'],['4','Boutiques']].map((s,i)=>`<div style="flex:1;${i?'border-left:1px solid rgba(245,245,243,.2);padding-left:36px':''}"><div class="j" style="font-size:52px">${s[0]}</div><div class="m" style="margin-top:12px">${s[1]}</div></div>`).join('')}</div>`,
+`${hdr(4)}<div class="m" style="${P(76,520)}">Section two</div><div class="j" style="${P(66,560)}font-size:100px">The next room</div>`,
+`${hdr(5)}<div class="j" style="${P(72,470,1000)}font-size:52px;line-height:1.2">A fifth boutique, on Rue de Grenelle, opens in October.</div><div class="m" style="${P(76,620)}">Lease signed 14 January 2027</div>`,
+`<div class="j" style="${P(72,110,900)}font-size:84px">Merci.</div><div class="m" style="${P(76,240)}">ir@maisonardent.example</div><div class="r" style="${P(72,650,1136)}"></div><div class="m" style="${P(72,668)}">Maison Ardent · Paris · Grasse</div>`
+]);
+</script></body></html>

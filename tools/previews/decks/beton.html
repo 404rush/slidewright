@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#B8B5AE;font-family:'Overpass Mono';color:#1E1D1B}
+.B{font-family:'Big Shoulders Display';font-weight:900;text-transform:uppercase;line-height:.9;color:#1E1D1B;white-space:nowrap}
+.blk{position:absolute;padding:22px 26px;font-size:16px;line-height:1.55}
+.plq{position:absolute;border:2px solid #1E1D1B;box-shadow:inset 0 0 0 3px #B8B5AE,inset 0 0 0 5px #1E1D1B;padding:12px 20px;font-size:14px;font-weight:600;letter-spacing:.08em}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover","Massing blocks","Concrete column chart","Phases","Key figure","Closing"],
+"desc":"Brutalist architecture as a slide system. Board-formed concrete with formwork lines and tie holes, monumental uppercase titles that run off the edge, content in stacked and cantilevered blocks, and rebar rust for the one thing that matters.",
+"mode":"Light","palette":{"bg":"#B8B5AE","surface":"#8F8C85","border":"#625F59","accent":"#8E3B1C","soft":"#C9A898","onAccent":"#ECE8E0","heading":"#1E1D1B","body":"#1E1D1B","muted":"#3F3D39"},
+"series":["#625F59","#8F8C85","#8E3B1C","#1E1D1B"],"roles":[["Big Shoulders Display","monumental uppercase titles"],["Overpass Mono","body, labels and figures"]]}</script>
+<script>
+const conc=()=>{let t='';[48,696].forEach(y=>{for(let x=48;x<1280;x+=96)t+=`<circle cx="${x}" cy="${y}" r="4" fill="#625F59"/>`});return `<svg style="position:absolute;left:0;top:0" width="1280" height="720"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 1.4 -0.5"/></filter><rect width="1280" height="720" filter="url(#n)" opacity=".08"/>${Array.from({length:15},(_,i)=>`<line x1="0" x2="1280" y1="${i*48+.5}" y2="${i*48+.5}" stroke="#A9A69F"/>`).join('')}${t}</svg>`};
+const blk=(x,y,w,bg,inner,col='#ECE8E0')=>`<div class="blk" style="${P(x,y,w)}background:${bg};color:${col}">${inner}</div>`;
+const plq=(x,y,t)=>`<div class="plq" style="${P(x,y)}">${t}</div>`;
+render([
+`${conc()}<div class="B" style="${P(56,60)}font-size:200px">Estate<br>renewal<br>programme</div>${plq(60,640,'LEVEL 00 · PROGRAMME BRIEF · MARCH 2027')}`,
+`${conc()}<div class="B" style="${P(56,40)}font-size:130px">The estate today</div>${plq(60,190,'LEVEL 01 · CONDITION')}
+${blk(60,270,520,'#625F59','<b>Northgate Estate</b><br>1,240 homes in 9 blocks, built 1968 to 1974. Concrete frame, original windows, shared district heating.')}${blk(400,430,560,'#8F8C85','<b>Survey, 2026</b><br>Frame sound in all 9 blocks. Windows and heating at end of life. 31% of homes below the damp standard.','#1E1D1B')}${blk(780,575,440,'#8E3B1C','<b>Decision:</b> refurbish, do not demolish.')}`,
+`${conc()}<div class="B" style="${P(56,40)}font-size:96px">Homes refurbished per year</div><svg style="${P(60,200)}" width="1160" height="460" font-family="Overpass Mono">${[['2027',120],['2028',210],['2029',260],['2030',280],['2031',240],['2032',130]].map((d,i)=>{const x=20+i*190,h=d[1]*1.3,f=i==3;return `<rect x="${x}" y="${400-h}" width="150" height="${h}" fill="${f?'#8E3B1C':i%2?'#8F8C85':'#625F59'}"/><text x="${x+75}" y="${400-h+34}" text-anchor="middle" font-size="24" font-weight="700" fill="${i%2&&!f?'#1E1D1B':'#ECE8E0'}">${d[1]}</text><text x="${x+75}" y="432" text-anchor="middle" font-size="16" fill="#1E1D1B">${d[0]}</text>`}).join('')}<rect x="0" y="400" width="1160" height="6" fill="#1E1D1B"/></svg>`,
+`${conc()}<div class="B" style="${P(56,40)}font-size:130px">Four phases</div>${plq(60,190,'LEVEL 02 · PROGRAMME')}${[['PHASE 1 · 2027','Blocks A and B. Windows, roofs, new heating plant.','#625F59'],['PHASE 2 · 2028','Blocks C to E. Residents stay in their homes throughout.','#8F8C85'],['PHASE 3 · 2029 to 2030','Blocks F to H, plus the new community hall.','#625F59'],['PHASE 4 · 2031 to 2032','Block J, landscaping, and handover to the residents\' board.','#8F8C85']].map((p,i)=>blk(60+i*140,270+i*96,620,p[2],`<b>${p[0]}</b> · ${p[1]}`,i%2?'#1E1D1B':'#ECE8E0')).join('')}`,
+`${conc()}${plq(60,60,'LEVEL 03 · COST')}<div class="B" style="${P(56,150)}font-size:220px;color:#8E3B1C">£186M</div><div class="B" style="${P(60,350)}font-size:72px">over six years</div>${blk(700,470,520,'#625F59','£150,000 per home, against an estimated £310,000 to demolish and rebuild.')}`,
+`${conc()}<div class="B" style="${P(56,60)}font-size:200px">Consultation<br>opens<br>3 March</div>${plq(60,640,'LEVEL 04 · NORTHGATE COMMUNITY HALL · 18:30')}`
+]);
+</script></body></html>

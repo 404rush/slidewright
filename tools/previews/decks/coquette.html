@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#FBEFF1;font-family:'Jost';color:#6B4750;font-size:18px}.cg{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;color:#5E2733;line-height:1.08}.k{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#A98A91}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover with a satin bow and a lace edge","Collection card on a lace doily","Three shades strung on pearls","Ingredients with a pearl divider","Launch dates tied with bows","Closing with cherries"],
+"desc":"Coquette as the 2020s fashion and interiors trend shows it: blush and baby pink, satin ribbon bows tied on everything, scalloped lace edges with eyelet holes, pearl strands as dividers, hearts and cherries, and an italic old-style serif.",
+"mode":"Light","palette":{"bg":"#FBEFF1","surface":"#FFFFFF","border":"#EBC9D0","accent":"#A8324A","soft":"#F4C6D0","onAccent":"#FFFFFF","heading":"#5E2733","body":"#6B4750","muted":"#A98A91"},
+"series":["#A8324A","#E58FA6","#F4C6D0","#C9B6BC"],"roles":[["Cormorant Garamond","display and headings, often italic"],["Jost","kickers, labels and body"]]}</script>
+<script>
+const S=(x,y,w,h,i)=>`<svg style="${P(x,y,w,h)}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${i}</svg>`;
+const bow=(x,y,s=1,c='#F4AFC0',d='#D97C95')=>S(x-110*s,y-80*s,220*s,200*s,`<g transform="scale(${s})"><path d="M110 70 C70 20 10 20 14 64 C18 104 74 98 110 80Z" fill="${c}" stroke="${d}" stroke-width="2.5"/><path d="M110 70 C150 20 210 20 206 64 C202 104 146 98 110 80Z" fill="${c}" stroke="${d}" stroke-width="2.5"/><path d="M40 56 C60 50 84 62 100 72 M180 56 C160 50 136 62 120 72" stroke="#fff" stroke-width="3" opacity=".7" fill="none"/><path d="M104 82 C90 120 70 160 58 192 L80 186 L92 196 C100 160 108 120 112 86Z" fill="${c}" stroke="${d}" stroke-width="2.5"/><path d="M116 82 C130 120 150 160 162 192 L140 186 L128 196 C120 160 112 120 108 86Z" fill="${c}" stroke="${d}" stroke-width="2.5"/><ellipse cx="110" cy="76" rx="15" ry="13" fill="${c}" stroke="${d}" stroke-width="2.5"/></g>`);
+const lace=(y,w=1280,flip=false)=>{let g=`<rect x="0" y="${flip?0:14}" width="${w}" height="16" fill="#fff"/>`;for(let x=0;x<w;x+=32){g+=`<path d="M${x} ${flip?16:14} a16 16 0 0 ${flip?0:1} 32 0" fill="#fff"/><circle cx="${x+16}" cy="${flip?20:18}" r="3.2" fill="#FBEFF1"/>`}return S(0,y,w,34,`<g ${flip?'':''}>${g}</g>`)};
+const pearls=(x,y,w,r=6)=>S(x,y-r-2,w,r*2+4,Array.from({length:Math.floor(w/(r*2.3))},(_,i)=>`<circle cx="${r+1+i*r*2.3}" cy="${r+2}" r="${r}" fill="url(#pearl)"/>`).join(''));
+const heart=(x,y,s,c='#A8324A')=>S(x-s,y-s,s*2,s*2,`<path d="M${s} ${s*1.8} C${-s*.4} ${s} ${s*.3} 0 ${s} ${s*.7} C${s*1.7} 0 ${s*2.4} ${s} ${s} ${s*1.8}Z" fill="${c}"/>`);
+const cherry=(x,y,s=1)=>S(x,y,120*s,130*s,`<g transform="scale(${s})"><path d="M60 8 C50 40 34 60 30 86 M60 8 C70 40 86 62 92 88" fill="none" stroke="#5B6B3A" stroke-width="3"/><path d="M60 8 C76 0 92 6 98 16 C84 20 70 16 60 8Z" fill="#7C9152"/><circle cx="30" cy="96" r="20" fill="#A8324A"/><circle cx="92" cy="98" r="20" fill="#A8324A"/><circle cx="24" cy="90" r="5" fill="#fff" opacity=".6"/><circle cx="86" cy="92" r="5" fill="#fff" opacity=".6"/></g>`);
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="pearl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#F3E7E4"/><stop offset="1" stop-color="#CBB5B3"/></radialGradient></defs></svg>`);
+const doily=(cx,cy,R)=>S(cx-R-20,cy-R-20,2*R+40,2*R+40,`<g transform="translate(${R+20} ${R+20})">${Array.from({length:40},(_,i)=>{const a=i/40*Math.PI*2;return `<circle cx="${R*Math.cos(a)}" cy="${R*Math.sin(a)}" r="${R*0.085}" fill="#fff"/>`}).join('')}<circle r="${R}" fill="#fff"/>${Array.from({length:40},(_,i)=>{const a=(i+.5)/40*Math.PI*2;return `<circle cx="${R*.93*Math.cos(a)}" cy="${R*.93*Math.sin(a)}" r="3" fill="#FBEFF1"/>`}).join('')}<circle r="${R*.86}" fill="none" stroke="#EBC9D0" stroke-width="1.5"/></g>`);
+render([
+`${lace(686)}${bow(640,118,.85)}
+<div class="k" style="${P(0,250,1280)}text-align:center">Maison Rosel · Spring 2027</div>
+<div class="cg" style="${P(0,280,1280)}text-align:center;font-size:96px">The Petal Edit</div>
+${pearls(530,420,220,5)}
+<div style="${P(0,450,1280)}text-align:center;font-size:20px">Six lip and cheek tints, hand-poured in small batches</div>`,
+`${doily(640,360,300)}${bow(900,150,.55)}
+<div class="k" style="${P(390,200,500)}text-align:center">The collection</div>
+<div class="cg" style="${P(390,236,500)}text-align:center;font-size:52px">Made for the first warm week</div>
+<div style="${P(430,380,420)}text-align:center;font-size:19px;line-height:1.6">Sheer, buildable colour that wears on lips and cheeks. Every shade is named after a flower from the founder's grandmother's garden in Provence.</div>`,
+`<div class="k" style="${P(0,60,1280)}text-align:center">Three to start with</div><div class="cg" style="${P(0,90,1280)}text-align:center;font-size:54px">Our best-loved shades</div>
+${S(140,250,1000,80,`<path d="M0 10 Q500 110 1000 10" fill="none" stroke="#E6D3D0" stroke-width="2"/>${Array.from({length:44},(_,i)=>{const t=i/43,x=t*1000,y=10+100*t*(1-t)*4*.5*2*.5;return `<circle cx="${x}" cy="${10+100*4*t*(1-t)*.5}" r="7" fill="url(#pearl)"/>`}).join('')}`)}
+${[['Peony','A cool petal pink','#C9677F'],['Sweet pea','The softest flush','#EBB1BF'],['Cherry','A just-bitten red','#A8324A']].map((d,i)=>`<div style="${P(205+i*330,330,220,250)}background:#fff;border-radius:110px 110px 14px 14px;border:1.5px solid #EBC9D0"></div><div style="${P(255+i*330,370,120,120)}border-radius:50%;background:${d[2]}"></div><div class="cg" style="${P(205+i*330,505,220)}text-align:center;font-size:34px">${d[0]}</div><div style="${P(205+i*330,548,220)}text-align:center;font-size:16px">${d[1]}</div>${heart(315+i*330,320,10,'#E58FA6')}`).join('')}`,
+`<div class="k" style="${P(140,70)}">What goes in</div><div class="cg" style="${P(140,98)}font-size:54px">Mostly oils you can name</div>${pearls(140,190,420,5)}
+${[['Rosehip oil',38],['Shea butter',24],['Beeswax',18],['Plant pigments',12],['Vitamin E',8]].map((b,i)=>`<div style="${P(140,250+i*72,200)}font-size:20px;text-align:right">${b[0]}</div><div style="${P(370,250+i*72,b[1]*16,30)}border-radius:15px;background:${['#A8324A','#D46A85','#E58FA6','#F0B4C3','#F4C6D0'][i]}"></div><div class="cg" style="${P(385+b[1]*16,240+i*72)}font-size:32px">${b[1]}%</div>`).join('')}
+${bow(1080,520,.6)}`,
+`<div class="k" style="${P(0,70,1280)}text-align:center">Launch</div><div class="cg" style="${P(0,98,1280)}text-align:center;font-size:54px">From the atelier to your table</div>
+${S(120,330,1040,40,`<path d="M0 20 C130 0 260 40 390 20 S650 0 780 20 S1040 40 1040 20" fill="none" stroke="#F4AFC0" stroke-width="7" stroke-linecap="round"/>`)}
+${[['March','Press preview'],['April','Pre-orders open'],['May','Shop launch'],['June','Pop-up in Paris']].map((d,i)=>`${bow(250+i*260,345,.32)}<div class="cg" style="${P(150+i*260,420,200)}text-align:center;font-size:36px">${d[0]}</div><div style="${P(150+i*260,470,200)}text-align:center;font-size:18px">${d[1]}</div>`).join('')}`,
+`${lace(0,1280,true)}${lace(686)}${cherry(860,180,1)}${bow(420,230,.55)}
+<div class="cg" style="${P(0,300,1280)}text-align:center;font-size:100px">Merci</div>
+${pearls(560,440,160,5)}
+<div class="k" style="${P(0,470,1280)}text-align:center">bonjour@maisonrosel.example</div>`
+]);
+</script></body></html>

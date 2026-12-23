@@ -27,6 +27,13 @@ for (const t of themes) {
   const dir = join(root, 'prompts', t.slug);
   for (const f of ['PROMPT.md', 'README.md']) if (!existsSync(join(dir, f))) fail(w, `missing ${f}`);
   for (let i = 0; i < 6; i++) if (!existsSync(join(dir, 'previews', `${i}.webp`))) fail(w, `missing previews/${i}.webp`);
+  const deck = join(root, 'tools/previews/decks', `${t.slug}.html`);
+  if (!existsSync(deck)) fail(w, `missing tools/previews/decks/${t.slug}.html`);
+  else {
+    const meta = readFileSync(deck, 'utf8').match(/<script type="application\/json" id="meta">([\s\S]*?)<\/script>/);
+    const deckFonts = meta ? (JSON.parse(meta[1]).roles || []).map(r => r[0]).sort().join('|') : '';
+    if (deckFonts !== [...t.fonts].sort().join('|')) fail(w, 'deck roles in tools/previews do not match fonts in data/themes.json');
+  }
   if (existsSync(join(dir, 'PROMPT.md'))) {
     const p = readFileSync(join(dir, 'PROMPT.md'), 'utf8');
     if (!p.includes('Ask me what the presentation is about first')) fail(w, 'PROMPT.md is missing the closing line');
@@ -36,10 +43,14 @@ for (const d of readdirSync(join(root, 'prompts'))) {
   if (statSync(join(root, 'prompts', d)).isDirectory() && !seen.has(d)) fail(d, 'folder in prompts/ is not listed in data/themes.json');
 }
 
+for (const f of readdirSync(join(root, 'tools/previews/decks'))) {
+  if (f.endsWith('.html') && !seen.has(f.slice(0, -5))) fail(`tools/previews/decks/${f}`, 'deck is not listed in data/themes.json');
+}
+
 // no em dashes in any markdown file
 function walk(dir) {
   for (const f of readdirSync(dir)) {
-    if (['node_modules', '.git', 'dist'].includes(f)) continue;
+    if (['node_modules', '.git', 'dist', '.fonts'].includes(f)) continue;
     const p = join(dir, f);
     if (statSync(p).isDirectory()) walk(p);
     else if (f.endsWith('.md') && readFileSync(p, 'utf8').includes('\u2014')) fail(p.replace(root + '/', ''), 'contains an em dash');

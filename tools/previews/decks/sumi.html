@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#F3EEE2;font-family:'BIZ UDPGothic';color:#1B1A18;font-size:20px}
+.slide:before{content:'';position:absolute;inset:0;background-image:radial-gradient(ellipse at 20% 30%,rgba(255,255,255,.5),transparent 45%),radial-gradient(ellipse at 80% 70%,rgba(160,140,100,.12),transparent 50%)}
+.mn{font-family:'Shippori Mincho';font-weight:700;line-height:1.15;color:#1B1A18}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Title beside an ensō, with a red seal","Three points between bamboo stalks","Bars as single brush strokes","Big figure inside an ensō","Quote under a plum branch","Closing with the seal"],
+"desc":"Sumi-e ink painting: black ink in every shade from solid to pale wash on warm washi paper, brush strokes that start heavy and lift to a dry tail, an ensō circle, bamboo and plum branches, a single red seal, and wide areas of untouched paper treated as part of the picture.",
+"mode":"Light","palette":{"bg":"#F3EEE2","surface":"#F8F4EA","border":"#1B1A18","accent":"#B7282E","soft":"#8C8A84","onAccent":"#F8F4EA","heading":"#1B1A18","body":"#1B1A18","muted":"#6B6862"},
+"series":["#1B1A18","#4A4845","#8C8A84","#B7282E"],"roles":[["Shippori Mincho","titles and figures"],["BIZ UDPGothic","body"]]}</script>
+<script>
+let sd=31;const r=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="brush" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="5" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="6" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="9" result="dry"/><feColorMatrix in="dry" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.75" result="dm"/><feComposite in="d" in2="dm" operator="in"/></filter>
+<filter id="wash"><feGaussianBlur stdDeviation="6"/><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="18"/></filter></defs></svg>`);
+const S=(x,y,w,h,i)=>`<svg style="${P(x,y,w,h)}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" overflow="visible">${i}</svg>`;
+function stroke(pts,wmax,c='#1B1A18',op=1){const L=[],R=[];for(let i=0;i<pts.length;i++){const t=i/(pts.length-1);const p=pts[i],q=pts[Math.min(i+1,pts.length-1)],o=pts[Math.max(i-1,0)];let dx=q[0]-o[0],dy=q[1]-o[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;const w=wmax*(t<.06?.5+t/.12:1)*(1-.8*Math.pow(t,1.3));L.push([p[0]-dy*w/2,p[1]+dx*w/2]);R.push([p[0]+dy*w/2,p[1]-dx*w/2])}const all=L.concat(R.reverse());return `<polygon points="${all.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${c}" opacity="${op}" filter="url(#brush)"/>`}
+const arc=(cx,cy,R,a0,a1,n=60)=>Array.from({length:n},(_,i)=>{const a=(a0+(a1-a0)*i/(n-1))*Math.PI/180;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+const enso=(cx,cy,R,w)=>stroke(arc(cx,cy,R,-70,250),w);
+const seal=(x,y,s,t='光')=>`<div style="${P(x,y,s,s)}background:#B7282E;border-radius:3px;display:flex;align-items:center;justify-content:center;color:#F3EEE2;font-family:'Shippori Mincho';font-weight:700;font-size:${s*.62}px;box-shadow:inset 0 0 0 ${s*.06}px #B7282E,inset 0 0 0 ${s*.1}px #F3EEE2;filter:url(#brush)">${t}</div>`;
+const bamboo=(x,y,h)=>{let s='';const seg=h/4;for(let k=0;k<4;k++)s+=stroke([[x,y+k*seg+6],[x+2,y+(k+1)*seg-6]],22,'#3B3A37',.9);for(let k=1;k<4;k++)s+=`<path d="M${x-14} ${y+k*seg} q14 -6 28 0" stroke="#1B1A18" stroke-width="4" fill="none" filter="url(#brush)"/>`;s+=stroke([[x,y+seg],[x+40,y+seg-20],[x+90,y+seg-14]],16,'#1B1A18',.85)+stroke([[x,y+2*seg],[x-50,y+2*seg-30],[x-100,y+2*seg-30]],14,'#4A4845',.8);return s};
+const plum=(x,y)=>stroke([[x,y],[x+120,y+40],[x+260,y+30],[x+400,y+90]],26,'#1B1A18')+stroke([[x+200,y+36],[x+250,y-20],[x+300,y-50]],12,'#2B2A27')+[[x+300,y-54],[x+150,y+48],[x+360,y+70],[x+250,y-18],[x+420,y+96]].map(p=>`<g>${[0,72,144,216,288].map(a=>`<circle cx="${p[0]+9*Math.cos(a*Math.PI/180)}" cy="${p[1]+9*Math.sin(a*Math.PI/180)}" r="7" fill="#B7282E" opacity=".85"/>`).join('')}<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#1B1A18"/></g>`).join('');
+render([
+`${S(0,0,1280,720,`${enso(880,330,220,46)}`)}${seal(1110,560,64)}
+<div style="${P(110,190)}font-size:17px;letter-spacing:.24em;color:#6B6862">KŌYŌ TEA HOUSE · KYOTO</div>
+<div class="mn" style="${P(110,230,520)}font-size:68px">An autumn of quiet growth</div>
+<div style="${P(110,430,440)}font-size:22px;line-height:1.55;color:#3B3A37">Results and plans for the owners, November 2027</div>`,
+`${S(0,0,1280,720,bamboo(110,40,640)+bamboo(1170,60,620))}<div class="mn" style="${P(250,90,800)}font-size:46px">Three things we kept simple</div>
+${[['One tea a season','A single house blend, picked by the master in each season'],['Ten seats','Every guest is served by the person who made the tea'],['No music','Only the kettle, the garden and the rain']].map((t,i)=>`<div class="mn" style="${P(250+i*290,250,250)}font-size:28px">${t[0]}</div><div style="${P(250+i*290,310,250)}font-size:19px;line-height:1.65;color:#3B3A37">${t[1]}</div>`).join('')}`,
+`<div class="mn" style="${P(110,70)}font-size:46px">Guests served each month</div><div style="${P(112,136)}font-size:18px;color:#6B6862">Hundreds, autumn 2027</div>
+${S(0,0,1280,720,[['Sep',4.2],['Oct',6.8],['Nov',9.1]].map((b,i)=>{const h=b[1]*44,x=360+i*240,y0=620;return stroke([[x,y0],[x+3,y0-h*.5],[x-2,y0-h]],62,i==2?'#1B1A18':'#4A4845',i==2?1:.85)+`<text x="${x}" y="${y0-h-30}" text-anchor="middle" font-family="Shippori Mincho" font-weight="700" font-size="34">${b[1]}</text><text x="${x}" y="${y0+40}" text-anchor="middle" font-family="BIZ UDPGothic" font-size="20" fill="#6B6862">${b[0]}</text>`}).join(''))}`,
+`${S(0,0,1280,720,enso(640,350,240,52))}<div class="mn" style="${P(440,270,400)}text-align:center;font-size:110px">92%</div><div style="${P(470,410,340)}text-align:center;font-size:20px;line-height:1.5;color:#3B3A37">of guests booked a second visit</div>${seal(1080,580,56,'秋')}`,
+`${S(0,0,1280,720,plum(560,120))}<div class="mn" style="${P(160,330,720)}font-size:38px;line-height:1.5">“I came in to escape the rain and stayed until the cups were cold.”</div><div style="${P(160,480)}font-size:18px;color:#6B6862">A guest, October</div>${seal(1080,560,56,'印')}`,
+`${S(0,0,1280,720,`${stroke([[200,520],[500,500],[800,520],[1080,500]],30,'#1B1A18',.85)}`)}<div class="mn" style="${P(0,260,1280)}text-align:center;font-size:64px">Thank you</div><div style="${P(0,360,1280)}text-align:center;font-size:20px;color:#6B6862">tea@koyo.example</div>${seal(610,580,60)}`
+]);
+</script></body></html>

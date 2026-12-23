@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#FFF8EC;font-family:'Outfit';color:#1A1A1A;font-size:20px}.bg{font-family:'Bricolage Grotesque';font-weight:800;line-height:1;letter-spacing:-.01em}.sel{position:absolute;left:0;bottom:0;width:1280px;height:30px;background:#FFF8EC;border-top:2px solid #1A1A1A;font-family:'Outfit';font-weight:700;font-size:13px;letter-spacing:.18em;display:flex;align-items:center;gap:60px;padding-left:24px;white-space:nowrap;overflow:hidden}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Title beside a panel of circle print","Three points on three different prints","Bars cut from printed cloth","Big number on a fan print","Quote framed by a leaf print","Closing"],
+"desc":"African wax print, the bold resist-dyed cotton also called Ankara: large repeated motifs such as concentric circles, fans and leaves in five or six saturated colours, a faint crackle where the wax broke, and the selvedge line printed along the edge of the cloth with the maker, the quality and the design number.",
+"mode":"Light","palette":{"bg":"#FFF8EC","surface":"#FFFFFF","border":"#1A1A1A","accent":"#E8631A","soft":"#F4B41A","onAccent":"#FFFFFF","heading":"#1A1A1A","body":"#1A1A1A","muted":"#5A5048"},
+"series":["#E8631A","#1D3E8C","#C2185B","#1E8C4E","#F4B41A"],"roles":[["Bricolage Grotesque","titles and numbers"],["Outfit","body and selvedge line"]]}</script>
+<script>
+let sd=23;const r=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};
+const O='#E8631A',Y='#F4B41A',B='#1D3E8C',M='#C2185B',G='#1E8C4E',K='#1A1A1A',W='#FFF8EC';
+const circ=(id,bg,a,b,c)=>`<pattern id="${id}" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="${bg}"/>${[[30,30],[90,90]].map(p=>[52,40,28,16,6].map((rr,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${rr/2+(i==0?2:0)}" fill="${[a,W,b,c,W][i]}"/>`).join('')).join('')}${[[90,30],[30,90]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="${c}"/><circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${W}"/>`).join('')}</pattern>`;
+const fan=(id,bg,a,b)=>`<pattern id="${id}" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="scale(1.7)"><rect width="80" height="80" fill="${bg}"/>${[0,40].map(y=>[0,40].map(x=>`<path d="M${x} ${y+40} A40 40 0 0 1 ${x+40} ${y}" fill="none" stroke="${a}" stroke-width="7"/><path d="M${x} ${y+40} A26 26 0 0 1 ${x+26} ${y+14}" fill="none" stroke="${b}" stroke-width="6"/><path d="M${x} ${y+40} A12 12 0 0 1 ${x+12} ${y+28}" fill="none" stroke="${a}" stroke-width="5"/>`).join('')).join('')}</pattern>`;
+const leaf=(id,bg,a,b)=>`<pattern id="${id}" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="${bg}"/><ellipse cx="30" cy="30" rx="26" ry="11" fill="${a}" transform="rotate(-35 30 30)"/><path d="M10 44 L50 16" stroke="${bg}" stroke-width="2.5"/><ellipse cx="78" cy="74" rx="26" ry="11" fill="${b}" transform="rotate(35 78 74)"/><path d="M58 60 L98 88" stroke="${bg}" stroke-width="2.5"/><circle cx="78" cy="22" r="7" fill="${Y}"/><circle cx="24" cy="80" r="7" fill="${W}"/></pattern>`;
+let crack='';for(let i=0;i<40;i++){let x=r()*1280,y=r()*720,d=`M${x.toFixed(0)} ${y.toFixed(0)}`;for(let k=0;k<6;k++){x+=(r()-.5)*90;y+=(r()-.5)*90;d+=` L${x.toFixed(0)} ${y.toFixed(0)}`}crack+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="1.3" opacity=".28"/>`}
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute"><defs>${circ('c1',M,O,B,Y)}${circ('c2',B,Y,M,G)}${fan('f1',O,B,Y)}${fan('f2',G,Y,W)}${leaf('l1',B,G,O)}${leaf('l2',Y,M,B)}</defs></svg>`);
+const cloth=(x,y,w,h,pat)=>`<svg style="${P(x,y,w,h)}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="url(#${pat})"/>${crack}</svg>`;
+const sel=`<div class="sel"><span>WRAPPER STUDIO · GUARANTEED REAL WAX PRINT</span><span>DESIGN No. 2027/14</span><span>6 YARDS · 100% COTTON</span><span>WRAPPER STUDIO · GUARANTEED REAL WAX PRINT</span></div>`;
+render([
+`${cloth(640,0,640,690,'c1')}${sel}
+<div style="${P(80,150)}font-size:16px;font-weight:700;letter-spacing:.18em;color:${M}">WRAPPER STUDIO · ACCRA</div>
+<div class="bg" style="${P(80,190,520)}font-size:72px">Made to measure, made to be seen</div>
+<div style="${P(80,530,500)}font-size:23px;line-height:1.45">Plans for a second studio and an online fitting service, 2027</div>`,
+`${sel}<div class="bg" style="${P(80,60,1100)}font-size:50px">Three things that set us apart</div>
+${[['Our own prints','Twelve designs a year, printed for us in small runs','c2'],['One tailor per client','The same hands from first fitting to final hem','f2'],['Three-week turnaround','From measuring to collection, every time','l2']].map((c,i)=>`${cloth(80+i*380,170,340,200,c[2])}<div class="bg" style="${P(80+i*380,400,340)}font-size:30px">${c[0]}</div><div style="${P(80+i*380,486,330)}font-size:20px;line-height:1.45;color:#5A5048">${c[1]}</div>`).join('')}`,
+`${sel}<div class="bg" style="${P(80,60,1100)}font-size:50px">Orders per quarter, 2026</div>
+${[['Q1',180,'c1'],['Q2',240,'f1'],['Q3',310,'l1'],['Q4',420,'c2']].map((b,i)=>`<div style="${P(80,190+i*112)}font-size:24px;font-weight:700">${b[0]}</div>${cloth(170,176+i*112,b[1]*2.2,70,b[2])}<div class="bg" style="${P(190+b[1]*2.2,186+i*112)}font-size:40px">${b[1]}</div>`).join('')}`,
+`${cloth(0,0,1280,690,'f1')}${sel}<div style="${P(340,150,600,380)}background:${W};border:6px solid ${K};border-radius:50%"></div>
+<div class="bg" style="${P(340,250,600)}text-align:center;font-size:120px;color:${M}">1,150</div><div style="${P(440,390,400)}text-align:center;font-size:22px">garments made last year, each fitted three times</div>`,
+`${cloth(0,0,1280,690,'l1')}${sel}<div style="${P(180,130,920,420)}background:${W};border:6px solid ${K}"></div>
+<div class="bg" style="${P(240,180,800)}font-size:42px;line-height:1.25;font-weight:700">“I wore it to my sister's wedding and three aunties asked for the number before the cake was cut.”</div>
+<div style="${P(240,450)}font-size:20px;color:#5A5048">Client, Kumasi</div>`,
+`${cloth(0,0,560,690,'c2')}${sel}<div class="bg" style="${P(640,250,560)}font-size:84px">Medaase</div><div style="${P(640,360,560)}font-size:24px">Thank you · hello@wrapperstudio.example</div>`
+]);
+</script></body></html>

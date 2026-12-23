@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#0B0B0B;font-family:'Josefin Sans';color:#F2E6C8;font-size:18px}.lm{font-family:'Limelight';color:#D4AF37;line-height:1.05}.po{font-family:'Poiret One';letter-spacing:.32em;text-transform:uppercase;color:#F2E6C8}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Title over a sunburst inside a stepped frame","Three figures on stepped plinths","Bars drawn as setback towers","Marquee with a bulb border","Timeline on streamline speed lines","Closing under a fan"],
+"desc":"Art Deco from its posters and picture palaces: strict symmetry, sunbursts, stepped ziggurat frames and setback towers, chevrons and streamline speed lines, a high-contrast display face with spaced geometric capitals, gold and jade on black, and a bulb-lit marquee for the big announcement.",
+"mode":"Dark","palette":{"bg":"#0B0B0B","surface":"#0F4C45","border":"#D4AF37","accent":"#D4AF37","soft":"#F2E6C8","onAccent":"#0B0B0B","heading":"#D4AF37","body":"#F2E6C8","muted":"#B9AE92"},
+"series":["#D4AF37","#0F4C45","#F2E6C8","#B5332E"],"roles":[["Limelight","titles and numbers"],["Poiret One","spaced capitals"],["Josefin Sans","body"]]}</script>
+<script>
+const G='#D4AF37',J='#0F4C45',C='#F2E6C8';
+const S=(x,y,w,h,i)=>`<svg style="${P(x,y,w,h)}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${i}</svg>`;
+const rays=(cx,cy,n,r,a0=180,a1=360,c=G,o=.9)=>{let g='';for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*Math.PI/180;g+=`<line x1="${cx}" y1="${cy}" x2="${cx+r*Math.cos(a)}" y2="${cy+r*Math.sin(a)}" stroke="${c}" stroke-width="${i%2?1.2:2.4}" opacity="${o}"/>`;}return g};
+const step=(x,y,w,h,c=G)=>`<path d="M${x} ${y+h} V${y+40} H${x+30} V${y+20} H${x+60} V${y} H${x+w-60} V${y+20} H${x+w-30} V${y+40} H${x+w} V${y+h} Z" fill="none" stroke="${c}" stroke-width="2"/>`;
+const chev=(x,y,n,c=G)=>{let g='';for(let i=0;i<n;i++)g+=`<path d="M${x+i*28} ${y} l14 14 l14 -14" fill="none" stroke="${c}" stroke-width="2.5"/>`;return g};
+const bulbs=(x,y,w,h,gap=26)=>{let g='';for(let i=0;i<=w/gap;i++){g+=`<circle cx="${x+i*gap}" cy="${y}" r="6"/><circle cx="${x+i*gap}" cy="${y+h}" r="6"/>`}for(let i=1;i<h/gap;i++){g+=`<circle cx="${x}" cy="${y+i*gap}" r="6"/><circle cx="${x+w}" cy="${y+i*gap}" r="6"/>`}return `<g fill="#FFE9A8" style="filter:drop-shadow(0 0 5px #FFD36B)">${g}</g>`};
+render([
+`${S(0,0,1280,720,`<rect width="1280" height="720" fill="#0B0B0B"/>${rays(640,720,48,760,180,360,G,.35)}<rect x="280" y="110" width="720" height="610" fill="#0B0B0B"/>${step(280,110,720,610)}${step(300,130,680,590,'#8C7426')}${chev(544,620,7)}`)}
+<div class="po" style="${P(280,210,720)}text-align:center;font-size:16px">Restoring a 1928 picture palace</div>
+<div class="lm" style="${P(280,260,720)}text-align:center;font-size:84px">The Orpheum<br>Revival</div>
+<div style="${P(560,470,160,2)}background:${G}"></div>
+<div class="po" style="${P(280,500,720)}text-align:center;font-size:14px">Trustees' meeting · March 2027</div>`,
+`<div class="po" style="${P(0,70,1280)}text-align:center;font-size:16px;color:${G}">The appeal so far</div>
+<div class="lm" style="${P(0,110,1280)}text-align:center;font-size:52px;color:${C}">£4.2M raised of £6M</div>
+${S(0,0,1280,720,[[190,2,'1,840','donors'],[490,1,'70%','of target'],[790,0,'£510K','largest gift']].map((d,i)=>{const h=[230,280,230][i],y=650-h,x=[150,490,830][i];return `<path d="M${x} 650 V${y+30} H${x+20} V${y+12} H${x+40} V${y} H${x+260} V${y+12} H${x+280} V${y+30} H${x+300} V650 Z" fill="${i==1?J:'#141414'}" stroke="${G}" stroke-width="2"/><text x="${x+150}" y="${y+110}" text-anchor="middle" font-family="Limelight" font-size="60" fill="${G}">${d[2]}</text><text x="${x+150}" y="${y+160}" text-anchor="middle" font-family="Poiret One" font-size="17" letter-spacing="5" fill="${C}">${d[3].toUpperCase()}</text>`}).join('')+chev(570,210,5))}`,
+`<div class="po" style="${P(0,60,1280)}text-align:center;font-size:16px;color:${G}">Seats sold per season</div>
+<div class="lm" style="${P(0,100,1280)}text-align:center;font-size:46px;color:${C}">Attendance tripled after the 2024 reopening</div>
+${S(140,190,1000,480,(()=>{const d=[['2022',14],['2023',19],['2024',38],['2025',47],['2026',58]];let g=`<line x1="0" y1="430" x2="1000" y2="430" stroke="${G}" stroke-width="2"/>`;d.forEach((b,i)=>{const h=b[1]*6,x=70+i*190,w=110,y=430-h,f=i==4?G:J;g+=`<path d="M${x} 430 V${y+40} H${x+14} V${y+20} H${x+30} V${y} H${x+w-30} V${y+20} H${x+w-14} V${y+40} H${x+w} V430 Z" fill="${f}" stroke="${G}" stroke-width="2"/><line x1="${x+w/2}" y1="${y}" x2="${x+w/2}" y2="${y-24}" stroke="${G}" stroke-width="2"/><text x="${x+w/2}" y="${y-34}" text-anchor="middle" font-family="Limelight" font-size="24" fill="${i==4?G:C}">${b[1]}K</text><text x="${x+w/2}" y="462" text-anchor="middle" font-family="Poiret One" font-size="18" letter-spacing="3" fill="${C}">${b[0]}</text>`});return g})())}`,
+{bg:'#120F0A',h:`${S(0,0,1280,720,`<path d="M190 150 H1090 L1150 260 H130 Z" fill="${J}" stroke="${G}" stroke-width="3"/><rect x="160" y="260" width="960" height="300" fill="#1A1610" stroke="${G}" stroke-width="3"/>${bulbs(185,285,910,250)}${rays(640,150,20,120,200,340,G,.6)}`)}
+<div class="po" style="${P(130,182,1020)}text-align:center;font-size:20px;color:${C}">The Orpheum presents</div>
+<div class="lm" style="${P(200,320,880)}text-align:center;font-size:70px;color:#FFE9A8;text-shadow:0 0 14px rgba(255,211,107,.55)">Opening Night</div>
+<div class="po" style="${P(200,430,880)}text-align:center;font-size:24px;color:${C}">Friday 12 March 2027 · 7 pm</div>`},
+`<div class="po" style="${P(0,70,1280)}text-align:center;font-size:16px;color:${G}">Restoration plan</div>
+<div class="lm" style="${P(0,110,1280)}text-align:center;font-size:46px;color:${C}">Four phases to the first screening</div>
+${S(80,300,1120,200,`<line x1="0" y1="60" x2="1120" y2="60" stroke="${G}" stroke-width="3"/><line x1="0" y1="72" x2="1120" y2="72" stroke="${G}" stroke-width="1.5"/><line x1="0" y1="82" x2="1120" y2="82" stroke="${G}" stroke-width="1"/>`+[['Roof and façade','Spring 2025'],['Auditorium plaster','Winter 2025'],['Projection and sound','Summer 2026'],['Lobby and bar','Winter 2026']].map((p,i)=>{const x=140+i*280;return `<path d="M${x} 40 l20 30 l-20 30 l-20 -30 z" fill="${i==3?G:'#0B0B0B'}" stroke="${G}" stroke-width="2.5"/><text x="${x}" y="140" text-anchor="middle" font-family="Josefin Sans" font-weight="600" font-size="22" fill="${C}">${p[0]}</text><text x="${x}" y="172" text-anchor="middle" font-family="Poiret One" font-size="16" letter-spacing="3" fill="${G}">${p[1].toUpperCase()}</text>`}).join(''))}`,
+`${S(0,0,1280,720,`${rays(640,560,36,380,180,360,G,.55)}<path d="M260 560 A380 380 0 0 1 1020 560 Z" fill="none" stroke="${G}" stroke-width="3"/><path d="M380 560 A260 260 0 0 1 900 560 Z" fill="#0B0B0B" stroke="${G}" stroke-width="2"/><rect x="0" y="560" width="1280" height="160" fill="${J}"/><line x1="0" y1="560" x2="1280" y2="560" stroke="${G}" stroke-width="3"/>${chev(542,600,8)}`)}
+<div class="lm" style="${P(380,400,520)}text-align:center;font-size:62px">Thank you</div>
+<div class="po" style="${P(0,650,1280)}text-align:center;font-size:15px">friends@orpheum.example</div>`
+]);
+</script></body></html>

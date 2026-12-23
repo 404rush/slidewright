@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{font-family:'Mulish';color:#44524A;background:#fff}
+.s{font-family:'Literata'} h1,h2{font-family:'Literata';font-weight:600;color:#1F3D30;letter-spacing:-0.01em}
+.ft{position:absolute;left:64px;bottom:26px;font-size:11px;color:#66705F}
+.st h3{font-family:'Literata';font-size:21px;font-weight:600;color:#1F3D30;margin:16px 0 10px}.st p{font-size:15px;line-height:1.45;margin:0 0 8px}
+.mini{position:absolute;left:64px;top:40px;font-size:13px;color:#66705F;display:flex;gap:22px}.mini b{color:#1F3D30;border-bottom:3px solid #E3A13A}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover","Problem","Logic model","Evidence","Voices","The ask"],
+"desc":"A funding pitch for nonprofits that traces every rupee or dollar to an outcome. The cover leads with cost per outcome, and the logic model is drawn as one line of reasoning instead of five boxes.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#1F3D30","border":"#E3E7E0","accent":"#E3A13A","soft":"#FBEFD9","onAccent":"#1F3D30","heading":"#1F3D30","body":"#44524A","muted":"#66705F"},
+"series":["#1F3D30","#E3A13A","#A84E32","#B9C7BC"],"roles":[["Literata","heading and quotes"],["Mulish","body"]]}</script>
+<script>
+const mini=c=>`<div class="mini">${['Inputs','Activities','Outputs','Outcomes','Impact'].map(x=>x==c?`<b>${x}</b>`:`<span>${x}</span>`).join('<span>→</span>')}</div>`;
+const ft=n=>`<div class="ft">Saathi Learning Trust · Reg. no. E-24117 · ${n}</div>`;
+render([
+{bg:'#1F3D30',h:`<div style="${P(72,64)}font-size:15px;color:#B9C7BC">Saathi Learning Trust · Funding proposal 2027</div>
+<div class="s" style="${P(72,200)}display:flex;align-items:baseline;gap:26px;color:#F4F1E6">
+<div><div style="font-size:62px;font-weight:600">$120,000</div><div style="font-family:Mulish;font-size:14px;color:#B9C7BC;margin-top:8px">Programme budget, one year</div></div><div style="font-size:52px;color:#B9C7BC">÷</div>
+<div><div style="font-size:62px;font-weight:600">800</div><div style="font-family:Mulish;font-size:14px;color:#B9C7BC;margin-top:8px;width:220px">Girls who complete secondary school</div></div><div style="font-size:52px;color:#B9C7BC">=</div>
+<div><div style="font-size:72px;font-weight:700;color:#E3A13A">$150</div><div style="font-family:Mulish;font-size:14px;color:#B9C7BC;margin-top:8px">Per completion</div></div></div>
+<div style="${P(72,430,760)}font-size:22px;line-height:1.5;color:#F4F1E6">We are asking for $120,000 to run mentoring circles in 42 villages of Barmer from April 2027 to March 2028.</div>`},
+`${mini('Inputs')}<h2 style="${P(64,100,1000)}font-size:40px;line-height:1.15">Three in ten girls in rural Barmer leave school before class 10</h2>
+<div class="s" style="${P(64,270)}font-size:130px;font-weight:600;color:#A84E32;line-height:1">31%</div><div style="${P(68,430,520)}font-size:16px;color:#66705F">Dropout before class 10, Barmer district, girls, 2024. Source: UDISE+ 2024-25</div>
+<div class="s" style="${P(720,290,480)}font-size:28px;font-style:italic;line-height:1.4;color:#1F3D30">“My mother needed me at home once my brother started college.”<div style="font-family:Mulish;font-style:normal;font-size:13px;color:#66705F;margin-top:12px">Pooja, 16, Chohtan block</div></div>${ft(2)}`,
+`<h2 style="${P(64,52,1060)}font-size:36px;line-height:1.15">Mentoring keeps girls in school, and finishing school is the outcome this grant pays for</h2>
+<svg style="${P(64,190)}" width="1152" height="20"><line x1="0" y1="10" x2="1140" y2="10" stroke="#1F3D30" stroke-width="2"/><g fill="#1F3D30"><path d="M186 4 L198 10 L186 16Z"/><path d="M436 4 L448 10 L436 16Z"/><path d="M640 4 L652 10 L640 16Z"/><path d="M948 4 L960 10 L948 16Z"/><path d="M1136 4 L1148 10 L1136 16Z"/></g></svg>
+<div style="${P(64,206)}display:flex;gap:44px"><div class="st" style="width:160px"><h3>Inputs</h3><p>$120,000 a year</p><p>42 mentors from the villages</p><p>Bus passes for 3 routes</p></div>
+<div class="st" style="width:210px"><h3>Activities</h3><p>Weekly mentoring circles of 25 girls</p><p>Study camps before board exams</p><p>A home visit after three absences</p></div>
+<div class="st" style="width:160px"><h3>Outputs</h3><p>1,100 girls enrolled</p><p>94% circle attendance</p></div>
+<div class="st" style="width:262px"><h3 style="display:inline-block;border-bottom:4px solid #E3A13A;padding-bottom:2px">Outcomes</h3><p style="color:#1F3D30;font-weight:700;font-size:17px">800 girls complete class 10</p><p>Dropout falls from 31% to 12%</p><p>Fewer marriages before 18</p></div>
+<div class="st" style="width:150px"><h3>Impact</h3><p>Higher lifetime earnings</p><p>Their own daughters stay in school</p></div></div>${ft(3)}`,
+`${mini('Outcomes')}<h2 style="${P(64,100,1000)}font-size:40px;line-height:1.15">Our girls finish class 10 at almost twice the rate of the comparison schools</h2>
+<div style="${P(64,300,820)}">${hbars({w:820,data:[['Saathi circles, 2025',78],['Matched schools, 2025',41]],color:'#B9C7BC',focus:0,fc:'#1F3D30',font:'Mulish',lab:'#1F3D30',lw:220,bh:44,gap:26,fs:16,valFmt:v=>v+'%'})}</div>
+<div style="${P(64,470,820)}font-size:14px;color:#66705F;line-height:1.55">Class 10 completion. n = 1,026 participants and a matched comparison group from 14 schools in the same district. External evaluation by the Institute of Development Studies, Jaipur.</div>${ft(4)}`,
+`${mini('Impact')}<div class="s" style="${P(140,200,1000)}font-size:40px;font-style:italic;line-height:1.35;color:#1F3D30">“I was the first in my family to sit the board exam. Now my sister asks me to check her homework.”</div>
+<div style="${P(140,410,800)}font-size:15px;color:#66705F">Rekha, Sindhari village · Shared with consent</div><div style="${P(140,400,90)}border-top:4px solid #E3A13A"></div>${ft(5)}`,
+`<h2 style="${P(64,56,1000)}font-size:40px">Three ways to fund the 2027 cohort</h2>
+<div style="${P(64,170,640)}border-top:2px solid #1F3D30;padding-top:20px"><div class="s" style="font-size:72px;font-weight:700;color:#1F3D30">$120,000</div><div style="font-size:18px;margin-top:8px;line-height:1.5">The full programme for one year: 42 circles, 1,100 girls, and the external evaluation.</div><div style="margin-top:14px;width:80px;border-top:4px solid #E3A13A"></div></div>
+<div style="${P(780,170,430)}border-top:1px solid #B9C7BC;padding-top:20px"><div class="s" style="font-size:40px;font-weight:600;color:#1F3D30">$15,000</div><div style="font-size:16px;margin-top:6px">One mentoring circle of 25 girls for a year</div></div>
+<div style="${P(780,360,430)}border-top:1px solid #B9C7BC;padding-top:20px"><div class="s" style="font-size:40px;font-weight:600;color:#1F3D30">$4,000</div><div style="font-size:16px;margin-top:6px">Exam-season study camps for one block</div></div>
+<div style="${P(64,560)}font-size:16px">anita@saathitrust.org</div>${ft(6)}`
+]);
+</script></body></html>

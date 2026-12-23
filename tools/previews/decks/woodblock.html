@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#F3ECDD;font-family:'Zen Old Mincho';color:#3A3631}
+.y{font-family:'Yuji Syuku';color:#1B1A19;line-height:1.2}
+.tz{position:absolute;border:2px solid #1B1A19;background:#DDE7E3;writing-mode:vertical-rl;font-family:'Yuji Syuku';color:#1B1A19;display:flex;align-items:center;justify-content:flex-start;padding:22px 10px;letter-spacing:.12em}
+.cap{color:#625C53;font-size:14px}
+.bk{position:absolute;left:0;top:0;width:1280px;height:108px;background:linear-gradient(#1F4E79,rgba(31,78,121,0))}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover (tanzaku, waves and mist)","Text column with wave motif","Section","Keyline bar chart","Mist band and quote","Closing"],
+"desc":"Japanese woodblock printing on washi: flat colour inside ink keylines, Prussian blue, a seigaiha wave band, long kasumi mist bands, a tall tanzaku cartouche for the title and the one permitted fade across the top.",
+"mode":"Light","palette":{"bg":"#F3ECDD","surface":"#DDE7E3","border":"#1B1A19","accent":"#1F4E79","soft":"#D3DEE8","onAccent":"#F3ECDD","heading":"#1B1A19","body":"#3A3631","muted":"#625C53"},
+"series":["#1F4E79","#C9452E","#D7B46A","#22305A"],"roles":[["Yuji Syuku","brush titles, Japanese and Latin"],["Zen Old Mincho","body text"]]}</script>
+<script>
+const PB='#1F4E79',SK='#DDE7E3',VM='#C9452E',OC='#D7B46A',INK='#1B1A19';
+const waves=(y,h,w=1280)=>{let g='';const r=36;for(let row=0;row*r*.5<h+r;row++)for(let x=(row%2?r:0)-r;x<w+r;x+=r*2){const cy=row*r*.5+r;[1,.72,.44].forEach((k,j)=>g+=`<circle cx="${x}" cy="${cy}" r="${r*k}" fill="${j%2?SK:PB}" stroke="${INK}" stroke-width="1.5"/>`)}return `<svg style="${P(0,y)}" width="${w}" height="${h}">${g}</svg>`};
+const mist=(x,y,w,h,c=SK)=>`<div style="${P(x,y,w,h)}background:${c};border-radius:${h/2}px"></div>`;
+const seal=(x,y,t)=>`<div style="${P(x,y,46,46)}background:${VM};color:#F3ECDD;font-family:'Yuji Syuku';font-size:16px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;line-height:1">${t}</div>`;
+const tz=(x,y,w,h,t,fs)=>`<div class="tz" style="${P(x,y,w,h)}font-size:${fs}px">${t}</div>`;
+render([
+`<div class="bk"></div>${waves(560,160)}${mist(-60,470,760,54)}${mist(520,520,900,40,OC)}${tz(1080,40,130,500,'渦フェリー新ダイヤ',42)}<div style="${P(80,180,820)}"><div class="y" style="font-size:72px">Uzu Ferry: the new island timetable</div><div style="font-size:19px;margin-top:20px">From 1 April 2027 · Briefing for harbour staff · 9 March 2027</div></div>${seal(80,430,'渦')}`,
+`<div class="bk"></div>${tz(1130,30,90,300,'時刻表',34)}<div style="${P(90,140,620)}"><div class="y" style="font-size:46px">Two more sailings each day</div><div style="font-size:19px;line-height:1.8;margin-top:24px">Boats now leave every 90 minutes from 06:30 to 21:30, up from every two hours. The last boat back from Shiraishi moves from 19:00 to 21:30, so islanders can work a full day on the mainland.</div></div>${waves(560,160,520).replace('left:0px','left:760px')}`,
+`<div class="bk"></div>${waves(560,160)}${mist(-40,400,900,50)}${tz(1080,40,120,440,'第二部',48)}<div style="${P(90,240)}"><div class="cap">Part two</div><div class="y" style="font-size:70px">Fares and boats</div></div>`,
+`<div class="bk"></div>${tz(1130,30,90,300,'乗客数',34)}<div class="y" style="${P(90,120)}font-size:44px">Passengers per month, 2026</div><svg style="${P(90,220)}" width="1000" height="420" font-family="Zen Old Mincho">${[['Jan',18],['Mar',22],['May',34],['Jul',51],['Aug',58],['Oct',31],['Dec',20]].map((d,i)=>{const x=20+i*140,h=d[1]*5.4,f=i==4;return `<rect x="${x}" y="${360-h}" width="90" height="${h}" fill="${f?VM:PB}" stroke="${INK}" stroke-width="2"/><text x="${x+45}" y="${348-h}" text-anchor="middle" font-size="20" fill="${INK}">${d[1]}k</text><text x="${x+45}" y="392" text-anchor="middle" font-size="17" fill="${INK}">${d[0]}</text>`}).join('')}<line x1="0" x2="1000" y1="361" y2="361" stroke="${INK}" stroke-width="2"/></svg><div class="cap" style="${P(90,650)}">August peak: 58,000 passengers, the busiest month since the route opened</div>`,
+`<div class="bk"></div>${mist(-80,250,1440,200,SK)}${mist(400,420,700,40,OC)}<div style="${P(160,280,960)}"><div class="y" style="font-size:38px;line-height:1.5">“With the 21:30 boat I can take the evening shift at the hospital and still sleep at home.”</div><div class="cap" style="margin-top:14px;font-size:16px">Aiko Mori, nurse, Shiraishi island</div></div>`,
+`<div class="bk"></div>${waves(560,160)}${mist(300,470,900,48,OC)}${tz(1050,40,170,500,'ありがとう',60)}<div style="${P(80,220,820)}"><div class="y" style="font-size:66px">Thank you</div><div style="font-size:19px;margin-top:20px">Timetables at every pier from 20 March · ops@uzuferry.example</div></div>${seal(80,430,'渦')}`
+]);
+</script></body></html>

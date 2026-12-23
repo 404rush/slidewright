@@ -1,0 +1,19 @@
+{
+  "name": "slidewright-previews",
+  "version": "1.0.0",
+  "description": "Renders the preview decks into the six WebP previews of each theme.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "setup": "npm install && npx playwright install chromium",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.1",
+    "sharp": "0.35.6"
+  }
+}

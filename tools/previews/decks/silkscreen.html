@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#141414;font-family:'Questrial';color:#141414}
+.bw{font-family:'Bowlby One';text-transform:uppercase;line-height:1}
+.wp{position:absolute;background:#fff;padding:40px}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover (four colorways)","Repeat grid and point","Nine tiles","Stacked tile chart","Quote","Closing"],
+"desc":"Pop-art screen printing built on repetition. The same subject is printed again and again in four clashing colourways, each with its black key layer slightly off-register, and the message sits on one plain white tile.",
+"mode":"Dark","palette":{"bg":"#141414","surface":"#FFFFFF","border":"#141414","accent":"#FF4F9A","soft":"#FFD3E6","onAccent":"#141414","heading":"#141414","body":"#141414","muted":"#3D3D3D"},
+"series":["#FF4F9A","#FF7A1A","#7B4DE0","#E0302B"],"roles":[["Bowlby One","titles and figures, uppercase"],["Questrial","body text"]]}</script>
+<script>
+const CW=[['#FF4F9A','#B8E03A'],['#FF7A1A','#23B5C8'],['#7B4DE0','#FFD23F'],['#E0302B','#9FE2C6']];
+const phones=`<path d="M22 64 V48 A38 38 0 0 1 98 48 V64" fill="none" stroke-width="10" stroke="currentColor"/><rect x="10" y="58" width="26" height="40" rx="10"/><rect x="84" y="58" width="26" height="40" rx="10"/>`;
+const subj=(c,fill,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 120 120"><g fill="${fill}" style="color:${fill}">${phones}</g><g fill="none" stroke="#141414" stroke-width="2.5" transform="translate(3 2)" style="color:#141414">${phones.replace('stroke-width="10"','stroke-width="2.5"')}</g></svg>`;
+const word=(t,fill,s)=>`<div style="position:relative;font-family:'Bowlby One';font-size:${s}px;line-height:1"><span style="color:${fill}">${t}</span><span style="position:absolute;left:3px;top:2px;color:transparent;-webkit-text-stroke:2.5px #141414">${t}</span></div>`;
+const tile=(x,y,w,h,cw,inner)=>`<div style="${P(x,y,w,h)}background:${cw[0]};display:flex;align-items:center;justify-content:center">${inner}</div>`;
+render([
+`${CW.map((c,i)=>tile((i%2)*640,Math.floor(i/2)*360,640,360,c,word('LOOP',c[1],210))).join('')}<div style="${P(470,322,340,76)}background:#fff;display:flex;align-items:center;justify-content:center;font-size:19px">Launch plan · 2 March 2027</div>`,
+`${[0,1,2].map(i=>tile((i%2)*320,Math.floor(i/2)*360,320,360,CW[i],subj(0,CW[i][1],200))).join('')}<div style="${P(320,360,320,360)}background:#fff;padding:34px;display:flex;align-items:center"><div class="bw" style="font-size:30px">One pair, four colours</div></div><div class="wp" style="${P(680,80,540,560)}"><div class="bw" style="font-size:52px">Colour is the product</div><div style="font-size:20px;line-height:1.55;margin-top:24px">In our 2026 survey, 58% of buyers under 30 said colour decided between two similar headphones. Loop ships in four colourways from day one, and the case matches the band.</div></div>`,
+`${Array.from({length:9},(_,i)=>i==4?`<div style="${P(426,240,428,240)}background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><div class="bw" style="font-size:44px">38 hours</div><div style="font-size:18px;margin-top:8px">battery per charge, case included</div></div>`:tile((i%3)*426+(i%3==2?1:0),Math.floor(i/3)*240,i%3==2?427:426,240,CW[i%4],word('38H',CW[i%4][1],110))).join('')}`,
+`<div style="${P(0,0,1280,720)}background:#fff"></div><div class="bw" style="${P(60,44)}font-size:44px">Pre-orders by colourway</div><div style="${P(60,140,1160,500)}display:flex;align-items:flex-end;gap:70px">${[['Pink and lime',7,'3,480'],['Orange and turquoise',5,'2,510'],['Violet and yellow',9,'4,420'],['Red and mint',4,'1,960']].map((d,i)=>`<div style="width:220px"><div class="bw" style="font-size:34px;margin-bottom:10px">${d[2]}</div>${Array.from({length:d[1]},()=>`<div style="height:40px;background:${CW[i][0]};margin-top:4px;position:relative"><div style="position:absolute;left:3px;top:2px;right:-3px;bottom:-2px;border:2px solid #141414"></div></div>`).join('')}<div style="font-size:17px;margin-top:12px">${d[0]}</div></div>`).join('')}</div>`,
+`${[3,0,1,2].map((c,i)=>tile(780+(i%2)*250,110+Math.floor(i/2)*250,250,250,CW[c],subj(0,CW[c][1],150))).join('')}<div class="wp" style="${P(60,110,660,500)}"><div class="bw" style="font-size:40px;line-height:1.2">“I bought the red pair to match my bike and the violet ones for my sister.”</div><div style="font-size:18px;margin-top:30px">Tomás Reyes, beta tester, Lisbon</div></div>`,
+`${CW.map((c,i)=>i==3?`<div style="${P(640,360,640,360)}background:#fff;padding:50px"><div class="bw" style="font-size:48px">Thank you</div><div style="font-size:19px;line-height:1.6;margin-top:18px">launch@loopaudio.example<br>Retail pre-orders close 20 February</div></div>`:tile((i%2)*640,Math.floor(i/2)*360,640,360,c,subj(0,c[1],280))).join('')}`
+]);
+</script></body></html>

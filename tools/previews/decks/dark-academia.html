@@ -1,0 +1,52 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:radial-gradient(ellipse at 50% 42%,#4A3426 0%,#2A1D16 48%,#140E0B 100%);font-family:'EB Garamond';color:#2A211B;font-size:20px}
+.fell{font-family:'IM Fell English';color:#2A211B}.sc{font-family:'IM Fell English SC';letter-spacing:.08em}
+.paper{position:absolute;background:#EFE4CC;background-image:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.35),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(120,84,40,.18),transparent 55%);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.hand{font-family:'Caveat';color:#6B2E22}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Bookplate on a candlelit desk","Ruled page with a drop cap and marginalia","Library catalogue card","Books lost, drawn as spines on a shelf","Quotation on parchment","Closing with a wax seal"],
+"desc":"Dark Academia as the internet aesthetic pictures it: a candlelit walnut desk, aged paper laid on top, a bookplate with an ex libris ornament, a typed library catalogue card, pencilled marginalia, an oxblood wax seal, and charts drawn as book spines on a shelf, set in old-style serifs.",
+"mode":"Dark","palette":{"bg":"#2A1D16","surface":"#EFE4CC","border":"#6B5136","accent":"#6B1E24","soft":"#2F4A3A","onAccent":"#EFE4CC","heading":"#2A211B","body":"#3B2F25","muted":"#6B5A47"},
+"series":["#6B1E24","#2F4A3A","#7A5A3A","#2B3550"],"roles":[["IM Fell English","titles"],["EB Garamond","body"],["Courier Prime","catalogue cards"],["Caveat","marginalia"]]}</script>
+<script>
+const seal=(x,y,s=1,t='L')=>`<svg style="${P(x,y)}" width="${120*s}" height="${120*s}" viewBox="0 0 120 120"><path d="M60 6 C80 4 96 14 104 28 C116 40 116 60 110 76 C106 94 92 110 72 114 C52 118 30 112 18 96 C6 80 4 58 12 40 C20 22 38 8 60 6Z" fill="#6B1E24"/><circle cx="60" cy="60" r="36" fill="none" stroke="#4A1418" stroke-width="4"/><circle cx="60" cy="60" r="30" fill="#7E2A2F"/><text x="60" y="76" text-anchor="middle" font-family="IM Fell English" font-size="44" fill="#4A1418">${t}</text></svg>`;
+const orn=(x,y,w)=>`<svg style="${P(x,y)}" width="${w}" height="24" viewBox="0 0 ${w} 24"><line x1="0" y1="12" x2="${w/2-26}" y2="12" stroke="#6B5136" stroke-width="1.2"/><line x1="${w/2+26}" y1="12" x2="${w}" y2="12" stroke="#6B5136" stroke-width="1.2"/><path d="M${w/2-18} 12 q9 -12 18 0 q9 12 18 0 q-9 -12 -18 0 q-9 12 -18 0z" fill="none" stroke="#6B1E24" stroke-width="1.6"/><circle cx="${w/2}" cy="12" r="2.4" fill="#6B1E24"/></svg>`;
+render([
+`<div class="paper" style="${P(380,90,520,540)}border:1px solid #C9B791"></div>
+<div style="${P(400,110,480,500)}border:2px solid #2F4A3A"></div><div style="${P(408,118,464,484)}border:1px solid #2F4A3A"></div>
+<div class="sc" style="${P(380,160,520)}text-align:center;font-size:22px;color:#2F4A3A">Ex Libris</div>
+${orn(500,196,280)}
+<div class="fell" style="${P(400,250,480)}text-align:center;font-size:58px;line-height:1.08">The Lost<br>Libraries</div>
+<div style="${P(420,400,440)}text-align:center;font-style:italic;font-size:22px;color:#3B2F25">Five collections that vanished, and what survived them</div>
+<div class="sc" style="${P(400,520,480)}text-align:center;font-size:15px;color:#6B5A47">The Rare Books Society · Michaelmas lecture</div>
+${seal(820,520)}`,
+`<div class="paper" style="${P(150,50,980,620)}"></div>
+<div style="${P(310,50,1,620)}background:#B0544A;opacity:.6"></div>
+${Array.from({length:15},(_,i)=>`<div style="${P(150,150+i*34,980,1)}background:#9DB4C0;opacity:.35"></div>`).join('')}
+<div class="sc" style="${P(340,82)}font-size:18px;color:#6B1E24">I · Alexandria</div>
+<div style="${P(340,140,700)}font-size:23px;line-height:34px;color:#3B2F25"><span class="fell" style="float:left;font-size:96px;line-height:78px;margin:6px 12px 0 0;color:#6B1E24">N</span>o great library dies in a single night. It faded over four centuries, as funding dried up and scholars left for Pergamon and Rome. Caesar's fire of 48 BC gets the blame in most retellings, though the decline had begun long before it.</div>
+<div class="hand" style="${P(170,150,130)}font-size:24px;line-height:1.1;transform:rotate(-4deg)">cf. Pergamon, ch. II</div>
+<div class="hand" style="${P(170,420,130)}font-size:24px;line-height:1.1;transform:rotate(3deg)">the fire is the famous part</div>
+<svg style="${P(290,440)}" width="60" height="30"><path d="M2 4 q30 4 54 20" fill="none" stroke="#6B2E22" stroke-width="2"/></svg>`,
+`<div class="paper" style="${P(250,130,780,460)}background:#F3EAD6;border-radius:4px"></div>
+<div style="${P(250,200,780,2)}background:#B0544A"></div>
+${Array.from({length:9},(_,i)=>`<div style="${P(250,236+i*34,780,1)}background:#9DB4C0;opacity:.45"></div>`).join('')}
+<div style="${P(622,556,36,22)}background:#2A1D16;border-radius:50%"></div>
+<div style="${P(280,150,700)}font-family:'Courier Prime';font-size:22px;color:#2A211B">027.0 HAL &nbsp;&nbsp;&nbsp; The Library of Alexandria</div>
+<div style="${P(330,222,660)}font-family:'Courier Prime';font-size:20px;line-height:34px;color:#2A211B">Founded &nbsp;&nbsp; c. 285 BC, under Ptolemy I<br>Holdings &nbsp; est. 40,000 to 400,000 scrolls<br>Decline &nbsp;&nbsp; gradual, 1st c. BC to 3rd c. AD<br>Survives &nbsp; none of the collection<br>Sources &nbsp;&nbsp; [list your sources here]</div>
+<div class="hand" style="${P(760,470,240)}font-size:26px;transform:rotate(-5deg)">estimates disagree</div>`,
+`<div class="fell" style="${P(120,60,1040)}font-size:44px;color:#EFE4CC">Volumes lost, by collection</div>
+<div class="sc" style="${P(120,118)}font-size:16px;color:#C9B791">Estimated, thousands</div>
+${(()=>{const d=[['Alexandria',400,'#6B1E24'],['Nalanda',90,'#2F4A3A'],['Baghdad',260,'#7A5A3A'],['Constantinople',120,'#2B3550'],['Louvain',300,'#4E2A3A']];let h='';d.forEach((b,i)=>{const H=b[1]*0.68+130,x=190+i*190,w=110;h+=`<div style="${P(x,600-H,w,H)}background:${b[2]};box-shadow:inset 8px 0 0 rgba(255,255,255,.08),inset -10px 0 0 rgba(0,0,0,.25)"><div style="height:6px;background:#C9A75A;margin-top:24px"></div><div style="height:2px;background:#C9A75A;margin-top:4px"></div><div style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:'IM Fell English SC';color:#EFE4CC;font-size:19px;margin:18px auto 0;letter-spacing:.06em">${b[0]}</div></div><div style="${P(x,600-H-34,w)}text-align:center;font-family:'IM Fell English';font-size:24px;color:#EFE4CC">${b[1]}</div>`});return h+`<div style="${P(140,600,1000,22)}background:#5A3D28;box-shadow:0 6px 12px rgba(0,0,0,.6)"></div>`})()}
+<div style="${P(140,650,1000)}font-size:15px;color:#C9B791;font-style:italic">Figures are scholarly estimates with wide ranges; Louvain counts the 1914 and 1940 losses together.</div>`,
+`<div class="paper" style="${P(240,130,800,460)}background:#EADBBE"></div>
+<div class="fell" style="${P(300,170,680)}font-size:110px;color:#6B1E24;line-height:1">“</div>
+<div class="fell" style="${P(320,250,640)}font-style:italic;font-size:36px;line-height:1.35">Every catalogue is a list of what someone thought worth keeping.</div>
+${orn(500,430,280)}
+<div class="sc" style="${P(240,480,800)}text-align:center;font-size:17px;color:#6B5A47">A librarian, in conversation · [your source]</div>`,
+`<div class="paper" style="${P(390,170,500,380)}background:#2F4A3A;box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 0 0 10px #284032,inset 0 0 0 12px #C9A75A"></div>
+<div class="fell" style="${P(390,240,500)}text-align:center;font-size:64px;color:#EFE4CC">Finis</div>
+<div style="${P(390,340,500)}text-align:center;font-size:22px;font-style:italic;color:#D9CBA8">Questions in the reading room afterwards</div>
+<div class="sc" style="${P(390,390,500)}text-align:center;font-size:15px;color:#C9B791">rarebooks@society.example</div>
+${seal(580,470,1.1,'R')}`
+]);
+</script></body></html>

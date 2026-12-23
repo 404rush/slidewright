@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#D93A24;font-family:'Archivo';color:#000}
+.lab{position:absolute;background:#fff;border:1px solid #000;padding:8px 10px}
+.t{font-weight:900;font-size:44px;line-height:1;letter-spacing:-0.01em}
+.r{display:flex;justify-content:space-between;border-top:1px solid #000;font-family:'Archivo Narrow';font-size:14px;padding:3px 0}
+.b10{border-top:10px solid #000}.b5{border-top:5px solid #000}
+.w{color:#fff}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover","Product facts","Comparison","Ingredients","Claims","Launch facts"],
+"desc":"Product facts set like the nutrition panel on the back of a box. One bold packaging color carries the deck, every fact lives on a white label with black rules, and the key metric takes the place of calories.",
+"mode":"Light","palette":{"bg":"#D93A24","surface":"#FFFFFF","border":"#000000","accent":"#D93A24","soft":"#F7D3CC","onAccent":"#FFFFFF","heading":"#000000","body":"#000000","muted":"#3A3A3A"},
+"series":["#000000","#D93A24","#7A7A7A","#FFFFFF"],"roles":[["Archivo","panel titles and values"],["Archivo Narrow","rows and footnotes"]]}</script>
+<script>
+function panel(x,y,w,name,hero,heroV,rows,title){return `<div class="lab" style="${P(x,y,w)}"><div class="t" style="font-size:${title?40:30}px">${title||name}</div>
+<div class="r" style="border-top:1px solid #000;margin-top:4px"><b>Serving size</b><b>1 freelancer, 1 month</b></div><div class="b10" style="margin-top:2px"></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;font-weight:900"><span style="font-size:20px">${hero}</span><span style="font-size:52px;line-height:1">${heroV}</span></div><div class="b5"></div>
+<div style="text-align:right;font-family:'Archivo Narrow';font-size:12px;font-weight:700;padding:2px 0">% Daily Value*</div>
+${rows.map(r=>`<div class="r" style="${r[2]?'padding-left:16px':''}"><span>${r[2]?'':'<b>'}${r[0]}${r[2]?'':'</b>'}</span><b>${r[1]}</b></div>`).join('')}<div class="b10"></div>
+<div style="font-family:'Archivo Narrow';font-size:10px;padding-top:4px;line-height:1.3">* Percent of invoices or tasks per month, from a 2026 beta cohort of 1,240 freelancers.</div></div>`}
+const claim=(x,y,t)=>`<div style="${P(x,y,96,96)}border-radius:50%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:16px;line-height:1.05">${t}</div>`;
+render([
+`<div class="w" style="${P(64,240)}font-family:'Archivo Narrow';font-size:15px;font-weight:700;letter-spacing:.04em">NEW · INVOICING FOR FREELANCERS</div><div class="w t" style="${P(60,270)}font-size:110px">Sorted 3.0</div>
+<div class="w" style="${P(64,410,480)}font-size:20px;line-height:1.45">Invoices, reminders and tax reports in one app. Launches 15 January 2027.</div>
+${panel(780,50,400,'','Hours saved per week','12',[['Invoices sent','40'],['Paid on time','91%'],['Reminders automated','100%',1],['Setup time','4 min'],['Monthly cost','₹399']],'Product Facts')}`,
+`${panel(80,40,460,'','Hours saved per week','12',[['Invoices sent','40'],['Paid on time','91%'],['Reminders automated','100%',1],['Late fees recovered','₹6,200',1],['Tax reports','Included'],['Setup time','4 min'],['Monthly cost','₹399']],'Product Facts')}
+<div class="w" style="${P(620,120,560)}font-size:44px;font-weight:900;line-height:1.05">Read the back of the box</div><div class="w" style="${P(620,250,540)}font-size:19px;line-height:1.5">Every number on this panel comes from the 1,240 freelancers in the beta. Hours saved is self-reported and checked against time spent in the app.</div>`,
+`<div class="w t" style="${P(64,40)}font-size:40px">Compared per serving</div>${[['Sorted','3',['91%','0%','Built in','₹399']],['Spreadsheet','15',['64%','100%','By hand','₹0']],['Legacy suite','8',['78%','40%','Add-on','₹1,650']]].map((c,i)=>`<div class="lab" style="${P(64+i*390,120,360)}"><div class="t" style="font-size:30px">${c[0]}</div><div class="b10" style="margin-top:4px"></div><div style="display:flex;justify-content:space-between;align-items:baseline;font-weight:900"><span style="font-size:17px">Hours on admin</span><span style="font-size:48px;line-height:1">${c[1]}</span></div><div class="b5"></div>${[['Paid on time',c[2][0]],['Manual reminders',c[2][1]],['Tax report',c[2][2]],['Cost per month',c[2][3]]].map(r=>`<div class="r"><b>${r[0]}</b><b>${r[1]}</b></div>`).join('')}<div class="b10"></div></div>`).join('')}
+<div class="w" style="${P(64,560)}font-size:14px">Hours on admin per month for a typical user. Spreadsheet and legacy figures from 140 interviewed freelancers, 2026.</div>`,
+`<div class="lab" style="${P(80,110,760)}padding:18px 22px"><div class="t" style="font-size:40px">Ingredients</div><div class="b5" style="margin:8px 0 10px"></div><div style="font-family:'Archivo Narrow';font-size:17px;line-height:1.5;text-transform:uppercase"><b>Automatic payment reminders</b>, invoice templates (12 varieties), bank feed reconciliation, GST and VAT reports, multi-currency support (34 currencies), client portal, expense capture by photo, time tracking, recurring invoices. Contains less than 2% of: dark mode, keyboard shortcuts, export to CSV.</div><div class="b10" style="margin-top:12px"></div><div style="font-family:'Archivo Narrow';font-size:11px;padding-top:6px">Made in a facility that also processes spreadsheets.</div></div>`,
+`${claim(120,180,'Zero setup')}${claim(240,180,'Paid faster')}<div class="w t" style="${P(120,340,700)}font-size:56px;line-height:1.05">Two claims, both backed by the beta</div><div class="w" style="${P(120,480,760)}font-size:19px;line-height:1.5">Setup takes 4 minutes on average. Invoices are paid 9 days sooner than in the cohort's previous tool.</div>`,
+`${panel(420,40,440,'','Days to launch','39',[['Beta users','1,240'],['Paid plan conversions','31%'],['Countries','34',1],['Price per month','₹399'],['Launch date','15 Jan 2027']],'Launch Facts')}`
+]);
+</script></body></html>
