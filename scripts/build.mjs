@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
-const SITE = (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://slidewright.vercel.app')).replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://slidewright-woad.vercel.app')).replace(/\/$/, '');
 const REPO = 'https://github.com/404rush/slidewright';
 
 const { groups, themes } = JSON.parse(readFileSync(join(root, 'data/themes.json'), 'utf8'));
