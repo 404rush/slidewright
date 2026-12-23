@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#E9EDEF;font-family:'Rubik';color:#1C2430}
+.b{position:absolute;border-radius:18px;padding:13px 18px;font-size:17px;line-height:1.4}
+.o{background:#1F2A2E;color:#fff;border-bottom-right-radius:6px}.i{background:#fff;border-bottom-left-radius:6px}
+.mt{position:absolute;font-size:12px;color:#5E6877}.ml{position:absolute;font-size:13px;color:#5E6877}
+.q{display:inline-block;border:1px solid #1C2430;border-radius:999px;padding:6px 14px;font-size:14px;margin-right:8px;background:#fff}.q.w{background:#F5A524;border-color:#F5A524;font-weight:500}
+.ft{position:absolute;left:56px;bottom:26px;font-size:12px;color:#5E6877}
+h2{position:absolute;left:56px;top:44px;font-size:32px;font-weight:600;letter-spacing:-0.01em;width:1100px}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover (headline bubble)","Journey","A/B test","Template","Replies","Next send"],
+"desc":"Lifecycle and CRM reviews drawn as the conversation itself. Brand messages are ink bubbles, customer replies are white, and each message carries one quiet line of read, click and reply rates.",
+"mode":"Light","palette":{"bg":"#E9EDEF","surface":"#FFFFFF","border":"#D3DADF","accent":"#F5A524","soft":"#FDEBC8","onAccent":"#1C2430","heading":"#1C2430","body":"#4A5563","muted":"#5E6877"},
+"series":["#1F2A2E","#F5A524","#8A94A3","#C9D1D6"],"roles":[["Rubik","titles, messages and labels"]]}</script>
+<script>
+const ft=n=>`<div class="ft">Basil &amp; Co · Win-back review, Q4 · ${n}</div>`;
+render([
+`<div style="${P(0,110,1280)}text-align:center"><span style="background:#DCE2E5;color:#4A5563;font-size:13px;padding:6px 14px;border-radius:8px">Monday 7 December</span></div>
+<div class="b o" style="right:120px;top:180px;width:760px;font-size:44px;font-weight:600;line-height:1.15;padding:26px 32px">Naming the dish in the first line won back 11% of lapsed customers</div><div class="mt" style="right:124px;top:368px">10:02 · Read</div>
+<div class="b i" style="left:120px;top:420px;font-size:20px">Oh, the fish curry again? Yes please, Thursday works</div><div class="mt" style="left:124px;top:480px">10:09</div>${ft(1)}`,
+`<h2>Day 3 does the work: half of all reorders come from one message</h2>
+<div style="${P(150,130,2,500)}background:#B9C2C8"></div>${[['Day 0',140,'We miss you at the table. Your last box was the Kerala fish curry. Want it back this week?','Read 71% · Click 9.2% · Reply 2.1%','38% did not open Day 0'],['Day 1',300,'Quick one: the curry ships Thursday if you order by Tuesday night.','Read 64% · Click 6.8% · Reply 1.4%','22% unsubscribed or ordered before Day 3'],['Day 3',460,'Last call for Thursday\'s box. We saved you a spot and ₹200 off.','Read 69% · Click 14.1% · <b style="color:#1C2430">Reply 3.9%</b>','']].map(s=>`<div style="${P(56,s[1])}font-size:14px;font-weight:600">${s[0]}</div><div style="${P(144,s[1]+4,14,14)}border-radius:50%;background:#1F2A2E"></div><div class="b o" style="left:520px;top:${s[1]-6}px;width:560px">${s[2]}</div><div class="ml" style="left:520px;top:${s[1]+62}px">${s[3]}</div>${s[4]?`<div style="${P(180,s[1]+92)}font-size:13px;color:#5E6877">↓ ${s[4]}</div>`:''}`).join('')}${ft(4)}`,
+`<h2>Leading with the dish beat leading with the discount by 3.4 points</h2>
+<div style="opacity:.6"><div style="${P(56,118)}font-size:13px;color:#4A5563;font-weight:500">Variant A · discount first</div>
+<div class="b o" style="left:150px;top:160px;width:420px">₹200 off your next box if you order by Tuesday. Use code BACK200.</div><div class="ml" style="left:150px;top:240px">Read 66% · Click 10.7% · Reply 2.6%</div>
+<div style="${P(150,272)}"><span class="q">Order now · 41%</span><span class="q">Not this week · 59%</span></div><div class="b i" style="left:56px;top:330px">Not this week, thanks</div>
+<div style="${P(56,560)}font-size:15px;color:#4A5563">Reorder rate <b style="color:#1C2430;font-size:22px">7.6%</b> · n = 9,820</div></div>
+<div style="${P(628,150,1,460)}background:#C9D1D6"></div><div style="${P(660,118)}font-size:13px;color:#4A5563;font-weight:500">Variant B · dish first</div>
+<div class="b o" style="left:760px;top:160px;width:440px">Your Kerala fish curry is back on Thursday's menu. Want us to send it?</div><div class="ml" style="left:760px;top:240px">Read 69% · Click 14.1% · <b style="color:#1C2430">Reply 3.9%</b></div>
+<div style="${P(760,272)}"><span class="q w">Yes, send it · 62%</span><span class="q">Not this week · 38%</span></div><div class="b i" style="left:660px;top:330px">Yes! Two portions please</div>
+<div style="${P(660,560)}font-size:15px;color:#4A5563">Reorder rate <b style="color:#1C2430;font-size:22px">11.0%</b> · n = 9,794 · shipped to all segments</div>${ft(6)}`,
+`<h2>The winning message, as a template</h2>
+<div class="b o" style="left:300px;top:170px;width:620px;font-size:24px;line-height:1.5">Your <span style="border-bottom:3px solid #F5A524">[last_dish]</span> is back on <span style="border-bottom:3px solid #F5A524">[delivery_day]</span>'s menu. Want us to send it?</div>
+<div style="${P(300,330)}"><span class="q w">Yes, send it</span><span class="q">Not this week</span></div>
+<div style="${P(300,410,620)}font-size:15px;color:#4A5563;line-height:1.8">Length: 68 to 84 characters depending on the dish<br>Variables: last_dish from the order history, delivery_day from the customer's zone<br>Footer: Reply STOP to opt out</div>${ft(7)}`,
+`<h2>Replies say the dish matters more than the price</h2>
+${[['i',140,'Is the paneer one also back?',90],['i',220,'Yes please, but can you skip the raita this time',90],['o',300,'Done. Paneer makhani is back on Friday. Raita removed from your box.',560],['i',390,'Too pricey after the discount ends honestly',90],['i',470,'Send it! My kids keep asking for the fish curry',90]].map(m=>`<div class="b ${m[0]}" style="${m[0]=='o'?'right:120px':'left:'+(m[3]+30)+'px'};top:${m[1]}px">${m[2]}</div>`).join('')}
+<div style="${P(820,450,400)}font-size:15px;color:#4A5563;line-height:1.55">Of 1,204 free-text replies, 61% named a dish and 9% mentioned price.</div>${ft(8)}`,
+`<div style="${P(0,140,1280)}text-align:center"><span style="background:#DCE2E5;color:#4A5563;font-size:13px;padding:6px 14px;border-radius:8px">Thursday 14 January</span></div>
+<div class="b o" style="right:120px;top:210px;width:700px;font-size:34px;font-weight:600;line-height:1.25;padding:24px 30px">Next send: dish-first win-back to the 42,000 customers lapsed 60 to 120 days</div>
+<div class="b i" style="left:120px;top:420px;font-size:18px">Questions to the CRM team: crm@basilandco.in</div>${ft(9)}`
+]);
+</script></body></html>

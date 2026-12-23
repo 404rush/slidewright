@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#fff;font-family:'Roboto';color:#3C4A55}
+.rs{font-family:'Roboto Slab';font-weight:700}
+.bar{position:absolute;left:250px;right:40px;top:30px;height:44px;background:#005F73;color:#fff;font-family:'Roboto Slab';font-weight:700;font-size:18px;display:flex;align-items:center;padding-left:18px}
+.ft{position:absolute;left:250px;bottom:22px;font-size:11px;color:#5F6C77}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover (whole poster)","Introduction","Methods","Results","Conclusions","References"],
+"desc":"A conference research poster presented panel by panel. A rail on the left shows the whole poster with the current panel filled in, so it doubles as the agenda, and the take-home finding sits in a teal banner.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#F1F5F7","border":"#C8D1D8","accent":"#005F73","soft":"#D6EBEF","onAccent":"#FFFFFF","heading":"#16232E","body":"#3C4A55","muted":"#5F6C77"},
+"series":["#005F73","#C8603F","#C8D1D8"],"roles":[["Roboto Slab","title and section headers"],["Roboto","body and captions"]]}</script>
+<script>
+const PN=[['Introduction',0,0,1],['Methods',0,1,2],['Results',1,0,2],['Discussion',2,0,1],['Conclusions',2,1,1],['References',2,2,1]];
+function rail(cur){let h=`<div style="${P(28,30,190)}"><div style="height:22px;background:#005F73;margin-bottom:6px"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,44px);gap:5px">`;
+ PN.forEach(([n,c,r,sp])=>{h+=`<div style="grid-column:${c+1};grid-row:${r+1}/span ${sp};border:1.5px solid #005F73;${n==cur?'background:#005F73;color:#fff':'color:#005F73'};font-size:9px;padding:3px">${n}</div>`});return h+'</div></div>'}
+const ft=n=>`<div class="ft">Environmental Epidemiology Annual Meeting 2026 · Poster P-118 · ${n}</div>`;
+const banner='A network of 140 sensors costing $90 each forecast daily asthma ED visits with 11% error, beating the regulatory monitor network.';
+render([
+`<div style="${P(40,30,1200,660)}border:1px solid #C8D1D8"></div><div style="${P(40,30,1200,150)}background:#005F73;color:#fff;padding:20px 28px"><div class="rs" style="font-size:32px;line-height:1.15;width:1000px">Low-cost street sensors predict asthma emergency visits two days ahead</div><div style="font-size:15px;margin-top:10px">Leila Haddad<sup>1</sup>, Arjun Menon<sup>1,2</sup>, Sofia Brandt<sup>2</sup>, Kwame Asante<sup>3</sup></div></div>
+<div style="${P(60,200,1160,450)}display:grid;grid-template-columns:repeat(3,1fr);gap:16px;opacity:.35">${[1,2,3].map(()=>`<div style="display:flex;flex-direction:column;gap:12px"><div style="height:30px;background:#005F73"></div><div style="flex:1;border:1px solid #C8D1D8"></div><div style="height:30px;background:#005F73"></div><div style="flex:1;border:1px solid #C8D1D8"></div></div>`).join('')}</div>
+<div style="${P(160,300,820)}background:#005F73;color:#fff;padding:26px 30px;font-size:28px;line-height:1.35">${banner}</div>
+<div style="${P(1040,560,120,110)}border:2px dashed #005F73;color:#005F73;font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center">QR · Paper and code</div>
+<div style="${P(60,660)}font-size:11px;color:#5F6C77"><sup>1</sup>Northfield University <sup>2</sup>City Public Health Lab <sup>3</sup>Lakeside Institute · Poster P-118</div>`,
+`${rail('Introduction')}<div class="bar">1&nbsp; Introduction</div><h2 class="rs" style="${P(250,100,980)}font-size:28px;color:#16232E">Regulatory monitors are too sparse to see street-level pollution</h2>
+<div style="${P(250,170,560)}font-size:18px;line-height:1.6">Our city has 6 regulatory monitors for 3.1 million people. Asthma emergency visits cluster on streets the monitors never see. We asked whether a dense network of low-cost sensors could forecast those visits early enough for clinics to prepare.</div>
+<div style="${P(860,170,370)}">${bars({w:360,h:300,data:[['Regulatory',6],['Our network',140]],color:'#C8D1D8',focus:1,fc:'#005F73',font:'Roboto',lab:'#16232E',base:'#16232E'})}<div style="font-size:13px;margin-top:8px"><b>Figure 1.</b> Monitoring sites in the study city, 2026.</div></div>${ft(2)}`,
+`${rail('Methods')}<div class="bar">2&nbsp; Methods</div><h2 class="rs" style="${P(250,100,980)}font-size:28px;color:#16232E">From raw sensor readings to a two-day forecast</h2>
+<svg style="${P(250,230)}" width="980" height="40"><line x1="0" y1="20" x2="970" y2="20" stroke="#005F73" stroke-width="2"/>${[0,140,330,700,960].map(x=>`<circle cx="${x+5}" cy="20" r="7" fill="#005F73"/>`).join('')}</svg>
+${[[0,'1 Sense','140 sensors log PM2.5, NO2 and humidity every minute'],[140,'2 Clean','Drift correction against 4 co-located reference monitors over 3 months'],[330,'3 Join','Daily readings linked to ED visits and weather by postcode'],[700,'4 Forecast','Gradient-boosted model predicts visits 1 to 3 days ahead']].map(s=>`<div class="rs" style="${P(250+s[0],190)}font-size:16px;color:#16232E">${s[1]}</div><div style="${P(250+s[0],290,180)}font-size:14px;line-height:1.45">${s[2]}</div>`).join('')}
+<div style="${P(250,470,980)}font-size:15px;color:#5F6C77">Training data: January 2023 to December 2025. Held-out test: January to September 2026. Outcome: daily ED visits coded J45 across 6 city hospitals.</div>${ft(3)}`,
+`${rail('Results')}<div class="bar">3&nbsp; Results</div><h2 class="rs" style="${P(250,100,980)}font-size:28px;color:#16232E">Sensor forecasts beat the regulatory network at every horizon</h2>
+<div style="${P(260,170)}">${(()=>{const d=[['1 day',9.8,14.1],['2 days',11.2,16.4],['3 days',13.9,18.2]];let g='';d.forEach((r,i)=>{const x=40+i*190;[r[1],r[2]].forEach((v,j)=>{const h=v*16;g+=`<rect x="${x+j*62}" y="${330-h}" width="54" height="${h}" fill="${j?'#C8D1D8':'#005F73'}"/><line x1="${x+j*62+27}" y1="${330-h-14}" x2="${x+j*62+27}" y2="${330-h+14}" stroke="#16232E" stroke-width="1.5"/><text x="${x+j*62+27}" y="${330-h-20}" text-anchor="middle" font-size="12" fill="${j?'#3C4A55':'#005F73'}" font-weight="700">${v}%</text>`});g+=`<text x="${x+58}" y="352" text-anchor="middle" font-size="12" fill="#3C4A55">${r[0]} ahead</text>`});return `<svg width="620" height="360" font-family="Roboto"><line x1="20" y1="330" x2="600" y2="330" stroke="#16232E"/>${g}</svg>`})()}</div>
+<div style="${P(890,190,330)}font-size:14px;line-height:1.55"><b>Figure 2.</b> Mean absolute percentage error of daily ED visit forecasts on the 2026 test set. <span style="color:#005F73;font-weight:700">Sensor network</span> against <span style="font-weight:700">regulatory monitors</span>. Bars show means; error bars are 95% bootstrap intervals; n = 273 days.</div>${ft(4)}`,
+`${rail('Conclusions')}<div class="bar">5&nbsp; Conclusions</div>
+<div style="${P(250,100,980)}background:#005F73;color:#fff;padding:20px 26px;font-size:24px;line-height:1.35">${banner}</div>
+<div style="${P(250,280,980)}">${['Two-day forecasts are accurate enough for clinics to add staff on high-risk days.','Most of the gain comes from 38 sensors on arterial roads.','The network costs $12,600 a year to run, less than one regulatory station.'].map((c,i)=>`<div style="display:flex;gap:18px;font-size:19px;padding:12px 0;color:#16232E"><b class="rs" style="color:#005F73">${i+1}</b>${c}</div>`).join('')}</div>
+<div style="${P(250,520,980)}font-size:15px;color:#5F6C77">Limitations: one city; humidity correction may not transfer to coastal climates; ED coding varies between hospitals.</div>${ft(6)}`,
+`${rail('References')}<div class="bar">6&nbsp; References</div>
+<div style="${P(250,110,860)}font-size:13px;line-height:1.7">${['Karagulian F, et al. Review of the performance of low-cost sensors for air quality monitoring. Atmosphere. 2019;10(9):506.','Orellano P, et al. Short-term exposure to particulate matter and asthma emergency visits: a meta-analysis. Environ Int. 2017;102:146-58.','Chen T, Guestrin C. XGBoost: a scalable tree boosting system. KDD 2016:785-94.'].map((r,i)=>`<div style="margin-bottom:10px">${i+1}. ${r}</div>`).join('')}</div>
+<div style="${P(1080,110,130,130)}border:2px dashed #005F73;color:#005F73;font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center">QR · Paper and code</div>
+<div style="${P(250,420,860)}font-size:16px;color:#16232E">Contact: l.haddad@northfield.ac.uk · Funded by the City Health Data Fund, grant 2024-117</div>${ft(7)}`
+]);
+</script></body></html>

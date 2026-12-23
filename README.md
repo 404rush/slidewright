@@ -117,6 +117,7 @@ slidewright/
 ├── docs/              CHANGES.md, ANALYSIS.md, RESEARCH.md, ALL-PROMPTS.md
 ├── site/              stylesheet and script for the website
 ├── scripts/           build.mjs (website) and check.mjs (library checks)
+├── tools/previews/    the HTML decks and the renderer that make the previews
 ├── assets/            logo, favicon, banner, demo and social image
 └── vercel.json        deployment settings
 ```
@@ -148,7 +149,7 @@ New themes, fixes to existing prompts and better previews are all welcome. Start
 ## FAQ
 
 **Which AI chats does this work with?**
-Any chat model that can write slides or code: ChatGPT, Claude, Gemini and others. Models that can build files or run code (for example HTML, PowerPoint or Google Slides output) get closest to the previews.
+The prompts are tested in ChatGPT, Claude and Gemini, and they work with other chat models that can write slides or code. Models that can build files or run code (for example HTML, PowerPoint or Google Slides output) get closest to the previews.
 
 **Do I need the fonts installed?**
 No. Every font is on Google Fonts, and the prompts name them so the model can link them. If you export to PowerPoint, install the fonts first or the slides will fall back to system fonts.

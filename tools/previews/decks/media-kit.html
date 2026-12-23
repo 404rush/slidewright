@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{font-family:'Hanken Grotesk';color:#1E1B18;background:#fff}
+.r{font-family:'Rammetto One';color:#1E1B18}.l{font-size:12px;color:#5F5A54}
+.ft{position:absolute;left:64px;bottom:26px;font-size:12px;color:#5F5A54}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover (masthead)","Audience","Reach","Partnerships","Rate card","Contact"],
+"desc":"A creator or publication media kit laid out like a well-made printed rate sheet. A heavy rounded display carries the name and the numbers, every count has a date, and the rate card reads like a menu.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#FFFFFF","border":"#DDD8D2","accent":"#E39A0B","soft":"#FBEACB","onAccent":"#1E1B18","heading":"#1E1B18","body":"#1E1B18","muted":"#5F5A54"},
+"series":["#E39A0B","#5C6F7B","#1E1B18","#DDD8D2"],"roles":[["Rammetto One","name and big numbers"],["Hanken Grotesk","body and labels"]]}</script>
+<script>
+const ft=n=>`<div class="ft">@saltandsmoke · ${n}</div>`;
+render([
+`<div class="r" style="${P(64,110)}font-size:140px;line-height:1">Salt &amp; Smoke</div><div style="${P(68,290,760)}font-size:22px;line-height:1.45">Mira Desai cooks regional Indian food over fire, one village recipe at a time.</div>
+<div style="${P(64,370,640)}border-top:4px solid #E39A0B"></div>
+<div style="${P(64,410,900)}display:flex;gap:80px">${[['418k','Followers, video platform'],['1.2M','Average reach per post, 90 days'],['6.8%','Engagement rate']].map((k,i)=>`<div><div class="r" style="font-size:44px;${i==2?'color:#E39A0B':''}">${k[0]}</div><div class="l" style="margin-top:6px;width:170px">${k[1]}</div></div>`).join('')}</div>
+<div class="l" style="${P(64,560)}">Data as of 1 December 2026</div>
+`,
+`<div class="r" style="${P(64,56,1100)}font-size:48px;line-height:1.05">Home cooks aged 25 to 40 who travel to eat</div>
+<div style="${P(64,200,640)}"><div class="l">Age</div><div style="display:flex;height:34px;margin-top:8px;font-size:13px;font-weight:600"><div style="width:14%;background:#5C6F7B;color:#fff;padding:8px">18–24 14%</div><div style="width:71%;background:#E39A0B;padding:8px">25–40 71%</div><div style="width:15%;background:#DDD8D2;padding:8px">41+ 15%</div></div>
+<div class="l" style="margin-top:30px">Gender</div><div style="display:flex;height:34px;margin-top:8px;font-size:13px;font-weight:600"><div style="width:62%;background:#E39A0B;padding:8px">Women 62%</div><div style="width:36%;background:#5C6F7B;color:#fff;padding:8px">Men 36%</div><div style="width:2%;background:#DDD8D2"></div></div>
+<p style="font-size:16px;line-height:1.55;margin-top:34px">They save recipes, buy the pan, and plan weekends around a dish. Data from platform analytics, 1 December 2026.</p></div>
+<div style="${P(800,200,400)}"><div class="l">Top cities</div>${table([['','',''],['1','Mumbai','18%'],['2','Bengaluru','14%'],['3','Delhi NCR','12%'],['4','Pune','7%'],['5','London','4%']],{col:'#1E1B18',hcol:'#5F5A54',rule:'1px solid #DDD8D2',num:[2],fs:17,nohead:false,hrule:'none'})}</div>${ft(3)}`,
+`<div class="r" style="${P(64,56,1100)}font-size:48px;line-height:1.05">Followers doubled in twelve months</div>
+<div style="${P(64,180)}">${line({w:760,h:380,labels:['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'],series:[{data:[204,214,226,241,255,268,290,312,338,361,392,418],color:'#E39A0B',width:3,name:'418k'}],min:150,max:450,grid:'#EEEAE5',font:'Hanken Grotesk',lab:'#5F5A54',pr:70,yfmt:v=>Math.round(v)+'k'})}</div>
+<div style="${P(880,200,330)}"><div class="r" style="font-size:72px">6.8%</div><div style="font-size:16px;margin-top:8px;line-height:1.5">engagement rate, against a 2.1% food-category benchmark for accounts above 250k</div><div class="l" style="margin-top:14px">90 days to 1 Dec 2026</div></div>${ft(4)}`,
+`<div class="r" style="${P(64,56,1100)}font-size:48px;line-height:1.05">Brands I have cooked with</div>
+<div style="${P(64,170,1150)}border-top:2px solid #1E1B18;padding:22px 0;display:grid;grid-template-columns:260px 1fr 240px;gap:20px"><div class="r" style="font-size:30px">Ironpan Co.</div><div style="font-size:18px;line-height:1.45">Launch of a seasoned carbon-steel kadhai, three reels and a live cook-along</div><div><div class="r" style="font-size:30px;color:#E39A0B">2,140</div><div class="l">pans sold on the launch code in 10 days</div></div></div>
+${[['Field Spice','Monsoon masala box, one long-form video','9.4% click-through · 640 boxes'],['Coastline Rail','Konkan food trail, travel series','2.8M views across 4 episodes']].map((r,i)=>`<div style="${P(64,350+i*95,1150)}border-top:1px solid #DDD8D2;padding:18px 0;display:grid;grid-template-columns:260px 1fr 240px;gap:20px;font-size:16px"><div style="font-weight:700;font-size:20px">${r[0]}</div><div>${r[1]}</div><div class="l" style="font-size:14px">${r[2]}</div></div>`).join('')}${ft(6)}`,
+`<div class="r" style="${P(64,56,1100)}font-size:48px;line-height:1.05">Rate card 2027</div>
+<div style="${P(64,170,520)}">${[['VIDEO',[['Dedicated recipe reel','₹1,80,000',1],['Integrated reel mention','₹95,000'],['Story set, 3 frames','₹45,000']]],['LIVE AND EVENTS',[['Live cook-along, 45 min','₹1,40,000'],['Pop-up supper, 30 covers','₹4,50,000']]]].map(([h,it])=>`<div class="l" style="margin-top:14px;font-weight:600">${h}</div>${it.map(x=>`<div style="display:flex;align-items:baseline;gap:8px;font-size:17px;padding:10px 0"><span>${x[0]}</span>${x[2]?'<span style="font-size:11px;font-weight:700;color:#E39A0B">Most booked</span>':''}<span style="flex:1;border-bottom:2px dotted #CFC8BF;transform:translateY(-4px)"></span><span style="font-variant-numeric:tabular-nums;font-weight:600">${x[1]}</span></div>`).join('')}`).join('')}</div>
+<div style="${P(680,170,520)}">${[['LONG FORM',[['Recipe video, 8 to 12 min','₹3,20,000'],['Newsletter feature','₹60,000']]],['PACKAGES',[['Launch bundle: reel, stories, newsletter','₹2,90,000']]]].map(([h,it])=>`<div class="l" style="margin-top:14px;font-weight:600">${h}</div>${it.map(x=>`<div style="display:flex;align-items:baseline;gap:8px;font-size:17px;padding:10px 0"><span>${x[0]}</span><span style="flex:1;border-bottom:2px dotted #CFC8BF;transform:translateY(-4px)"></span><span style="font-weight:600">${x[1]}</span></div>`).join('')}`).join('')}</div>
+<div class="l" style="${P(64,600)}">Rates in INR, excluding GST. Usage rights for 90 days included; whitelisting quoted separately.</div>${ft(8)}`,
+`<div class="r" style="${P(64,200)}font-size:64px">mira@saltandsmoke.in</div><div style="${P(68,300,700)}font-size:20px;line-height:1.5">I reply within two working days. Bookings for March to May 2027 close on 31 January.</div><div style="${P(64,380,300)}border-top:4px solid #E39A0B"></div>${ft(9)}`
+]);
+</script></body></html>

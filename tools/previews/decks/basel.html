@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#fff;font-family:'Hanken Grotesk';color:#111;font-size:16px}.h{font-weight:800;letter-spacing:-.045em;line-height:.92;color:#111}.gr{position:absolute;top:0;bottom:0;width:1px;background:#d9d4cc}.tp{position:absolute;left:56px;right:56px;top:28px;border-top:3px solid #111;padding-top:6px;display:flex;justify-content:space-between;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Title","Statement on the grid","Chart with one red bar","Three-column text","Section break","Closing"],
+"desc":"A 1960s Swiss poster deck: one tight grotesque used everywhere, enormous lowercase headlines, a visible three-column grid, a 3px black rule with metadata on every slide and a single Swiss-red mark per slide.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#F4F2EE","border":"#D9D4CC","accent":"#E32213","soft":"#F4F2EE","onAccent":"#FFFFFF","heading":"#111111","body":"#111111","muted":"#6E6A63"},
+"series":["#111111","#E32213"],"roles":[["Hanken Grotesk","everything"]]}</script>
+<script>
+const g=[56,448,840,1224].map(x=>`<div class="gr" style="left:${x}px"></div>`).join('');
+const tp=n=>`<div class="tp"><span>Kunsthalle Rhein · Annual programme</span><span>${n}</span></div>`;
+render([
+`${g}${tp('01')}<div class="h" style="${P(56,250,1100)}font-size:150px">programme<br>2027</div><div style="${P(56,600,40,40)}background:#E32213"></div><div style="${P(448,604)}font-size:15px">Six exhibitions, one building, forty weeks of opening hours</div>`,
+`${g}${tp('02')}<div class="h" style="${P(56,140,1100)}font-size:110px">visitors rose<br>by a third</div><div style="${P(56,420,380)}font-size:16px;line-height:1.5">218,000 people came through the doors in 2026, up from 164,000.</div><div style="${P(448,420,140,12)}background:#E32213"></div>`,
+`${g}${tp('03')}<div class="h" style="${P(56,90,1100)}font-size:64px">weekends carry the year</div><div style="${P(56,200,1168,380)}display:flex;align-items:flex-end;gap:24px;border-bottom:4px solid #111">${[['mon',8],['tue',18],['wed',22],['thu',27],['fri',31],['sat',58,1],['sun',54]].map(d=>`<div style="flex:1;height:${d[1]*6}px;background:${d[2]?'#E32213':'#111'}"></div>`).join('')}</div><div style="${P(56,590,1168)}display:flex;gap:24px;font-size:13px">${['mon','tue','wed','thu','fri','sat','sun'].map(d=>`<span style="flex:1">${d}</span>`).join('')}</div>`,
+`${g}${tp('04')}<div class="h" style="${P(56,90,1100)}font-size:64px">three changes for 2027</div>${[['late thursdays','The galleries stay open until 22:00 every Thursday.'],['free under 25','Entry is free for everyone under 25, all year.'],['one ticket','A single ticket covers every exhibition on the day.']].map((c,i)=>`<div style="${P(56+i*392,300,360)}"><div style="font-size:28px;font-weight:700;letter-spacing:-.02em${i==1?';color:#E32213':''}">${c[0]}</div><div style="margin-top:10px;line-height:1.5">${c[1]}</div></div>`).join('')}`,
+{bg:'#111',h:`<div class="h" style="${P(56,120)}font-size:420px;color:#fff">2</div><div style="${P(56,600,200,14)}background:#E32213"></div>`},
+`${g}${tp('06')}<div class="h" style="${P(56,250,1100)}font-size:140px">see you<br>in march<span style="color:#E32213">.</span></div>`
+]);
+</script></body></html>

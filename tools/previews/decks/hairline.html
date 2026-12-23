@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#fff;font-family:'Host Grotesk';color:#0A0A0A}
+.fr{position:absolute;left:40px;top:40px;right:40px;bottom:40px;border:1px solid #0A0A0A}
+.mo{font-family:'Reddit Mono';font-size:11px;color:#6B6B6B;letter-spacing:.02em}
+.t{font-weight:300;letter-spacing:-0.03em;line-height:1.08}
+.it{display:flex;gap:24px;border-top:1px solid #DCDCDC;padding:22px 0;font-size:17px;line-height:1.5;color:#6B6B6B}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover","Statement and items","Section number","Chart","Two columns","Closing"],
+"desc":"Functional minimalism drawn entirely in one-pixel lines. Every slide sits inside a thin inset frame, elements carry small mono indexes, and the single thing that matters is the only element in a heavier weight and a 2px line.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#FFFFFF","border":"#DCDCDC","accent":"#0A0A0A","soft":"#F2F2F2","onAccent":"#FFFFFF","heading":"#0A0A0A","body":"#0A0A0A","muted":"#6B6B6B"},
+"series":["#0A0A0A","#6B6B6B","#DCDCDC"],"roles":[["Host Grotesk","titles (300), body (400), emphasis (600), large numbers (200)"],["Reddit Mono","indexes, units and axis labels"]]}</script>
+<script>
+const fr=c=>`<div class="fr"></div><div class="mo" style="${P(56,52)}">${c}</div>`;
+render([
+`${fr('00.00')}<div class="mo" style="${P(1000,52,224)}line-height:1.7;text-align:left">Product review<br>H1 2027<br>12 Jan 2027<br>Lena Ortiz, product lead</div><div class="t" style="${P(56,504,900)}font-size:64px">Northfold: what we build<br>in the first half of 2027</div>`,
+`${fr('01.02')}<div class="t" style="${P(56,120,480)}font-size:48px">Retention is what limits our growth now</div>
+<div style="${P(640,120,600)}">${[['a','New signups grew 34% in 2026.',0],['b','Only 21% of new teams are still active after four weeks.',1],['c','Teams that invite a second member in week one stay at three times the rate.',0]].map(r=>`<div class="it" style="${r[2]?'border-top:2px solid #0A0A0A;color:#0A0A0A;font-weight:600':''}"><span class="mo" style="padding-top:5px">${r[0]}</span>${r[1]}</div>`).join('')}</div>`,
+`${fr('02.00')}<div style="${P(41,150)}font-size:220px;font-weight:200;letter-spacing:-0.05em;line-height:1">02</div><div class="t" style="${P(56,450,700)}font-size:52px">The second-member problem</div><div class="mo" style="${P(56,530)}">Section 02 · 4 slides</div>`,
+`${fr('02.01')}<div class="t" style="${P(56,100,800)}font-size:44px">Week-4 retention by signup cohort</div><svg style="${P(56,220)}" width="1100" height="400" font-family="Reddit Mono">${[['Jul',19],['Aug',22],['Sep',20],['Oct',23],['Nov',21],['Dec',31]].map((d,i)=>{const x=40+i*170,h=d[1]*9,f=i==5;return `<rect x="${x}" y="${330-h}" width="90" height="${h}" fill="none" stroke="#0A0A0A" stroke-width="${f?2:1}"/><text x="${x}" y="${318-h}" font-size="${f?15:11}" font-family="${f?'Host Grotesk':'Reddit Mono'}" font-weight="${f?600:400}" fill="${f?'#0A0A0A':'#6B6B6B'}">${d[1]}%${f?' · invite prompt shipped':''}</text><text x="${x}" y="352" font-size="11" fill="#6B6B6B">${d[0]} 26</text>`}).join('')}<line x1="0" y1="330.5" x2="1100" y2="330.5" stroke="#0A0A0A"/></svg>`,
+`${fr('02.03')}<div class="t" style="${P(56,100,560)}font-size:44px">What changes in H1</div><div style="${P(56,220,520)}"><div class="mo">Build</div>${['Invite prompt on the first project screen','Shared templates for two-person teams','A week-one email from a real person'].map((t,i)=>`<div class="it" style="color:#0A0A0A"><span class="mo" style="padding-top:5px">b${i+1}</span>${t}</div>`).join('')}</div><div style="${P(656,220,520)}"><div class="mo">Pause</div>${['Enterprise SSO beyond the current three customers','The public API rewrite'].map((t,i)=>`<div class="it"><span class="mo" style="padding-top:5px">p${i+1}</span>${t}</div>`).join('')}</div>`,
+`${fr('03.00')}<div class="t" style="${P(56,504,900)}font-size:64px">Questions and decisions</div><div class="mo" style="${P(1000,52,224)}line-height:1.7">lena@northfold.example<br>Review doc: /h1-2027</div>`
+]);
+</script></body></html>

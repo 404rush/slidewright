@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#F2E8D5;font-family:'Josefin Slab';color:#2B2B2B;font-weight:600}
+.js{font-family:'Josefin Sans';font-weight:700;text-transform:uppercase;letter-spacing:.08em;line-height:1.05}
+.cp{position:absolute;background:#F2E8D5;padding:30px 34px}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover (cut-paper composition)","Points with small motifs","Section (teal)","Cut-paper strip chart","Shape figure and quote","Closing"],
+"desc":"1950s American modern graphic design: hand-cut paper shapes printed slightly off-register, boomerangs and starbursts, figures built from simple flat shapes, and asymmetric balance between a heavy shape group and the type.",
+"mode":"Light","palette":{"bg":"#F2E8D5","surface":"#B84B22","border":"#2B2B2B","accent":"#B84B22","soft":"#EBC9B3","onAccent":"#F2E8D5","heading":"#2B2B2B","body":"#2B2B2B","muted":"#5A544A"},
+"series":["#E1A730","#B84B22","#1F6F6B","#7F8C3A"],"roles":[["Josefin Sans","uppercase titles and values"],["Josefin Slab","body text"]]}</script>
+<script>
+const MU='#E1A730',OR='#B84B22',TE='#1F6F6B',OL='#7F8C3A',CH='#2B2B2B',CR='#F2E8D5';
+let sd=5;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const blob=(pts,j=2.5)=>pts.map((p,i)=>`${i?'L':'M'}${(p[0]+(rnd()-.5)*j).toFixed(1)} ${(p[1]+(rnd()-.5)*j).toFixed(1)}`).join(' ')+'Z';
+const ring=(cx,cy,rx,ry,n=40,f=()=>1)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return [cx+rx*f(a)*Math.cos(a),cy+ry*f(a)*Math.sin(a)]});
+const sh=(d,c,off=3)=>`<path d="${d}" fill="${c}" transform="translate(${off} ${off*.6})"/>`;
+const boomer=(x,y,s,c,r=0)=>{const pts=[];for(let t=0;t<=1;t+=.05)pts.push([t*120,30*Math.sin(t*Math.PI)*-1+ t*10]);for(let t=1;t>=0;t-=.05)pts.push([t*120,30*Math.sin(t*Math.PI)*-1+t*10+18-8*Math.sin(t*Math.PI)]);return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${sh(blob(pts,1.5),c,0)}</g>`};
+const star=(x,y,r,c)=>{const p=[];for(let i=0;i<16;i++){const a=i*Math.PI/8,rr=i%2?r*.3:r;p.push([x+rr*Math.cos(a),y+rr*Math.sin(a)])}return sh(blob(p,1.5),c,0)};
+const kidney=(x,y,s,c)=>sh(blob(ring(x,y,90*s,50*s,40,a=>1-.28*Math.max(0,Math.sin(a))**3),2.5),c,0);
+const dotstick=(x,y,l,c)=>`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-l}" stroke="${CH}" stroke-width="3"/><circle cx="${x}" cy="${y-l}" r="9" fill="${c}"/>`;
+const svg=(x,y,w,h,inner)=>`<svg style="${P(x,y)}" width="${w}" height="${h}">${inner}</svg>`;
+const fig=(x,y)=>svg(x,y,260,420,`${sh(blob(ring(130,70,46,50),2),'#E8B99A',0)}${sh(blob([[60,140],[200,140],[220,330],[40,330]],3),TE,0)}${sh(blob([[60,140],[200,140],[220,330],[40,330]],3),OL,4).replace('fill','opacity=".0" fill')}${sh(blob([[70,330],[110,330],[106,410],[74,410]]),CH,0)}${sh(blob([[150,330],[190,330],[186,410],[154,410]]),CH,0)}${sh(blob(ring(130,40,52,26),2),CH,0)}${sh(blob([[200,170],[250,120],[262,132],[214,190]]),TE,0)}${star(250,110,24,MU)}`);
+render([
+{bg:OR,h:`${svg(640,60,640,620,`${kidney(330,320,2.6,TE)}${kidney(336,326,2.6,OL).replace('fill','fill-opacity=".0" fill')}${star(470,170,90,MU)}${star(474,174,90,CR).replace('<path','<path fill-opacity="0"')}${boomer(170,470,2.2,CR,-18)}${boomer(176,474,2.2,MU,-18).replace('<path','<path opacity=".55"')}${dotstick(560,560,120,CR)}${dotstick(600,560,80,MU)}`)}<div style="${P(70,230,560)}"><div class="js" style="font-size:84px;color:${CR}">Kestrel Furniture</div><div class="js" style="font-size:22px;color:${CR};margin-top:26px;letter-spacing:.14em">Spring catalogue 2027 · trade preview</div></div>`},
+`<div class="js" style="${P(80,70)}font-size:46px">Three new lines</div>${[['The Wren chair','Bent ash frame, woven seat, stacks six high.',`${boomer(10,40,.6,OR,-10)}`],['The Heron table','Walnut top on splayed legs, seats eight.',`${kidney(50,40,.45,TE)}`],['The Finch shelf','Wall-hung, three sizes, ships flat.',`${star(50,40,34,MU)}`]].map((r,i)=>`${svg(90,190+i*140,110,90,r[2])}<div style="${P(230,196+i*140,800)}"><div class="js" style="font-size:26px">${r[0]}</div><div style="font-size:20px;margin-top:6px">${r[1]}</div></div>`).join('')}`,
+{bg:TE,h:`${svg(700,100,560,520,`${star(300,220,150,MU)}${boomer(120,380,2.4,OR,12)}${dotstick(460,480,160,CR)}${dotstick(500,480,110,OR)}`)}<div style="${P(80,260,600)}"><div class="js" style="font-size:22px;color:${CR}">Part two</div><div class="js" style="font-size:76px;color:${CR};margin-top:10px">Trade orders</div></div>`},
+`<div class="js" style="${P(80,60)}font-size:42px">Pre-orders from 64 shops</div><div style="${P(80,160,1100)}">${[['Wren chair',820,MU],['Heron table',260,OR],['Finch shelf',540,TE],['Lark stool',390,MU]].map((d,i)=>`<div style="display:flex;align-items:center;gap:26px;margin-bottom:34px"><div class="js" style="font-size:20px;width:200px">${d[0]}</div>${svg(0,0,1,1,'')}<svg width="${d[1]*.9+20}" height="64" style="position:relative">${sh(blob([[0,4],[d[1]*.9,0],[d[1]*.9+6,58],[3,62]],4),d[2],0)}</svg><div class="js" style="font-size:30px">${d[1]}</div></div>`).join('')}</div>`,
+`${fig(110,160)}${svg(380,140,200,200,`${star(100,100,50,OR)}`)}<div class="cp" style="${P(560,190,620)}background:#E9DcC3"><div style="font-size:32px;line-height:1.4">“The Wren chair is the first thing customers touch when they walk in.”</div><div class="js" style="font-size:16px;margin-top:22px">Rosa Méndez, owner, Casa Rosa Home, Austin</div></div>`,
+{bg:OR,h:`${svg(0,320,700,400,`${kidney(260,250,2.4,MU)}${boomer(380,160,2,TE,-12)}${dotstick(560,360,140,CR)}`)}<div style="${P(680,240,540)}"><div class="js" style="font-size:66px;color:${CR}">Orders open 1 March</div><div class="cp" style="position:relative;margin-top:30px;font-size:19px;line-height:1.6">trade@kestrelfurniture.example<br>Showroom: 220 Grand Avenue, by appointment</div></div>`}
+]);
+</script></body></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#F4EFE4;font-family:'Gantari';color:#3D5588}
+.h{font-family:'Rubik Mono One';text-transform:uppercase;line-height:.9;position:absolute;color:#3D5588;display:inline-block}
+.h .s{position:absolute;left:3px;top:2px;width:100%;color:#FF48B0;mix-blend-mode:multiply;z-index:0}.h .f{position:relative;z-index:1;mix-blend-mode:multiply}
+.pk{background-image:radial-gradient(#FF48B0 38%,transparent 40%);background-size:7px 7px}
+.bl{background-image:radial-gradient(#3D5588 38%,transparent 40%);background-size:7px 7px}
+.grain{position:absolute;inset:0;opacity:.06;pointer-events:none}
+.pn{position:absolute;font-family:'Rubik Mono One';font-size:44px;color:#FF48B0}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover","Contents","Key numbers","Chart","Story","Back page"],
+"desc":"A risograph-printed zine with two ink drums and honest imperfections. Federal blue carries every word, fluorescent pink prints the misregistered shadow and the halftone shapes, and the overlaps print violet.",
+"mode":"Light","palette":{"bg":"#F4EFE4","surface":"#F4EFE4","border":"#3D5588","accent":"#FF48B0","soft":"#FFD3EA","onAccent":"#3D5588","heading":"#3D5588","body":"#3D5588","muted":"#3D5588"},
+"series":["#3D5588","#FF48B0"],"roles":[["Rubik Mono One","headlines and numbers"],["Gantari","body"]]}</script>
+<script>
+const H=(t,x,y,fs,w)=>`<div class="h" style="left:${x}px;top:${y}px;font-size:${fs}px;${w?'width:'+w+'px':''}"><span class="s">${t}</span><span class="f">${t}</span></div>`;
+const gr=`<svg class="grain" width="1280" height="720"><filter id="n"><feTurbulence baseFrequency=".9" numOctaves="2"/></filter><rect width="1280" height="720" filter="url(#n)"/></svg>`;
+render([
+`<div class="pk" style="${P(560,40,520,520)}border-radius:50%"></div><div class="bl" style="${P(800,260,380,460)}border-radius:190px 190px 0 0;mix-blend-mode:multiply"></div>
+<div style="${P(64,140)}font-weight:600;font-size:16px">ISSUE 07 · WINTER 2026</div>${H('Fix it<br>Friday',60,180,120)}<div style="${P(64,470,440)}font-size:20px;line-height:1.4">A year of free bike repair nights at the Eastside library, in numbers and in pictures.</div><div class="pn" style="right:60px;bottom:40px">01</div>${gr}`,
+`${H('Inside',64,70,72)}${[['Who came','04'],['What we fixed','07'],['The volunteers','10'],['Next year','14']].map((r,i)=>`<div style="${P(64,220+i*90,700)}display:flex;justify-content:space-between;font-size:30px;font-weight:600;border-bottom:3px solid #3D5588;padding-bottom:10px"><span>${r[0]}</span><span style="font-family:'Rubik Mono One';color:#FF48B0">${r[1]}</span></div>`).join('')}
+<div class="pk" style="${P(900,200,300,300)}transform:rotate(45deg)"></div><div class="pn" style="right:60px;bottom:40px">02</div>${gr}`,
+`${H('The year',64,60,72)}${[['1,012','bikes fixed',90,180],['212','volunteers trained',620,200],['46','Fridays',300,440]].map(k=>`<div style="${P(k[2],k[3])}"><div class="h" style="position:relative;font-size:96px"><span class="s">${k[0]}</span><span class="f">${k[0]}</span></div><div style="font-size:20px;margin-top:8px;font-weight:600">${k[1]}</div></div>`).join('')}
+<div class="pk" style="${P(980,380,260,260)}border-radius:50%"></div><div class="pn" style="right:60px;bottom:40px">03</div>${gr}`,
+`${H('Bikes fixed',64,50,64)}<div style="${P(64,130)}font-size:16px">Per month, 2026. December counted to the 6th.</div>
+<div style="${P(64,220,1150,400)}display:flex;align-items:flex-end;gap:16px">${[38,41,57,72,96,118,131,124,142,109,77,23].map((v,i)=>`<div style="flex:1;text-align:center"><div style="font-family:'Rubik Mono One';font-size:14px;margin-bottom:6px">${v}</div><div class="${i==8?'':'pk'}" style="height:${v*2.4}px;${i==8?'background:#FF48B0':''}"></div><div style="font-family:'Rubik Mono One';font-size:13px;margin-top:8px">${'JFMAMJJASOND'[i]}</div></div>`).join('')}</div><div class="pn" style="right:60px;top:30px">04</div>${gr}`,
+`<div class="pk" style="${P(-80,260,520,520)}border-radius:50%"></div><div class="bl" style="${P(240,140,300,300)}transform:rotate(45deg);mix-blend-mode:multiply"></div>
+${H('Bring a bike,<br>leave a skill',620,140,56,620)}<div style="${P(624,380,560)}font-size:19px;line-height:1.5">Every Friday from 6 pm. Tools, stands and tea are free. Volunteers teach you to fix it yourself, and most people come back to teach someone else.</div><div class="pn" style="left:64px;top:40px">07</div>${gr}`,
+`${H('See you<br>Friday',64,200,110)}<div style="${P(64,460,600)}font-size:20px;line-height:1.5">Eastside Library, back courtyard<br>fixitfriday.org · Printed on a risograph at the library</div><div class="bl" style="${P(860,120,300,480)}border-radius:150px"></div><div class="pk" style="${P(940,260,260,260)}border-radius:50%;mix-blend-mode:multiply"></div><div class="pn" style="right:60px;bottom:40px">16</div>${gr}`
+]);
+</script></body></html>

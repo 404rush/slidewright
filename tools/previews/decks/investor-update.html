@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{font-family:'Figtree';color:#45443F;background:#fff}
+.y{font-family:'Young Serif';color:#1B1B18} .l{font-size:12px;color:#77756C}
+.up{color:#1C7C54}.dn{color:#B4442C}
+.ft{position:absolute;left:56px;bottom:26px;font-size:11px;color:#77756C}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover (TL;DR)","Highlights and lowlights","Metrics","Cash and runway","Team","Asks"],
+"desc":"The monthly founder update as a deck. The TL;DR is the cover, lowlights get as much room as highlights, and the runway bar shows exactly when cash runs out.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#F6F4EF","border":"#E6E2D8","accent":"#946208","soft":"#F6EBD3","onAccent":"#FFFFFF","heading":"#1B1B18","body":"#45443F","muted":"#77756C"},
+"series":["#1B1B18","#1C7C54","#B4442C","#C9C5BA"],"roles":[["Young Serif","titles and figures"],["Figtree","body and labels"]]}</script>
+<script>
+const ft=n=>`<div class="ft">Confidential, do not forward · ${n}</div>`;
+const spark=(d,c)=>{const mx=Math.max(...d),mn=Math.min(...d);const pts=d.map((v,i)=>`${i*12},${24-(v-mn)/(mx-mn||1)*22}`).join(' ');return `<svg width="64" height="28"><polyline points="${pts}" fill="none" stroke="#1B1B18" stroke-width="1.5"/><circle cx="60" cy="${24-(d[5]-mn)/(mx-mn||1)*22}" r="3" fill="#1B1B18"/></svg>`};
+render([
+`<div style="${P(56,60)}font-size:14px;color:#77756C">Larder · Investor update · November 2026</div>
+<div class="y" style="${P(56,110)}font-size:56px">TL;DR</div>
+<div style="${P(56,230,1000)}background:#F6F4EF;padding:30px 36px;font-size:30px;line-height:1.45">
+<div><span class="up">▲</span>&nbsp; Signed our largest grocer yet: 61 stores, <b class="y" style="font-weight:400">$1.4M</b> ARR, live in January.</div>
+<div style="margin-top:18px"><span class="dn">▼</span>&nbsp; Gross margin slipped to <b class="y" style="font-weight:400">31%</b> from 36% as fuel costs rose.</div>
+<div style="margin-top:18px;color:#946208"><span>●</span>&nbsp; Ask: intros to heads of logistics at grocers with 20 to 100 stores.</div></div>${ft(1)}`,
+`<div class="y" style="${P(56,56,1000)}font-size:40px">November in four lines each</div>
+<div style="${P(56,150,560)}"><div class="l">HIGHLIGHTS</div>${['Signed Harvest Fresh, 61 stores, $1.4M ARR from January','Route planner cut empty van miles by 18%','Hired our first head of sales, ex-Swiggy Instamart','Logo churn held under 1% for the fifth month'].map(x=>`<div style="font-size:19px;line-height:1.4;padding:16px 0;border-bottom:1px solid #E6E2D8"><span class="up">▲</span> ${x}</div>`).join('')}</div>
+<div style="${P(664,150,560)}"><div class="l">LOWLIGHTS</div>${['Gross margin fell 5 points on diesel and tolls','Two pilot stores in Indore paused after a cold-chain failure','Series B prep slipped a month while we rebuilt the data room','Mobile app rating dropped to 4.1 after the October release'].map(x=>`<div style="font-size:19px;line-height:1.4;padding:16px 0;border-bottom:1px solid #E6E2D8"><span class="dn">▼</span> ${x}</div>`).join('')}</div>${ft(2)}`,
+`<div class="y" style="${P(56,56,1100)}font-size:40px">Revenue grew 4% month over month while margin slipped</div>
+<div style="${P(56,170,1168)}display:flex">${[['ARR','$4.9M','▲ 4%','up',[3.9,4.1,4.3,4.5,4.7,4.9]],['Stores live','212','▲ 18','up',[150,162,175,188,194,212]],['Gross margin','31%','▼ 5 pts','dn',[35,36,36,37,36,31]],['Logo churn','0.8%','▬ flat','',[1,.9,.8,.8,.8,.8]],['NPS','58','▲ 3','up',[49,51,52,54,55,58]]].map((k,i)=>`<div style="flex:1;padding:0 22px;${i?'border-left:1px solid #E6E2D8':''}"><div class="l">${k[0]}</div><div class="y" style="font-size:40px;margin-top:6px">${k[1]}</div><div class="${k[3]}" style="font-size:13px;margin:6px 0 10px;${k[3]?'':'color:#77756C'}">${k[2]}</div>${spark(k[4])}</div>`).join('')}</div>
+<div style="${P(56,400,1168)}">${table([['Metric','Actual','Plan','Variance'],['Revenue (month)','$412k','$395k','<span class="up">▲ 4.3%</span>'],['Gross margin','31%','35%','<span class="dn">▼ 4 pts</span>'],['Stores live','212','205','<span class="up">▲ 3.4%</span>']],{col:'#1B1B18',hcol:'#77756C',rule:'1px solid #E6E2D8',num:[1,2,3],fs:16})}</div>${ft(3)}`,
+`<div class="y" style="${P(56,56,1100)}font-size:40px">17 months of runway at November's burn</div>
+<div style="${P(56,170)}display:flex;gap:80px"><div><div class="l">Cash in bank</div><div class="y" style="font-size:56px;margin-top:6px">$4.86M</div></div><div><div class="l">Net burn, November</div><div class="y" style="font-size:56px;margin-top:6px">$286k</div><div class="dn" style="font-size:13px">▼ $22k worse than October</div></div></div>
+<div style="${P(56,420,1168)}"><div style="position:relative;height:36px;background:#F2F0EA"><div style="position:absolute;left:0;top:0;bottom:0;width:62%;background:#1B1B18"></div><div style="position:absolute;left:41%;top:-14px;bottom:-14px;border-left:2px dashed #1B1B18"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#77756C;margin-top:10px">${['Dec 26','Jun 27','Dec 27','Jun 28','Dec 28'].map(x=>`<span>${x}</span>`).join('')}</div>
+<div style="position:absolute;left:41%;top:-40px;font-size:13px;color:#1B1B18;transform:translateX(-50%)">Series B must close · Nov 2027</div><div style="position:absolute;left:62%;top:-40px;font-size:13px;color:#1B1B18;font-weight:600">Zero cash · May 2028</div></div>${ft(4)}`,
+`<div class="y" style="${P(56,56,1100)}font-size:40px">Two hires, one departure, three roles open</div>
+<div style="${P(56,170,1168)}">${table([['','Name','Role','Note'],['<span class="up">▲</span> Joined','Priya Menon','Head of sales','Ex-Swiggy Instamart, starts with the Harvest Fresh rollout'],['<span class="up">▲</span> Joined','Daniel Osei','Data engineer','Owns the route planner'],['<span class="dn">▼</span> Left','Karan Shah','Ops lead, Indore','Moved to family business; handover done'],['● Open','','Cold-chain lead, Ops PM, Android engineer','Referrals welcome']],{col:'#1B1B18',hcol:'#77756C',rule:'1px solid #E6E2D8',fs:17,pad:'14px 18px 14px 0'})}</div>${ft(5)}`,
+`<div class="y" style="${P(56,56)}font-size:40px">Three asks for December</div>
+${['Intros to heads of logistics at grocers with 20 to 100 stores, ideally in Gujarat or Maharashtra','A cold-chain operator who has run reefer fleets above 50 vans and would advise us for a quarter','Two warm investor intros for the Series B, leading in Q3 2027'].map((a,i)=>`<div style="${P(56,170+i*140,1100)}display:flex;gap:30px;border-top:1px solid #E6E2D8;padding-top:22px"><div class="y" style="font-size:44px;color:#946208;width:50px">${i+1}</div><div style="font-size:24px;line-height:1.4;color:#1B1B18">${a}</div></div>`).join('')}${ft(6)}`
+]);
+</script></body></html>

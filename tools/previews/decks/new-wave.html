@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#fff;font-family:'Sometype Mono';color:#111;font-size:14px;line-height:1.55}
+.pw{font-family:'Pathway Extreme Variable';line-height:.95;white-space:nowrap}
+.sc{position:absolute;mix-blend-mode:multiply}
+.inv{background:#111;color:#fff;padding:2px 10px}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover (stepped title)","Two columns with index number","Programme","Stacked screen chart","Inverted phrase","Closing"],
+"desc":"Swiss new-wave typography from the 1970s and 80s: stepped title lines with wildly varied widths, weights and tracking, overlapping cyan, magenta and yellow screens, rules at every weight and one phrase per slide reversed out of a black bar.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#00A6D6","border":"#111111","accent":"#E4007C","soft":"#F9C6E0","onAccent":"#FFFFFF","heading":"#111111","body":"#111111","muted":"#4D4D4D"},
+"series":["#00A6D6","#E4007C","#FFDD00","#111111"],"roles":[["Pathway Extreme","display type with mixed width and weight"],["Sometype Mono","body, labels and numbers"]]}</script>
+<script>
+const C='#00A6D6',M='#E4007C',Y='#FFDD00',K='#111';
+const w=(t,wd,wt,tr=0,fs=80)=>`<span class="pw" style="font-variation-settings:'wdth' ${wd},'wght' ${wt};font-weight:${wt};font-stretch:${wd}%;letter-spacing:${tr}em;font-size:${fs}px">${t}</span>`;
+const dot=(c)=>`background:radial-gradient(${c} 2px,transparent 2.4px) 0 0/6px 6px`;
+const sc=(x,y,ww,h,st)=>`<div class="sc" style="${P(x,y,ww,h)}${st}"></div>`;
+const rule=(x,y,ww,h)=>`<div style="${P(x,y,ww,h)}background:${K}"></div>`;
+render([
+`${sc(560,40,520,330,'background:'+C)}${sc(700,210,560,300,dot(M))}${rule(0,600,1280,12)}${rule(60,30,1,560)}${rule(60,560,700,4)}
+<div style="${P(80,40)}">${w('Basel',75,900,-.04,120)}</div><div style="${P(160,160)}">${w('school',100,300,.5,96)}</div><div style="${P(240,265)}">${w('of',75,500,.2,96)} ${w('design',100,900,-.03,96)}</div><div style="${P(320,370)}">${w('open',75,300,.4,90)}</div><div style="${P(400,470)}">${w('day 2027',100,800,-.02,90)}</div>
+<div style="${P(880,630,340,72)}border:1px solid ${K};padding:10px 14px;font-size:13px">Saturday 6 March 2027 · 10:00 to 17:00<br>Vogelsangstrasse 15, Basel</div>`,
+`<div class="pw" style="${P(40,20)}font-size:300px;font-variation-settings:'wdth' 75,'wght' 900;font-weight:900;color:${Y}">01</div>${rule(40,300,1200,4)}<div style="${P(60,170)}">${w('What you',100,300,.1,54)}</div><div style="${P(140,230)}">${w('will see',75,900,-.03,54)}</div>
+${sc(560,330,330,300,'background:'+C)}<div style="${P(580,350,290)}">Three studios open their doors: typography, interaction and spatial design. Second-year students run every tour.</div><div style="${P(920,430,300)}">Portfolio reviews run every 30 minutes in room 2.14. Bring 10 pieces, printed or on a laptop.</div>${rule(920,410,120,12)}`,
+`${rule(0,96,1280,12)}<div style="${P(40,20)}">${w('Programme',75,900,-.02,64)}</div>${[['10:00','Welcome',100,300,0],['10:30','Studio tours',75,800,60],['12:00','Lunch in the courtyard',100,400,120],['13:30','Portfolio reviews',75,900,180],['16:00','Talk: rules, and breaking them',100,600,240]].map((r,i)=>`<div style="${P(60+r[4],150+i*100,1000)}border-top:${[1,4,1,12,4][i]}px solid ${K};padding-top:10px;display:flex;gap:30px;align-items:baseline"><span style="width:70px">${r[0]}</span>${w(r[1],r[2],r[3],[.3,-.02,.1,-.03,.05][i],40)}</div>`).join('')}${sc(1000,500,280,220,dot(C))}`,
+`<div style="${P(40,24)}">${w('Applications',75,900,-.03,60)} ${w('per year',100,300,.3,60)}</div>${rule(40,110,1200,1)}<div style="${P(80,150,1100,480)}display:flex;align-items:flex-end;gap:50px">${[['2023',410],['2024',460],['2025',520],['2026',610],['2027',700]].map((d,i)=>`<div style="width:170px;position:relative;margin-top:${i*18}px"><div style="font-size:13px;margin-left:${i*8}px">${d[1]}</div><div style="height:${d[1]*.55}px;position:relative">${sc(0,0,170,d[1]*.55,'background:'+[C,Y,C,Y,M][i])}${sc(14,-14,150,d[1]*.55*.6,dot(i==4?K:M))}</div><div style="font-size:13px;margin-top:8px;margin-left:${i*12}px">${d[0]}${i==4?' (forecast)':''}</div></div>`).join('')}</div>`,
+`${sc(0,0,520,720,'background:'+M)}${sc(380,120,500,400,dot(C))}<div style="${P(600,200,620)}">${w('Last year,',75,300,.3,60)}<br>${w('41% came',100,900,-.03,80)}<br><span class="inv" style="font-size:30px;line-height:1.6">from outside Switzerland</span></div><div style="${P(600,520,500)}">Tours are given in German, French and English. Ask at the front desk for the time of the next English tour.</div>${rule(600,500,640,4)}`,
+`${sc(-40,300,700,460,'background:'+Y)}${sc(300,380,500,260,dot(M))}<div style="${P(60,80)}">${w('See you',100,300,.4,90)}</div><div style="${P(160,190)}">${w('on 6 March',75,900,-.04,110)}</div>${rule(0,330,1280,12)}<div style="${P(880,360,340)}border:1px solid ${K};padding:12px 14px;font-size:13px;background:#fff">admissions@bsd.example<br>+41 61 555 01 20<br>bsd.example/openday</div>`
+]);
+</script></body></html>

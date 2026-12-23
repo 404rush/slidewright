@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{font-family:'Anton';color:#fff;text-transform:uppercase;letter-spacing:-.03em}.ln{line-height:.95}.br{position:absolute;left:56px;bottom:36px;font-family:'Anton';font-size:12px;letter-spacing:.22em}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Red headline","Blue headline with arrow","Yellow stat","Black headline","Green headline","Red closer"],
+"desc":"An outdoor ad campaign on slides: one full-bleed solid color per slide in a fixed rotation, enormous uppercase Anton ad lines, a tiny tracked brand line bottom-left and at most one extra element, an oversized arrow or one huge stat.",
+"mode":"Dark","palette":{"bg":"#FF3D2E","surface":"#111111","border":"#111111","accent":"#FFD400","soft":"#0057FF","onAccent":"#111111","heading":"#FFFFFF","body":"#FFFFFF","muted":"#FFFFFF"},
+"series":["#FF3D2E","#0057FF","#FFD400","#00B364"],"roles":[["Anton","everything"]]}</script>
+<script>
+const br=(c='#fff')=>`<div class="br" style="color:${c}">Bolt Bikes · Ride the city 2027</div>`;
+render([
+{bg:'#FF3D2E',h:`<div class="ln" style="${P(56,150,1100)}font-size:110px">Skip the<br>traffic.<br>Not the coffee.</div>${br()}`},
+{bg:'#0057FF',h:`<div class="ln" style="${P(56,200,900)}font-size:100px">Fifteen minutes<br>across town</div><div style="${P(1040,500)}font-size:120px;line-height:1">→</div>${br()}`},
+{bg:'#FFD400',h:`<div class="ln" style="${P(56,100)}font-size:170px;color:#111">2,000</div><div class="ln" style="${P(56,320,1000)}font-size:80px;color:#111">bikes on the street<br>from 1 April</div>${br('#111')}`},
+{bg:'#111111',h:`<div class="ln" style="${P(56,200,1100)}font-size:110px">No parking.<br>No problem.</div>${br()}`},
+{bg:'#00B364',h:`<div class="ln" style="${P(56,200,1100)}font-size:100px">First ride free.<br>Every ride after: £1.</div>${br()}`},
+{bg:'#FF3D2E',h:`<div class="ln" style="${P(56,240,1100)}font-size:110px">Unlock one today</div><div style="${P(1040,500)}font-size:120px;line-height:1">→</div>${br()}`}
+]);
+</script></body></html>

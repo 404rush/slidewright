@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#F2EEE3;font-family:'Jost';color:#1A1A1A;font-size:20px}.h{font-family:'Jost';font-weight:700;line-height:1.08}.lab{font-weight:500;font-size:15px;letter-spacing:.08em;text-transform:uppercase}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Title with a row of figures","Commuters by mode, one symbol per 1,000","Then and now in counted figures","A hundred figures, the share in red","Three facts with their symbols","Closing"],
+"desc":"Isotype, the picture statistics Otto Neurath, Marie Neurath and Gerd Arntz developed in 1920s Vienna: flat silhouette symbols without perspective, quantities shown by repeating a symbol of fixed size, never by enlarging it, a key that says what one symbol counts, and a few flat colours on paper.",
+"mode":"Light","palette":{"bg":"#F2EEE3","surface":"#E6E0D0","border":"#1A1A1A","accent":"#C8362B","soft":"#D9A441","onAccent":"#F2EEE3","heading":"#1A1A1A","body":"#1A1A1A","muted":"#5E5A52"},
+"series":["#1A1A1A","#C8362B","#2E5A8A","#D9A441"],"roles":[["Jost","everything"]]}</script>
+<script>
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="man" viewBox="0 0 40 80"><circle cx="20" cy="9" r="8"/><path d="M8 20 H32 L34 46 H28 L27 78 H21 V50 H19 V78 H13 L12 46 H6Z"/></symbol>
+<symbol id="bus" viewBox="0 0 80 50"><path d="M2 6 Q2 2 6 2 H74 Q78 2 78 6 V40 H2Z"/><rect x="8" y="8" width="14" height="12" fill="#F2EEE3"/><rect x="26" y="8" width="14" height="12" fill="#F2EEE3"/><rect x="44" y="8" width="14" height="12" fill="#F2EEE3"/><rect x="62" y="8" width="12" height="20" fill="#F2EEE3"/><circle cx="18" cy="42" r="7"/><circle cx="62" cy="42" r="7"/></symbol>
+<symbol id="car" viewBox="0 0 80 40"><path d="M4 22 L14 6 H54 L66 20 H76 V32 H4Z"/><rect x="18" y="10" width="14" height="9" fill="#F2EEE3"/><path d="M36 10 H52 L59 19 H36Z" fill="#F2EEE3"/><circle cx="20" cy="33" r="7"/><circle cx="60" cy="33" r="7"/></symbol>
+<symbol id="bike" viewBox="0 0 80 50"><circle cx="16" cy="34" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="64" cy="34" r="13" fill="none" stroke="currentColor" stroke-width="5"/><path d="M16 34 L32 12 H56 L64 34 M32 12 L40 34 H16 M52 6 H60" fill="none" stroke="currentColor" stroke-width="5"/></symbol>
+<symbol id="walk" viewBox="0 0 40 80"><circle cx="22" cy="9" r="8"/><path d="M12 20 H30 L32 44 L38 76 H31 L24 50 L16 76 H9 L14 44Z"/></symbol>
+<symbol id="tree" viewBox="0 0 40 80"><circle cx="20" cy="22" r="18"/><rect x="16" y="36" width="8" height="42"/></symbol>
+<symbol id="gear" viewBox="0 0 60 60"><path d="M26 2h8l2 8 6 3 7-4 6 6-4 7 3 6 8 2v8l-8 2-3 6 4 7-6 6-7-4-6 3-2 8h-8l-2-8-6-3-7 4-6-6 4-7-3-6-8-2v-8l8-2 3-6-4-7 6-6 7 4 6-3z M30 20a10 10 0 1 0 0.1 0z" fill-rule="evenodd"/></symbol>
+</defs></svg>`);
+const row=(x,y,sym,n,w,h,gap,c)=>{let s='';const full=Math.floor(n),part=n-full;for(let i=0;i<full;i++)s+=`<svg style="${P(x+i*(w+gap),y,w,h)}color:${c};fill:${c}" viewBox="0 0 ${sym=='man'||sym=='walk'||sym=='tree'?'40 80':sym=='gear'?'60 60':sym=='car'?'80 40':'80 50'}"><use href="#${sym}"/></svg>`;if(part>0.05)s+=`<div style="${P(x+full*(w+gap),y,w*part,h)}overflow:hidden"><svg style="color:${c};fill:${c}" width="${w}" height="${h}" viewBox="0 0 ${sym=='man'||sym=='walk'||sym=='tree'?'40 80':sym=='gear'?'60 60':sym=='car'?'80 40':'80 50'}"><use href="#${sym}"/></svg></div>`;return s};
+render([
+`<div class="lab" style="${P(90,150)}color:#C8362B">Riverton transport review 2027</div>
+<div class="h" style="${P(90,190,760)}font-size:78px">How Riverton gets to work</div>
+<div style="${P(90,390,640)}font-size:24px;line-height:1.4">84,000 commuters a day. Each figure stands for 4,000 people, and the red ones travel by bike or on foot</div>
+${row(90,520,'man',16,34,68,14,'#1A1A1A')}${row(90+16*48,520,'man',5,34,68,14,'#C8362B')}`,
+`<div class="h" style="${P(90,60,1100)}font-size:46px">Commuters by mode, on a working day</div>
+<div class="lab" style="${P(90,124)}color:#5E5A52">Each symbol = 2,000 commuters</div>
+${[['Car','car',38,'#1A1A1A',46,23],['Bus','bus',25,'#2E5A8A',46,29],['Bicycle','bike',14,'#C8362B',46,29],['On foot','walk',7,'#D9A441',20,40]].map((r,i)=>`<div class="lab" style="${P(90,206+i*112)}">${r[0]}</div><div style="${P(90,232+i*112)}font-size:15px;color:#5E5A52">${r[2]},000</div>${row(260,200+i*112+(40-r[5])/2,r[1],r[2]/2,r[4],r[5],r[1]=='walk'?28:6,r[3])}`).join('')}`,
+`<div class="h" style="${P(90,60,1100)}font-size:46px">Cycling has tripled in ten years</div>
+<div class="lab" style="${P(90,124)}color:#5E5A52">Each symbol = 1,000 daily cyclists</div>
+<div class="h" style="${P(90,230)}font-size:30px">2017</div>${row(260,215,'bike',4.5,56,35,8,'#1A1A1A')}
+<div class="h" style="${P(90,370)}font-size:30px">2027</div>${row(260,355,'bike',14,56,35,8,'#C8362B')}
+<div style="${P(90,520,900)}font-size:21px;line-height:1.45">Most of the growth came after the river path opened in 2021, which put 6 km of protected lane between the east estates and the centre.</div>`,
+`<div class="h" style="${P(90,90,460)}font-size:46px">Out of every hundred commuters</div>
+<div class="h" style="${P(90,280)}font-size:150px;color:#C8362B;line-height:1">25</div>
+<div style="${P(90,450,420)}font-size:22px;line-height:1.4">now cycle or walk, the target was 20 by 2030</div>
+${Array.from({length:100},(_,i)=>`<svg style="${P(620+(i%20)*28,120+Math.floor(i/20)*96,22,44)}fill:${i<25?'#C8362B':'#1A1A1A'}" viewBox="0 0 40 80"><use href="#man"/></svg>`).join('')}`,
+`<div class="h" style="${P(90,60,1100)}font-size:46px">What the plan changes</div>
+${[['tree','#2E5A8A','1,200 street trees','along the four bus corridors'],['bus','#1A1A1A','12 new buses','every 8 minutes at peak'],['gear','#C8362B','3 cycle workshops','free repairs on Saturdays']].map((d,i)=>`<svg style="${P(120+i*380,190,d[0]=='tree'?70:120,d[0]=='tree'?140:d[0]=='gear'?120:75)}fill:${d[1]}" viewBox="0 0 ${d[0]=='tree'?'40 80':d[0]=='gear'?'60 60':'80 50'}"><use href="#${d[0]}"/></svg><div class="h" style="${P(120+i*380,370,320)}font-size:30px">${d[2]}</div><div style="${P(120+i*380,416,320)}font-size:20px;line-height:1.4;color:#5E5A52">${d[3]}</div>`).join('')}`,
+`<div class="h" style="${P(90,240,1100)}font-size:72px">Thank you</div>
+<div style="${P(90,340)}font-size:22px">transport@riverton.example</div>
+${row(90,470,'man',6,34,68,14,'#1A1A1A')}${row(90+6*48,470,'bike',3,90,58,12,'#C8362B')}${row(90+6*48+3*102,470,'bus',2,110,68,12,'#2E5A8A')}`
+]);
+</script></body></html>

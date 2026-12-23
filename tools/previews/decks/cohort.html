@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{font-family:'Albert Sans';color:#414B52;background:#fff}
+h1,h2{font-weight:700;color:#11181C;letter-spacing:-0.01em}.m{font-family:'Fragment Mono'}
+.ns{position:absolute;left:56px;top:104px;width:1168px;border-top:1px solid #E1E5E8;border-bottom:1px solid #E1E5E8;padding:7px 0;font-family:'Fragment Mono';font-size:12px;color:#6B757C}
+.ft{position:absolute;left:56px;right:56px;bottom:24px;display:flex;justify-content:space-between;font-size:11px;color:#6B757C}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover (retention triangle)","Funnel","Retention","Experiment","Channels","Next bets"],
+"desc":"A growth review deck for funnels, retention cohorts, channels and experiments. One stepped teal ramp carries all the data, coral marks only a drop or a losing variant, and every title names what moved and why.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#F5F7F8","border":"#E1E5E8","accent":"#0B7A66","soft":"#E8F5F2","onAccent":"#FFFFFF","heading":"#11181C","body":"#414B52","muted":"#6B757C"},
+"series":["#064D41","#0B7A66","#34A893","#7FCDBC","#BFE6DD","#D4432D"],"roles":[["Albert Sans","titles and body"],["Fragment Mono","numbers, metric names and dates"]]}</script>
+<script>
+const ramp=['#E8F5F2','#BFE6DD','#7FCDBC','#34A893','#0B7A66','#064D41'];
+const bk=v=>v>=90?5:v>=45?4:v>=38?3:v>=30?2:v>=24?1:0;
+const D={W41:[100,36,26,21,19],W42:[100,41,31,27,25],W43:[100,43,33,29,27],W44:[100,44,34,30],W45:[100,45,35],W46:[100,48,38],W47:[100,47],W48:[100]};
+function tri(cw,chh,hl,fs){let h=`<div style="display:grid;grid-template-columns:44px repeat(5,${cw}px);gap:3px;font-family:'Fragment Mono';font-size:${fs}px">`;h+='<div></div>'+['wk 0','wk 1','wk 2','wk 3','wk 4'].map(x=>`<div style="color:#6B757C;text-align:center">${x}</div>`).join('');
+ Object.entries(D).forEach(([k,v])=>{h+=`<div style="color:#6B757C;line-height:${chh}px">${k}</div>`;for(let i=0;i<5;i++){const x=v[i];if(x==null){h+='<div></div>';continue}const b=bk(x);h+=`<div style="height:${chh}px;background:${ramp[b]};color:${b>=4?'#fff':'#11181C'};display:flex;align-items:center;justify-content:center;${k==hl&&i>0?'outline:2px solid #11181C;outline-offset:-2px':''}">${x}%</div>`}});return h+'</div>'}
+const ns=`<div class="ns">weekly_active_learners &nbsp;182,400 &nbsp;<span style="color:#0B7A66">+3.1% WoW</span></div>`;
+const ft=n=>`<div class="ft"><span>Tandem · W44 to W48 2026 · ${n}</span><span>Source: product warehouse · refreshed 2026-12-06</span></div>`;
+render([
+`<div style="${P(56,64)}" class="m"><span style="font-size:12px;color:#6B757C">Tandem · Growth review · Weeks 44 to 48, 2026</span></div><h1 style="${P(56,100,500)}font-size:40px;line-height:1.15">Onboarding changes lifted retention, and paid social stopped paying back</h1>
+<div style="${P(56,420)}"><div class="m" style="font-size:12px;color:#6B757C">North star · weekly active learners</div><div class="m" style="font-size:72px;color:#11181C;margin-top:6px">182,400</div><div class="m" style="color:#0B7A66;font-size:16px">+3.1% WoW</div></div>
+<div style="${P(620,60)}">${tri(176,64,'W46',15)}</div>`,
+`<h2 style="${P(56,48,1168)}font-size:30px">The plan screen loses 38% of new signups, the largest drop in the funnel</h2>${ns}
+<div style="${P(56,170,780)}">${[['Landing visit',412000,'−85%'],['Signup',61800,'−38%'],['Plan screen done',38300,'−22%'],['First lesson',29900,'−42%'],['Day-7 active',17400,'']].map((s,i)=>`<div style="display:flex;align-items:center;height:56px"><div style="width:160px;font-size:15px;color:#11181C">${s[0]}</div><div style="height:30px;width:${Math.max(8,s[1]/412000*520)}px;background:#0B7A66"></div><div class="m" style="margin-left:12px;font-size:14px;color:#11181C">${s[1].toLocaleString()}</div></div>${s[2]?`<div class="m" style="margin-left:160px;font-size:12px;color:#D4432D;height:22px">${s[2]}</div>`:''}`).join('')}</div>
+<div style="${P(880,180,340)}">${table([['Step','W48','vs W43'],['Visit → signup','15.0%','<span style="color:#0B7A66">+0.4</span>'],['Signup → plan','62.0%','<span style="color:#D4432D">−2.1</span>'],['Plan → lesson','78.1%','<span style="color:#0B7A66">+6.1</span>'],['Lesson → D7','58.2%','<span style="color:#0B7A66">+2.3</span>']],{col:'#11181C',hcol:'#6B757C',rule:'1px solid #E1E5E8',num:[1,2],fs:14,font:"'Fragment Mono'"})}</div>${ft(3)}`,
+`<h2 style="${P(56,48,1168)}font-size:30px">Week-1 retention rose 4 points after the new onboarding shipped in W45</h2>${ns}
+<div style="${P(56,160)}">${tri(118,46,'W46',13)}</div>
+<div style="${P(760,200,440)}font-size:16px;line-height:1.55"><p><b style="color:#11181C">Best:</b> W46, the first full cohort on the new onboarding, holds 48% at week 1.</p><p style="margin-top:14px"><b style="color:#11181C">Worst:</b> W41, the paid-social spike, falls to 19% by week 4.</p></div>${ft(4)}`,
+`<h2 style="${P(56,48,1168)}font-size:30px">Showing the first lesson before signup raised activation by 3.2 points</h2>${ns}
+<div style="${P(56,170,500)}font-size:15px;line-height:1.6"><div class="m" style="font-size:12px;color:#6B757C">HYPOTHESIS</div><p>Letting people try a lesson before creating an account raises day-1 activation.</p><div class="m" style="font-size:12px;color:#6B757C;margin-top:18px">METRIC · SAMPLE</div><p>Day-1 activation · 2 × 21,400 visitors, 14 days</p></div>
+<svg style="${P(620,190)}" width="600" height="240" font-family="Fragment Mono" font-size="12"><line x1="300" y1="0" x2="300" y2="200" stroke="#6B757C" stroke-dasharray="4 4"/><text x="300" y="222" text-anchor="middle" fill="#6B757C">0</text>
+<line x1="240" y1="60" x2="276" y2="60" stroke="#D4432D" stroke-width="3"/><circle cx="258" cy="60" r="7" fill="#D4432D"/><text x="0" y="64" fill="#11181C">Control</text><text x="300" y="64" fill="#D4432D" dx="10">−0.0 pts</text>
+<line x1="350" y1="140" x2="470" y2="140" stroke="#0B7A66" stroke-width="3"/><circle cx="410" cy="140" r="8" fill="#0B7A66"/><text x="0" y="144" fill="#11181C">Lesson first</text><text x="480" y="144" fill="#0B7A66">+3.2 pts [1.8, 4.6]</text></svg>
+<div style="${P(620,470)}font-size:26px;font-weight:700;color:#0B7A66">Ship</div><div style="${P(700,478,500)}font-size:14px">95% confidence interval excludes zero. Rolled out to 100% on 2 December.</div>${ft(5)}`,
+`<h2 style="${P(56,48,1168)}font-size:30px">Referral pays back in under a month while paid social takes eleven</h2>${ns}
+<div style="${P(56,170,1168)}">${table([['Channel','Signups','CAC','Signup → D7','Payback (months)',''],['Referral','9,840','$4.10','41%','0.9',`<div style="height:12px;width:${.9*20}px;background:#0B7A66"></div>`],['Organic search','14,220','$6.80','36%','1.6',`<div style="height:12px;width:${1.6*20}px;background:#0B7A66"></div>`],['Creator partnerships','6,310','$11.40','33%','3.2',`<div style="height:12px;width:${3.2*20}px;background:#0B7A66"></div>`],['App store ads','8,050','$14.90','29%','4.8',`<div style="height:12px;width:${4.8*20}px;background:#0B7A66"></div>`],['Paid social','11,380','$22.60','19%','11.0',`<div style="height:12px;width:${11*20}px;background:#D4432D"></div>`]],{col:'#11181C',hcol:'#6B757C',rule:'1px solid #E1E5E8',num:[1,2,3,4],fs:16,font:"'Fragment Mono'",cw:[220,120,100,130,170,260]})}</div>${ft(6)}`,
+`<h2 style="${P(56,48,1168)}font-size:30px">Three bets for the next four weeks</h2>${ns}
+${[['Cut paid social to 20% of spend and move the budget to creators','Payback, blended','11 → 5 mo'],['Split the plan screen into two shorter steps','Signup → plan','62% → 70%'],['Weekly streak reminder at the learner\'s usual time','Week-4 retention','27% → 30%']].map((b,i)=>`<div style="${P(56,170+i*130,1168)}display:grid;grid-template-columns:60px 1fr 220px 180px;border-top:1px solid #E1E5E8;padding-top:22px;align-items:baseline"><div class="m" style="font-size:28px;color:#0B7A66">${i+1}</div><div style="font-size:21px;color:#11181C">${b[0]}</div><div class="m" style="font-size:13px;color:#6B757C">${b[1]}</div><div class="m" style="font-size:20px;color:#11181C">${b[2]}</div></div>`).join('')}${ft(7)}`
+]);
+</script></body></html>

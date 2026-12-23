@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#EFE4C8;font-family:'Alice';color:#3A2E22;font-size:20px}.k{font-family:'Kalnia';color:#3A2E22;line-height:1.05}
+.cap{font-family:'Alice';letter-spacing:.18em;text-transform:uppercase;font-size:14px;color:#6E5A3E}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Title on a lettered band under a halo and a lily","Three arched panels like a poster series","Arched bars with mosaic grounds","Big figures in roundels","Quote inside a halo","Closing"],
+"desc":"Art Nouveau after Alphonse Mucha's Paris posters: a pale ground, tall arch-topped panels with brown outlines, a halo disc ringed with ornament behind the subject, whiplash stems and lilies, mosaic grounds, and lettering set into framed bands, in sage, dusty rose and ochre.",
+"mode":"Light","palette":{"bg":"#EFE4C8","surface":"#F7F0DD","border":"#3A2E22","accent":"#B5654E","soft":"#9BA77A","onAccent":"#F7F0DD","heading":"#3A2E22","body":"#3A2E22","muted":"#6E5A3E"},
+"series":["#9BA77A","#D9A79A","#C49A45","#4E6E6A"],"roles":[["Kalnia","lettering"],["Alice","body"]]}</script>
+<script>
+const INK='#3A2E22',SA='#9BA77A',RO='#D9A79A',OC='#C49A45',TE='#4E6E6A',PA='#F7F0DD';
+const S=(x,y,w,h,i)=>`<svg style="${P(x,y,w,h)}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${i}</svg>`;
+const mosaic=(id,c1,c2)=>`<pattern id="${id}" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="${c1}"/><rect x="1.5" y="1.5" width="8.5" height="8.5" rx="1.5" fill="${c2}"/><rect x="12" y="1.5" width="8.5" height="8.5" rx="1.5" fill="${c2}" opacity=".7"/><rect x="1.5" y="12" width="8.5" height="8.5" rx="1.5" fill="${c2}" opacity=".7"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.5" fill="${c2}"/></pattern>`;
+const halo=(cx,cy,R)=>`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${OC}" opacity=".9" stroke="${INK}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${R*.86}" fill="url(#mz)" stroke="${INK}" stroke-width="2"/>${Array.from({length:36},(_,i)=>{const a=i/36*Math.PI*2;return `<circle cx="${cx+R*.93*Math.cos(a)}" cy="${cy+R*.93*Math.sin(a)}" r="${R*.03}" fill="${PA}" stroke="${INK}" stroke-width="1"/>`}).join('')}`;
+const lily=(x,y,s=1,f=1)=>`<g transform="translate(${x} ${y}) scale(${s*f} ${s})"><path d="M0 0 C-30 -120 40 -200 0 -330" fill="none" stroke="${INK}" stroke-width="5"/><path d="M0 0 C-30 -120 40 -200 0 -330" fill="none" stroke="${SA}" stroke-width="2.5"/><path d="M-4 -120 C-70 -150 -90 -220 -60 -260 C-50 -200 -30 -160 -4 -140Z" fill="${SA}" stroke="${INK}" stroke-width="2.5"/><path d="M6 -200 C70 -230 80 -290 60 -320 C40 -270 30 -240 8 -220Z" fill="${SA}" stroke="${INK}" stroke-width="2.5"/><g transform="translate(0 -340)"><path d="M0 0 C-40 -20 -50 -70 -20 -90 C-10 -60 -4 -30 0 0Z" fill="${PA}" stroke="${INK}" stroke-width="2.5"/><path d="M0 0 C40 -20 50 -70 20 -90 C10 -60 4 -30 0 0Z" fill="${PA}" stroke="${INK}" stroke-width="2.5"/><path d="M0 0 C-12 -40 -8 -80 0 -100 C8 -80 12 -40 0 0Z" fill="${RO}" stroke="${INK}" stroke-width="2.5"/></g></g>`;
+const whip=(x,y,w,h,flip=1)=>`<path d="M${x} ${y+h} C${x+w*.1} ${y+h*.2} ${x+w*.55} ${y+h*.9} ${x+w*.45} ${y+h*.35} C${x+w*.4} ${y} ${x+w*.9} ${y+h*.05} ${x+w} ${y+h*.4}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" transform="${flip<0?`translate(${2*x+w} 0) scale(-1 1)`:''}"/>`;
+const arch=(x,y,w,h,fill)=>`<path d="M${x} ${y+h} V${y+w/2} A${w/2} ${w/2} 0 0 1 ${x+w} ${y+w/2} V${y+h} Z" fill="${fill}" stroke="${INK}" stroke-width="3"/>`;
+const band=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${PA}" stroke="${INK}" stroke-width="3"/><rect x="${x+8}" y="${y+8}" width="${w-16}" height="${h-16}" fill="none" stroke="${OC}" stroke-width="2"/><circle cx="${x}" cy="${y+h/2}" r="10" fill="${RO}" stroke="${INK}" stroke-width="2.5"/><circle cx="${x+w}" cy="${y+h/2}" r="10" fill="${RO}" stroke="${INK}" stroke-width="2.5"/>`;
+const defs=`<defs>${mosaic('mz',OC,'#E3C27A')}${mosaic('mg',SA,'#B8C29A')}${mosaic('mr',RO,'#E9C3B8')}${mosaic('mt',TE,'#6E8E8A')}</defs>`;
+render([
+`${S(0,0,1280,720,`${defs}${arch(420,30,440,690,'url(#mg)')}${halo(640,250,190)}${lily(640,500,1.05)}${whip(80,470,330,210)}${whip(870,470,330,210,-1)}${band(310,470,660,150)}`)}
+<div class="k" style="${P(310,488,660)}text-align:center;font-size:64px">The Palm House</div>
+<div class="cap" style="${P(310,568,660)}text-align:center">An appeal to restore the 1902 glasshouse</div>
+<div class="cap" style="${P(40,680,360)}font-size:12px">Friends of Westbrook Botanic Garden<br>17 February 2027</div>`,
+`<div class="k" style="${P(0,50,1280)}text-align:center;font-size:48px">Why it needs saving</div>
+${S(0,0,1280,720,defs+[['mg',100],['mr',490],['mt',880]].map(a=>arch(a[1],140,300,520,`url(#${a[0]})`)+`<rect x="${a[1]+24}" y="${300}" width="252" height="330" fill="${PA}" stroke="${INK}" stroke-width="2.5"/>`).join(''))}
+${[['340 plants','including a date palm grown from seed in 1904'],['1,100 panes','cracked, and the heating failed twice this winter'],['2028','the year it closes to visitors without repair']].map((t,i)=>`<div class="k" style="${P(124+i*390,330,252)}text-align:center;font-size:36px">${t[0]}</div><div style="${P(140+i*390,410,220)}text-align:center;font-size:20px;line-height:1.5">${t[1]}</div>`).join('')}`,
+`<div class="k" style="${P(90,50)}font-size:48px">Where the £2.4M goes</div><div class="cap" style="${P(92,112)}">Thousands of pounds</div>
+${S(90,160,1100,520,defs+[['Glazing',1150,'mg'],['Ironwork',620,'mr'],['Heating',410,'mz'],['Access',220,'mt']].map((d,i)=>{const x=60+i*260,h=d[1]*.26+60,y=440-h;return arch(x,y,170,h,`url(#${d[2]})`)+`<text x="${x+85}" y="${y-18}" text-anchor="middle" font-family="Kalnia" font-size="32" fill="${INK}">£${d[1]}k</text><text x="${x+85}" y="476" text-anchor="middle" font-family="Alice" font-size="20" fill="${INK}">${d[0]}</text>`}).join('')+`<line x1="0" y1="440" x2="1100" y2="440" stroke="${INK}" stroke-width="3"/>`)}`,
+`<div class="k" style="${P(0,50,1280)}text-align:center;font-size:48px">The appeal so far</div>
+${S(0,0,1280,720,defs+[[260,'mg'],[640,'mr'],[1020,'mt']].map(c=>`<circle cx="${c[0]}" cy="370" r="165" fill="url(#${c[1]})" stroke="${INK}" stroke-width="3"/><circle cx="${c[0]}" cy="370" r="120" fill="${PA}" stroke="${INK}" stroke-width="3"/>`).join('')+whip(60,560,500,120)+whip(720,560,500,120,-1))}
+${[['£1.6M','raised'],['2,900','donors'],['£800k','still to find']].map((t,i)=>`<div class="k" style="${P(140+i*380,330,240)}text-align:center;font-size:48px">${t[0]}</div><div class="cap" style="${P(140+i*380,400,240)}text-align:center">${t[1]}</div>`).join('')}`,
+`${S(0,0,1280,720,`${defs}${halo(640,360,300)}<circle cx="640" cy="360" r="232" fill="${PA}" stroke="${INK}" stroke-width="3"/>${lily(150,700,.9)}${lily(1130,700,.9,-1)}`)}
+<div class="k" style="${P(440,250,400)}text-align:center;font-size:30px;line-height:1.3">“I first came here with my grandmother. Now I bring my grandson, and the same palm is still growing.”</div>
+<div class="cap" style="${P(440,470,400)}text-align:center;font-size:12px">Volunteer guide since 1994</div>`,
+`${S(0,0,1280,720,`${defs}${arch(470,60,340,660,'url(#mr)')}${halo(640,250,150)}${lily(640,520,.85)}${band(390,520,500,110)}${whip(120,560,330,140)}${whip(830,560,330,140,-1)}`)}
+<div class="k" style="${P(390,536,500)}text-align:center;font-size:48px">Thank you</div>
+<div class="cap" style="${P(390,592,500)}text-align:center;font-size:12px">palmhouse@westbrook.example</div>`
+]);
+</script></body></html>

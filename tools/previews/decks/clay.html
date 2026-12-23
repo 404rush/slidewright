@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#137C74;font-family:'Varela Round';color:#22223A}
+.sn{font-family:'Sniglet';line-height:1.05}
+.cl{position:absolute;border-radius:40px;box-shadow:inset -8px -8px 16px rgba(0,0,0,.12),inset 8px 8px 16px rgba(255,255,255,.7),0 18px 32px rgba(0,0,0,.18)}
+.pr{font-family:'Sniglet';color:#22223A;text-shadow:2px 2px 1px rgba(255,255,255,.7),-2px -2px 2px rgba(0,0,0,.28)}
+.hd{color:#FFF4E4}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover (tilted slab)","Timeline pill","Number blob","List slab","Clay pill chart","Closing"],
+"desc":"Claymorphism with a point of view: one squeezable clay object per slide, shaped to its content, on a single bold teal ground. Numbers are pressed into the clay and the cover gets a few squeeze marks.",
+"mode":"Dark","palette":{"bg":"#137C74","surface":"#FFF4E4","border":"#0F635D","accent":"#FFB3C1","soft":"#FFE1E7","onAccent":"#22223A","heading":"#FFF4E4","body":"#22223A","muted":"#4A4A63"},
+"series":["#FFF4E4","#FFB3C1","#A9D8FF","#FFF09C"],"roles":[["Sniglet","rounded display titles and pressed numbers"],["Varela Round","body text"]]}</script>
+<script>
+const CR='#FFF4E4',PK='#FFB3C1',SK='#A9D8FF',LM='#FFF09C';
+const cl=(x,y,w,h,c,inner,r=40,rot=0)=>`<div class="cl" style="${P(x,y,w,h)}background:${c};border-radius:${r}px;transform:rotate(${rot}deg)">${inner}</div>`;
+render([
+`${cl(200,140,880,420,CR,`<div style="padding:70px 80px"><div class="sn" style="font-size:96px">Hoppa</div><div style="font-size:26px;margin-top:18px">Reading app for ages 4 to 8 · Q1 2027 update</div><div style="font-size:19px;margin-top:40px;color:#4A4A63">Team review · 22 February 2027</div></div>`,48,-3)}${cl(1110,520,70,70,PK,'',35)}${cl(1150,610,40,40,LM,'',20)}${cl(80,80,120,44,SK,'',22,-20)}`,
+`<div class="sn hd" style="${P(80,70)}font-size:60px">Three releases this quarter</div>${cl(80,280,1120,200,CR,`<div style="display:flex;height:100%;align-items:center;padding:0 50px;gap:30px">${[['Jan','Read-along voice for 120 books'],['Feb','Parent progress email'],['Mar','Offline library on tablets']].map((m,i)=>`<div style="flex:1;${i?'border-left:3px dashed rgba(34,34,58,.15);padding-left:30px':''}"><div class="pr" style="font-size:52px">${m[0]}</div><div style="font-size:19px;margin-top:8px">${m[1]}</div></div>`).join('')}</div>`,100)}`,
+`<div class="sn hd" style="${P(80,70)}font-size:60px">Kids read for longer</div>${cl(140,180,520,460,PK,`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><div class="pr" style="font-size:150px;line-height:1">18</div><div style="font-size:24px;margin-top:8px">minutes a day,<br>up from 11</div></div>`,260)}${cl(760,320,380,200,CR,`<div style="padding:34px 38px"><div class="pr" style="font-size:64px">62,000</div><div style="font-size:19px">children reading each week</div></div>`)}`,
+`<div class="sn hd" style="${P(80,70)}font-size:60px">What parents asked for</div>${cl(80,180,700,470,CR,`<div style="padding:46px 50px">${[['1','Fewer notifications, one weekly email'],['2','Books in Hindi and Spanish'],['3','A way to see which words were hard']].map(r=>`<div style="display:flex;gap:26px;align-items:center;margin-bottom:34px;font-size:22px"><span class="pr" style="font-size:64px;width:50px">${r[0]}</span>${r[1]}</div>`).join('')}</div>`,44)}${cl(860,260,320,240,SK,`<div style="padding:34px"><div class="pr" style="font-size:72px">1,840</div><div style="font-size:18px">parent survey replies</div></div>`)}`,
+`<div class="sn hd" style="${P(80,60)}font-size:56px">Weekly active readers, thousands</div><div style="${P(120,180,1040,460)}display:flex;align-items:flex-end;gap:60px">${[['Oct',41],['Nov',44],['Dec',47],['Jan',53],['Feb',62]].map((d,i)=>`<div class="cl" style="position:relative;width:150px;height:${d[1]*6.6}px;background:${i==4?PK:CR};border-radius:75px;display:flex;flex-direction:column;align-items:center;padding-top:26px"><span class="pr" style="font-size:46px">${d[1]}</span><span style="font-size:17px;margin-top:2px">${d[0]}</span></div>`).join('')}</div>`,
+`${cl(240,170,800,380,CR,`<div style="padding:70px 80px"><div class="sn" style="font-size:80px">Thanks!</div><div style="font-size:22px;margin-top:20px">Next update in May · team@hoppa.example</div></div>`,48,2)}`
+]);
+</script></body></html>

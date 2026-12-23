@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{font-family:'Martel Sans';color:#FFF4DC;background:#0E5E6F}
+.y{font-family:'Yatra One';text-shadow:4px 4px 0 #5B1220;line-height:1.1}
+.pl{display:inline-block;background:#FFF4DC;border:3px solid #5B1220;border-radius:999px;color:#5B1220;padding:10px 34px 6px;transform:rotate(-2deg);font-family:'Yatra One'}
+.rd{flex:none;width:58px;height:58px;border-radius:50%;background:#FFF4DC;color:#5B1220;font-family:'Yatra One';font-size:30px;display:flex;align-items:center;justify-content:center;border:3px solid #5B1220}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover","The problem","Key numbers","Chart","Slogan plate","Closing"],
+"desc":"Indian highway truck art turned into slides. A maroon border band with diamonds and a scalloped edge frames every slide, a fringe of pennants hangs from the top, and the key message is lettered on a tilted cream slogan plate.",
+"mode":"Dark","palette":{"bg":"#0E5E6F","surface":"#F4A300","border":"#5B1220","accent":"#E0337A","soft":"#F7C9DC","onAccent":"#FFF4DC","heading":"#FFF4DC","body":"#FFF4DC","muted":"#B9D3D3"},
+"series":["#F4A300","#E0337A","#2E9E44","#FFF4DC"],"roles":[["Yatra One","headlines and figures, Devanagari and Latin"],["Martel Sans","body text"]]}</script>
+<script>
+const PK='#E0337A',CR='#FFF4DC',MR='#5B1220';
+function frame(){let g=`<rect x="12" y="12" width="1256" height="696" fill="none" stroke="${MR}" stroke-width="24"/>`;
+ let k=0;for(let x=30;x<1258;x+=20){g+=k%2?`<circle cx="${x}" cy="12" r="3.5" fill="${CR}"/><circle cx="${x}" cy="708" r="3.5" fill="${CR}"/>`:`<path d="M${x} 5 l7 7 -7 7 -7 -7z" fill="${PK}"/><path d="M${x} 701 l7 7 -7 7 -7 -7z" fill="${PK}"/>`;k++}
+ k=0;for(let y=40;y<690;y+=20){g+=k%2?`<circle cx="12" cy="${y}" r="3.5" fill="${CR}"/><circle cx="1268" cy="${y}" r="3.5" fill="${CR}"/>`:`<path d="M12 ${y-7} l7 7 -7 7 -7 -7z" fill="${PK}"/><path d="M1268 ${y-7} l7 7 -7 7 -7 -7z" fill="${PK}"/>`;k++}
+ for(let x=30;x<1254;x+=12)g+=`<circle cx="${x}" cy="24" r="6" fill="${MR}"/><circle cx="${x}" cy="696" r="6" fill="${MR}"/>`;
+ for(let y=30;y<692;y+=12)g+=`<circle cx="24" cy="${y}" r="6" fill="${MR}"/><circle cx="1256" cy="${y}" r="6" fill="${MR}"/>`;
+ g+=`<line x1="30" y1="31" x2="1250" y2="31" stroke="${MR}" stroke-width="2"/>`;for(let i=0;i<55;i++){const x=36+i*22;g+=`<path d="M${x} 31 h18 l-9 20z" fill="${[PK,CR,MR][i%3]}"/>`}
+ return `<svg style="position:absolute;left:0;top:0" width="1280" height="720">${g}</svg>`}
+const lotus=(x,y)=>`<svg style="${P(x,y)}" width="340" height="120" viewBox="0 0 340 120"><path d="M170 100 C120 100 80 66 18 78 M170 100 C220 100 260 66 322 78" stroke="${MR}" stroke-width="4" fill="none"/>${[[62,72,-28],[112,88,-16],[228,88,16],[278,72,28]].map(l=>`<ellipse cx="${l[0]}" cy="${l[1]}" rx="17" ry="7" fill="${CR}" stroke="${MR}" stroke-width="2.5" transform="rotate(${l[2]} ${l[0]} ${l[1]})"/>`).join('')}
+<path d="M170 100 C130 105 100 90 92 70 C125 70 155 85 170 100Z M170 100 C210 105 240 90 248 70 C215 70 185 85 170 100Z" fill="${PK}" stroke="${MR}" stroke-width="3"/><path d="M170 100 C135 90 120 60 125 38 C150 50 168 75 170 100Z M170 100 C205 90 220 60 215 38 C190 50 172 75 170 100Z" fill="${PK}" stroke="${MR}" stroke-width="3"/><path d="M170 100 C150 70 155 35 170 12 C185 35 190 70 170 100Z" fill="${CR}" stroke="${MR}" stroke-width="3"/></svg>`;
+const h=t=>`<div class="y" style="${P(80,92,1120)}font-size:52px">${t}</div>`;
+render([
+{bg:'#F4A300',h:`${frame()}${lotus(470,96)}<div class="y" style="${P(0,224,1280)}text-align:center;font-size:40px;color:${MR};text-shadow:none">सड़क किचन</div><div class="y" style="${P(0,270,1280)}text-align:center;font-size:110px;color:${MR}">Sadak Kitchens</div>
+<div style="${P(0,440,1280)}text-align:center"><span class="pl" style="font-size:30px">Franchise meet · 12 January 2027</span></div><div style="${P(0,540,1280)}text-align:center;font-size:19px;color:${MR}">Highway kitchens on NH48, NH44 and NH19, open all night</div>`},
+`${frame()}${h('Night drivers have nowhere good to eat after 11 pm')}<div style="${P(80,250,1000)}">${['Freight traffic on NH48 grew 11% last year, and half of it moves at night.','Drivers stop every four hours, but most dhabas on our routes shut by 11 pm.','We keep one fixed menu hot all night, with clean washrooms and parking for 40 trucks.'].map((t,i)=>`<div style="display:flex;gap:28px;align-items:center;margin-bottom:34px;font-size:22px;line-height:1.45"><div class="rd">${i+1}</div>${t}</div>`).join('')}</div>`,
+`${frame()}${h('Fourteen kitchens on three highways')}<div style="${P(80,260,1120)}display:flex;justify-content:space-between">${[['14','kitchens open today'],['2,600','meals served every day'],['₹186','average bill per driver']].map(k=>`<div><div class="y" style="font-size:110px">${k[0]}</div><div style="font-size:21px;margin-top:6px">${k[1]}</div></div>`).join('')}</div><div style="${P(80,540)}font-size:17px;color:#B9D3D3">Figures for December 2026</div>`,
+`${frame()}${h('Meals a day at our five busiest kitchens')}<svg style="${P(80,200)}" width="1120" height="430">${[['Karjat',310],['Khalapur',260],['Lonavala',420],['Talegaon',240],['Shirwal',205]].map((d,i)=>{const x=40+i*215,bh=d[1]*.75,hot=i==2;return `<rect x="${x}" y="${360-bh}" width="140" height="${bh}" fill="${hot?PK:CR}" stroke="${MR}" stroke-width="3"/><rect x="${x}" y="${360-bh+14}" width="140" height="10" fill="${MR}" opacity=".35"/><text x="${x+70}" y="${350-bh}" text-anchor="middle" font-family="Yatra One" font-size="38" fill="${hot?PK:CR}">${d[1]}</text><text x="${x+70}" y="396" text-anchor="middle" font-family="Martel Sans" font-size="19" fill="${CR}">${d[0]}</text>`}).join('')}<line x1="20" y1="361" x2="1100" y2="361" stroke="${CR}" stroke-width="3"/></svg>`,
+`${frame()}<div style="${P(0,250,1280)}text-align:center"><span class="pl" style="font-size:50px;padding:22px 56px 14px;white-space:nowrap">Hot food at 3 am, every night of the year</span></div><div style="${P(0,450,1280)}text-align:center;font-size:21px">Our promise to drivers since the first kitchen opened in 2019</div>`,
+{bg:'#F4A300',h:`${frame()}${lotus(470,130)}<div style="${P(0,290,1280)}text-align:center"><span class="pl" style="font-size:58px;padding:20px 60px 12px">Phir milenge · Horn OK Please</span></div><div style="${P(0,450,1280)}text-align:center;font-size:20px;color:${MR}">Franchise team: franchise@sadakkitchens.in · +91 98200 41870</div>`}
+]);
+</script></body></html>

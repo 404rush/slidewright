@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#CFCAC0;font-family:'Space Mono';color:#262626;font-size:24px;line-height:1.42}
+.rc{position:absolute;background:#FBFBF8;box-shadow:0 18px 30px rgba(0,0,0,.25);padding:56px 48px 50px;background-image:linear-gradient(180deg,rgba(0,0,0,.03),transparent 30%,rgba(0,0,0,.02))}
+.rc:after{content:'';position:absolute;left:0;right:0;bottom:-14px;height:14px;background:linear-gradient(-45deg,transparent 7px,#FBFBF8 0) 0 0/14px 14px,linear-gradient(45deg,transparent 7px,#FBFBF8 0) 0 0/14px 14px}
+.c{text-align:center}.dbl{font-weight:700;font-size:48px;line-height:1.15;letter-spacing:.02em}.row{display:flex;justify-content:space-between;white-space:pre}.dash{overflow:hidden;white-space:nowrap;color:#555}.fade{opacity:.85}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Header printed at double size","Line items with prices aligned right","Bars typed in block characters","The total at double height","A customer note on the slip","Thank you, barcode and the torn edge"],
+"desc":"A thermal till receipt used as the slide: a strip of white paper on a counter with a torn zigzag bottom, a centred header printed at double size, monospace line items with prices aligned right, dashed separators made of characters, a total at double height, and a barcode with a thank-you line.",
+"mode":"Light","palette":{"bg":"#CFCAC0","surface":"#FBFBF8","border":"#262626","accent":"#262626","soft":"#8A8A8A","onAccent":"#FBFBF8","heading":"#262626","body":"#262626","muted":"#555555"},
+"series":["#262626","#555555","#8A8A8A","#B5B5B5"],"roles":[["Space Mono","everything"]]}</script>
+<script>
+const D='-'.repeat(60);
+const dash=`<div class="dash">${D}</div>`;
+const row=(a,b,bold)=>`<div class="row" ${bold?'style="font-weight:700"':''}><span>${a}</span><span>${b}</span></div>`;
+const rc=(x,w,top,body)=>`<div class="rc" style="${P(x,top,w)}">${body}</div>`;
+const barcode=(w=380)=>{let s='',x=0,i=0;while(x<w){const bw=[2,3,1,4,2,1,3][i%7];if(i%2==0)s+=`<rect x="${x}" width="${bw}" height="70" fill="#262626"/>`;x+=bw+([1,2,3,1,2][i%5]);i++}return `<svg width="${w}" height="70">${s}</svg>`};
+const head=`<div class="c dbl">CORNER CAFE</div><div class="c">14 HIGH STREET, BRISTOL</div><div class="c">TEL 0117 000 0000</div>`;
+render([
+rc(340,600,0,`${head}${dash}<div class="c" style="font-weight:700;font-size:24px;margin:10px 0">*** YEAR IN REVIEW ***</div><div class="c">2026, PRINTED FOR THE TEAM</div>${dash}${row('DATE','15/01/2027')}${row('TIME','08:00')}${row('TILL','01   STAFF: ALL')}${row('ORDER','#2026')}${dash}<div class="c" style="margin-top:14px">PLEASE KEEP THIS RECEIPT</div>`),
+rc(250,780,0,`<div class="c" style="font-weight:700;font-size:26px">WHAT WE SOLD</div>${dash}${row('QTY ITEM','AMOUNT')}${dash}${row('48210 FLAT WHITE','£168,735')}${row('21980 CROISSANT','£ 61,544')}${row('15400 TOASTIE','£ 92,400')}${row(' 9870 OAT LATTE','£ 36,519')}${row(' 6020 CAKE SLICE','£ 22,575')}${row(' 3110 FILTER JUG','£ 31,107')}${dash}${row('SUBTOTAL','£412,880',1)}${row('ITEMS','104,590')}${dash}<div class="c">BEST SELLER: FLAT WHITE</div>`),
+rc(250,780,0,`<div class="c" style="font-weight:700;font-size:26px">COVERS PER DAY</div><div class="c">AVERAGE, BY QUARTER</div>${dash}${[['Q1',212],['Q2',268],['Q3',301],['Q4',344]].map(b=>`<div class="row" style="justify-content:flex-start;gap:14px;font-size:22px;margin:8px 0"><span>${b[0]}</span><span style="letter-spacing:-.06em">${'█'.repeat(Math.round(b[1]/14))}</span><span>${b[1]}</span></div>`).join('')}${dash}${row('CHANGE Q1 TO Q4','+62%',1)}${dash}<div class="c">1 BLOCK = 14 COVERS</div>`),
+rc(270,740,0,`${dash}<div class="row" style="font-weight:700;font-size:68px;line-height:1.2;margin:18px 0"><span>TOTAL</span><span>£412,880</span></div>${dash}${row('CARD','£371,592')}${row('CASH','£ 41,288')}${row('CHANGE','£0.00')}${dash}${row('VS 2025','+18%',1)}<div class="c" style="margin-top:16px">YOUR BEST YEAR SO FAR</div>`),
+rc(290,700,0,`<div class="c" style="font-weight:700;font-size:26px">CUSTOMER NOTE</div>${dash}<div style="font-size:30px;line-height:1.5;margin:18px 0">"BEST FLAT WHITE ON THE STREET AND THEY REMEMBER MY NAME. SEE YOU TOMORROW AT 8."</div>${dash}${row('LEFT ON','CARD READER, 03/11')}<div style="position:absolute;right:-90px;top:330px;width:150px;height:150px;border-radius:50%;border:10px solid rgba(120,80,40,.18)"></div>`),
+rc(360,560,0,`<div class="c dbl">THANK YOU</div><div class="c">PLEASE COME AGAIN</div>${dash}<div class="c" style="margin:16px 0">${barcode()}</div><div class="c">2026 0001 4128 80</div>${dash}<div class="c">HELLO@CORNERCAFE.EXAMPLE</div><div class="c" style="margin-top:6px">VAT NO. 000 0000 00</div>`)
+]);
+</script></body></html>

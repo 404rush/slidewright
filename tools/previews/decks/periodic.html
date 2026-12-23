@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#fff;font-family:'Lexend';color:#4A5060}
+.t{position:absolute;border:2px solid #1B1F2A;color:#1B1F2A;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.t .n{position:absolute;left:8px;top:5px;font-size:12px;font-weight:300}.t .sy{font-weight:700;line-height:1}.t .nm{font-size:12px;margin-top:2px}.t .ms{position:absolute;bottom:5px;font-size:11px;font-weight:300}
+h2{font-weight:700;color:#1B1F2A}
+.lg{display:flex;gap:18px;font-size:12px}.lg span:before{content:'';display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;background:var(--c);border:1px solid #1B1F2A}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover","Overview table","Element detail","Group comparison","Reaction","Closing"],
+"desc":"Concepts laid out as element tiles from the periodic table, for science lessons, glossaries and team introductions. Four group colors fill the tiles and nothing else, and the mass value holds each tile's key figure.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#FFFFFF","border":"#1B1F2A","accent":"#FFB4A2","soft":"#FFE7E0","onAccent":"#1B1F2A","heading":"#1B1F2A","body":"#4A5060","muted":"#6E7484"},
+"series":["#FFB4A2","#CDB4F2","#A9CCF5","#A8E6C3"],"roles":[["Lexend","symbols, titles and body"]]}</script>
+<script>
+const G={r:'#FFB4A2',h:'#CDB4F2',m:'#A9CCF5',t:'#A8E6C3'};
+const T=(x,y,s,n,sy,nm,ms,g)=>`<div class="t" style="${P(x,y,s,s)}background:${G[g]}"><span class="n">${n}</span><span class="sy" style="font-size:${s*.42}px">${sy}</span><span class="nm" style="font-size:${Math.max(12,s*.08)}px">${nm}</span><span class="ms" style="font-size:${Math.max(11,s*.065)}px">${ms}</span></div>`;
+const lg=`<div class="lg"><span style="--c:#FFB4A2">Reactions</span><span style="--c:#CDB4F2">Heat transfer</span><span style="--c:#A9CCF5">Molecules</span><span style="--c:#A8E6C3">Techniques</span></div>`;
+const E=[[11,'Mr','Maillard','140 °C','r'],[12,'Ca','Caramel','160 °C','r'],[13,'De','Denature','60 °C','r'],[21,'Cd','Conduction','pan','h'],[22,'Cv','Convection','oven','h'],[23,'Rd','Radiation','grill','h'],[31,'Pr','Protein','4 kcal/g','m'],[32,'St','Starch','4 kcal/g','m'],[33,'Fa','Fat','9 kcal/g','m'],[34,'Wa','Water','100 °C','m'],[41,'Br','Braise','3 h','t'],[42,'Sr','Sear','2 min','t'],[43,'Em','Emulsify','1:3','t']];
+render([
+`${T(140,130,170,1,'Co','Conduct','100 °C','h')}${T(320,130,170,2,'Ok','Okra','30 kcal','m')}${T(500,130,170,3,'In','Infuse','80 °C','t')}${T(680,130,170,4,'G','Gel','pH 3.5','r')}
+<h1 style="${P(140,350)}font-size:56px;font-weight:700;color:#1B1F2A">The science of cooking</h1><div style="${P(144,430)}font-size:20px">Food science for Year 9 · Unit 4</div><div style="${P(144,600)}">${lg}</div>`,
+`<h2 style="${P(56,40)}font-size:36px">What happens when you cook</h2><div style="${P(56,96)}">${lg}</div>
+${E.map((e,i)=>{const grp='rhmt'.indexOf(e[4]);const idx=E.filter(x=>x[4]==e[4]).indexOf(e);const x=56+grp*300+(idx%2)*138,y=160+Math.floor(idx/2)*150;return T(x,y,128,e[0],e[1],e[2],e[3],e[4])}).join('')}
+${['Reactions','Heat transfer','Molecules','Techniques'].map((g,i)=>`<div style="${P(56+i*300,140)}font-size:12px;font-weight:700;color:#1B1F2A">${g}</div>`).join('')}`,
+`${T(80,140,360,11,'Mr','Maillard','140 °C','r')}<h2 style="${P(520,140)}font-size:44px">Maillard reaction</h2><div style="${P(520,210,680)}font-size:18px">Why toast, seared steak and roasted coffee turn brown and taste deeper.</div>
+<div style="${P(520,280,680)}">${table([['',''],['Starts at','About 140 °C, on a dry surface'],['Needs','Amino acids and reducing sugars'],['Slowed by','Water: a wet surface stays at 100 °C'],['Speeds up','Higher pH, so baking soda browns onions faster'],['Not the same as','Caramelisation, which needs sugar alone']],{col:'#1B1F2A',hcol:'#fff',rule:'1px solid #E3E5EA',hrule:'none',fs:16,cw:[180]})}</div>`,
+`<h2 style="${P(56,40)}font-size:36px">Energy per gram, by molecule</h2>
+${[['Pr','Protein',4],['St','Starch',4],['Fa','Fat',9],['Wa','Water',0]].map((e,i)=>`${T(56,130+i*130,110,31+i,e[0],e[1],e[2]+' kcal/g','m')}<div style="${P(190,170+i*130,(e[2]/9)*880,32)}background:${e[0]=='Fa'?'#1B1F2A':'#A9CCF5'};border:2px solid #1B1F2A"></div><div style="${P(200+(e[2]/9)*880,172+i*130)}font-size:20px;font-weight:700;color:#1B1F2A">${e[2]}</div>`).join('')}`,
+`<h2 style="${P(56,40)}font-size:36px">Sear, then braise</h2>
+${T(120,200,220,42,'Sr','Sear','2 min','t')}<div style="${P(360,290)}font-size:44px;color:#1B1F2A">+</div>${T(420,200,220,41,'Br','Braise','3 h','t')}<div style="${P(670,290)}font-size:44px;color:#1B1F2A">→</div>${T(760,180,260,11,'Mr','Maillard','flavour','r')}
+<div style="${P(120,500,900)}font-size:19px;line-height:1.5">Searing builds the browned crust first; the long braise then softens the meat without washing the flavour away.</div>`,
+`${T(520,140,240,99,'Qz','Quiz','10 Qs','h')}<div style="${P(0,420,1280)}text-align:center;font-size:44px;font-weight:700;color:#1B1F2A">Next lesson: the quiz</div><div style="${P(0,490,1280)}text-align:center;font-size:18px">Bring your tile cards. Room 3B, Thursday.</div>`
+]);
+</script></body></html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#1b1d24;font-family:'Outfit';color:#d9d4c8;font-size:20px}.slide:before{content:'';position:absolute;left:0;top:0;bottom:0;width:14px;background:#7fb08a}.cd{font-family:'Cardo';color:#f5f1e8;line-height:1.3}.sc{color:#7fb08a}.cap{color:#9a968c;font-size:16px}sup{font-size:.45em;color:#9a968c;margin-right:4px}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Series title slide","Scripture with verse numbers","Big idea","Point slide with Roman numeral","Scripture continued","Next steps"],
+"desc":"Projection-first slides for a church service: deep slate, a 14px liturgical season band down the left edge whose color also marks every reference and numeral, Cardo for scripture and titles, Outfit for supporting lines and at most 40 words of scripture per slide.",
+"mode":"Dark","palette":{"bg":"#1B1D24","surface":"#252833","border":"#3A3E4B","accent":"#7FB08A","soft":"#2B3A30","onAccent":"#1B1D24","heading":"#F5F1E8","body":"#D9D4C8","muted":"#9A968C"},
+"series":["#7FB08A","#F5F1E8","#9A968C"],"roles":[["Cardo","titles, scripture, references and numerals"],["Outfit","supporting lines and captions"]]}</script>
+<script>
+const L=86;
+render([
+`<div class="cap" style="${P(L,60)}">St. Columba's Church</div><div class="sc" style="${P(L,200)}font-size:22px">Rooted, part 2 of 4</div><div class="cd" style="${P(L,240,1000)}font-size:78px">Planted by streams</div><div class="cd sc" style="${P(L,360)}font-size:30px">Psalm 1:1-6</div><div class="cap" style="${P(L,630)}">Sunday 9:00 and 11:00 · Evening 6:30</div>`,
+`<div class="cd sc" style="${P(L,110)}font-size:30px">Psalm 1:1-2</div><div class="cd" style="${P(L,180,1040)}font-size:38px;line-height:1.4"><sup>1</sup>Blessed is the man that walketh not in the counsel of the ungodly, nor standeth in the way of sinners. <sup>2</sup>But his delight is in the law of the Lord.</div><div class="cap" style="${P(L,520)}">King James Version</div>`,
+`<div class="cd" style="${P(L,220,1000)}font-size:54px;line-height:1.25">What you take in shapes what you bear.</div><div class="cd sc" style="${P(L,420)}font-size:26px">Psalm 1:3</div>`,
+`<div style="${P(L,180)}"><span class="cd sc" style="font-size:64px">II</span> <span class="cap" style="font-size:20px;margin-left:10px">of III</span></div><div class="cd" style="${P(L,290,1000)}font-size:50px">Roots grow in the dry season</div><div style="${P(L,400,900)}line-height:1.6">The tree in the psalm is not spared the drought. It survives it because its roots found water first.</div>`,
+`<div class="cd sc" style="${P(L,110)}font-size:30px">Psalm 1:3 <span class="cap" style="font-family:Outfit">(continued)</span></div><div class="cd" style="${P(L,180,1040)}font-size:38px;line-height:1.4"><sup>3</sup>And he shall be like a tree planted by the rivers of water, that bringeth forth his fruit in his season; his leaf also shall not wither.</div><div class="cap" style="${P(L,520)}">King James Version</div>`,
+`<div class="cd" style="${P(L,110)}font-size:48px">This week</div><div style="${P(L,200,1000)}">${['Read Psalm 1 each morning','Join a home group: sign-up at the welcome desk','Next Sunday: Rooted, part 3, Jeremiah 17'].map((t,i)=>`<div style="display:flex;gap:24px;padding:18px 0;border-bottom:1px solid #3a3e4b;font-size:24px"><span class="cd sc">${['I','II','III'][i]}</span>${t}</div>`).join('')}</div>`
+]);
+</script></body></html>

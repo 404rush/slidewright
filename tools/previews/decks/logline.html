@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#FFFFFF;font-family:'Courier Prime';color:#111111;font-size:24px;line-height:30px}
+.pg{position:absolute;right:70px;top:40px}.brad{position:absolute;left:30px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F1D58A,#B8892E 60%,#7A5A1A)}
+.sh{font-weight:700;text-transform:uppercase}.cue{text-transform:uppercase}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Title page with brass brads","Logline written as the opening scene","Characters introduced in capitals","Page count by act in typed blocks","A note written as dialogue","FADE OUT and THE END"],
+"desc":"A spec screenplay page used as a slide: white paper, Courier at a fixed size, brass brads in the binding holes, scene headings in capitals, character cues centred over indented dialogue, transitions flush right, page numbers top right with a full stop, and charts typed in block characters.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#F4F4F1","border":"#111111","accent":"#111111","soft":"#B8892E","onAccent":"#FFFFFF","heading":"#111111","body":"#111111","muted":"#555555"},
+"series":["#111111","#555555","#999999","#B8892E"],"roles":[["Courier Prime","everything"]]}</script>
+<script>
+const brads=`<div class="brad" style="top:120px"></div><div class="brad" style="top:600px"></div>`;
+const pg=n=>`<div class="pg">${n}.</div>`;
+const L=160; // left margin for headings/action (1.5in scaled)
+render([
+`${brads}<div style="${P(0,190,1280)}text-align:center"><span style="text-decoration:underline">THE NIGHT FERRY</span></div>
+<div style="${P(0,270,1280)}text-align:center">Written by</div><div style="${P(0,320,1280)}text-align:center">Mira Sand</div>
+<div style="${P(0,410,1280)}text-align:center">Treatment and pitch</div>
+<div style="${P(L,590,500)}font-size:20px;line-height:26px">Holt Films<br>mira@holtfilms.example</div>
+<div style="${P(800,616,420)}text-align:right;font-size:20px">Draft 3, 14 March 2027</div>`,
+`${brads}${pg(2)}<div style="${P(L,90)}">FADE IN:</div>
+<div class="sh" style="${P(L,150)}">EXT. HOLYHEAD HARBOUR - NIGHT</div>
+<div style="${P(L,210,960)}">A deckhand who knows the boat better than its captain has one crossing to decide whether to report what she saw in the car deck, or to keep her job.</div>
+<div style="${P(L,390,960)}">Ninety minutes. One ferry. No phone signal until the Irish coast.</div>
+<div style="${P(L,480,960)}">GENRE: Contained thriller, 95 minutes.</div>`,
+`${brads}${pg(3)}<div class="sh" style="${P(L,90)}">INT. FERRY - CREW MESS - CONTINUOUS</div>
+${[['MIRA SAND','(30s), deckhand, eleven years on this route. Notices everything, says little.'],['DR. ELISE KANE','(50s), a passenger travelling in a hurry, with a car she will not leave.'],['THEO','(60s), the captain. Two crossings from his pension.'],['RUSK','(40s), the purser, who wants the night to be boring.']].map((c,i)=>`<div style="${P(L,160+i*112,960)}"><span>${c[0]}</span> ${c[1]}</div>`).join('')}`,
+`${brads}${pg(4)}<div class="sh" style="${P(L,90)}">INSERT - THE PAGE COUNT</div>
+<div style="${P(L,150,960)}">Target length 95 pages, one page to one minute of screen time.</div>
+${[['ACT ONE',24],['ACT TWO A',23],['ACT TWO B',26],['ACT THREE',22]].map((a,i)=>`<div style="${P(L+40,250+i*64,1000)}white-space:pre">${a[0].padEnd(12,' ')}${'█'.repeat(Math.round(a[1]/1.2))}  ${a[1]}</div>`).join('')}
+<div style="${P(L,540,960)}">TOTAL ${' '.repeat(16)}95</div>`,
+`${brads}${pg(5)}<div class="sh" style="${P(L,90)}">INT. PRODUCER'S OFFICE - DAY</div>
+<div style="${P(L,150,960)}">The coverage sits on the desk, three pages, one word circled.</div>
+<div class="cue" style="${P(0,250,1280)}text-align:center">READER (V.O.)</div>
+<div style="${P(0,282,1280)}text-align:center">(reading her own notes)</div>
+<div style="${P(400,330,520)}">Tight, cheap to shoot, and the last ten pages made me miss my stop.</div>
+<div style="${P(L,500,960)}">She signs the option form.</div>`,
+`${brads}${pg(6)}<div style="${P(L,200,960)}">Mira steps off the ramp into the first light. The ferry sounds its horn behind her.</div>
+<div style="${P(L,330,960)}text-align:right">FADE OUT.</div>
+<div style="${P(0,430,1280)}text-align:center">THE END</div>
+<div style="${P(0,520,1280)}text-align:center;font-size:20px">mira@holtfilms.example</div>`
+]);
+</script></body></html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#EFE6D2;font-family:'Bevan';color:#1C1C1C;font-size:22px}
+.ink{filter:url(#press)}.ul{font-family:'Ultra';line-height:.95}.sx{font-family:'Six Caps';line-height:.9;letter-spacing:.01em}.ry{font-family:'Rye';line-height:1}.bv{font-family:'Bevan'}
+.c{text-align:center}.red{color:#C8102E}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Title set as a full stack of wood type","Three columns between heavy rules","Bars printed as wood rules","One huge figure in red with a black line","Quote in an ornamental face with pointing hands","Closing"],
+"desc":"A letterpress show poster in the tradition of Hatch Show Print and American wood type: every line set full width in a different face and size (fat slab, ultra-condensed, Western ornamental), two inks on cream poster stock, uneven speckled ink and slight misregistration, heavy rules, stars and pointing-hand dingbats.",
+"mode":"Light","palette":{"bg":"#EFE6D2","surface":"#E6DABF","border":"#1C1C1C","accent":"#C8102E","soft":"#2B5BA8","onAccent":"#EFE6D2","heading":"#1C1C1C","body":"#1C1C1C","muted":"#5C5240"},
+"series":["#C8102E","#1C1C1C","#2B5BA8","#8C7A55"],"roles":[["Ultra","fat slab lines"],["Six Caps","ultra-condensed lines"],["Rye","ornamental lines"],["Bevan","body"]]}</script>
+<script>
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute"><defs><filter id="press" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="speck"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="1" seed="8" result="w"/><feDisplacementMap in="speck" in2="w" scale="2.5"/></filter></defs></svg>`);
+const rule=(y,h=8,c='#1C1C1C',x=70,w=1140)=>`<div class="ink" style="${P(x,y,w,h)}background:${c}"></div>`;
+const stars=(y,n=9,c='#C8102E')=>`<div class="ink bv c" style="${P(0,y,1280)}font-size:30px;color:${c};letter-spacing:.5em">${'★'.repeat(n)}</div>`;
+const fit=(t,cls,y,size,col,ls='0')=>`<div class="ink ${cls} c" style="${P(0,y,1280)}font-size:${size}px;color:${col};letter-spacing:${ls}">${t}</div>`;
+render([
+`${rule(40,12)}${fit('THE RIVERBEND','ul',70,96,'#1C1C1C')}${fit('MUSIC HALL','sx',170,250,'#C8102E','.02em')}${rule(420,6)}${fit('~ spring season ~','ry',440,64,'#1C1C1C')}${stars(530)}${fit('MARCH · APRIL · MAY 2027','bv',590,34,'#1C1C1C','.12em')}${rule(660,12)}`,
+`${rule(40,12)}${fit('WHAT’S ON THE BILL','ul',66,64,'#1C1C1C')}${rule(150,6,'#C8102E')}
+${[['24','SHOWS','country, folk and blues across twelve weeks'],['6','DEBUTS','first headline sets for local acts'],['$18','A TICKET','held at last year’s price']].map((c,i)=>`<div class="ink ul c red" style="${P(80+i*380,190,360)}font-size:130px">${c[0]}</div><div class="ink sx c" style="${P(80+i*380,340,360)}font-size:110px">${c[1]}</div><div class="ink bv c" style="${P(110+i*380,470,300)}font-size:22px;line-height:1.35">${c[2]}</div>`).join('')}
+${rule(190,330,'#1C1C1C',450,8)}${rule(190,330,'#1C1C1C',830,8)}${rule(660,12)}`,
+`${rule(40,12)}${fit('TICKETS SOLD','ul',62,72,'#1C1C1C')}${fit('by season, in hundreds','ry',150,36,'#C8102E')}
+${[['2023',41],['2024',56],['2025',72],['2026',88]].map((b,i)=>`<div class="ink sx" style="${P(90,226+i*104)}font-size:84px">${b[0]}</div><div class="ink" style="${P(260,240+i*104,b[1]*9.5,54)}background:${i==3?'#C8102E':'#1C1C1C'}"></div><div class="ink ul" style="${P(280+b[1]*9.5,232+i*104)}font-size:54px;color:${i==3?'#C8102E':'#1C1C1C'}">${b[1]}</div>`).join('')}${rule(660,12)}`,
+`${rule(40,12)}${fit('ONE NIGHT · ONE ROOM','bv',80,34,'#1C1C1C','.16em')}<div class="ink ul c red" style="${P(0,140,1280)}font-size:300px;line-height:1;transform:translate(4px,3px)">1,200</div><div class="ink ul c" style="${P(0,140,1280)}font-size:300px;line-height:1;color:transparent;-webkit-text-stroke:3px #1C1C1C">1,200</div>${fit('SEATS SOLD IN AN HOUR','sx',470,130,'#1C1C1C','.03em')}${rule(660,12)}`,
+`${rule(40,12)}${stars(80,7,'#1C1C1C')}<div class="ink ry c" style="${P(150,170,980)}font-size:52px;line-height:1.25">“The best-sounding room between Memphis and the coast.”</div>${fit('☛ A TOURING DRUMMER, AFTER A SOLD-OUT NIGHT ☚','bv',470,26,'#C8102E','.08em')}${stars(560,7,'#1C1C1C')}${rule(660,12)}`,
+`${rule(40,12)}${fit('THANK','ul',90,190,'#1C1C1C')}${fit('YOU!','sx',290,250,'#C8102E')}${fit('☛ box office @ riverbend.example ☚','bv',580,30,'#1C1C1C','.06em')}${rule(660,12)}`
+]);
+</script></body></html>

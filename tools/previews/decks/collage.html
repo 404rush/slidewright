@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>.slide{background:#E9E4D8;font-family:'Libre Franklin';color:#161412;font-size:19px}
+.scrap{position:absolute;background:#FBFAF5;padding:4px 14px 6px;line-height:1;box-shadow:1px 2px 0 rgba(0,0,0,.18)}
+.bd{font-family:'Bodoni Moda';font-weight:900}.ab{font-family:'Archivo Black'}
+.news{position:absolute;overflow:hidden;background:#F3EFE4;color:#4A4640;font-family:'Old Standard TT';font-size:9.5px;line-height:11px;column-count:3;column-gap:10px;text-align:justify;padding:8px}</style></head><body>
+<script type="application/json" id="meta">{"captions":["Title words cut from different papers beside a halftone cogwheel","Three halftone fragments on newsprint","Bars cut from newspaper columns","Big red number over a halftone sphere","Quote pasted on a newspaper page","Closing"],
+"desc":"Collage in the photomontage tradition of Hannah Höch and the Dada cut-and-paste: halftone photo fragments and machine parts cut with scissors, columns of newsprint, headline words cut from different typefaces and scales, one red paper and one ochre paper, all pasted flat on grey newsprint.",
+"mode":"Light","palette":{"bg":"#E9E4D8","surface":"#FBFAF5","border":"#161412","accent":"#D7261E","soft":"#E3B23C","onAccent":"#FBFAF5","heading":"#161412","body":"#161412","muted":"#4A4640"},
+"series":["#D7261E","#161412","#E3B23C","#8C877C"],"roles":[["Bodoni Moda","headline words"],["Archivo Black","headline words"],["Libre Franklin","body"],["Old Standard TT","newsprint"]]}</script>
+<script>
+let sd=5;const r=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};
+const W='the council met on tuesday to hear the proposal for a reading room the motion carried after a long debate on the hours of the library and the cost of heating in winter residents spoke for and against the plan and the chair noted that the printing press in the old school had not been used since the war a letter from the parish was read into the record and the treasurer reported a small surplus from the summer fair'.split(' ');
+const txt=n=>{let s='';for(let i=0;i<n;i++)s+=W[Math.floor(r()*W.length)]+' ';return s};
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute"><defs>
+<pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="3.2" fill="#161412"/></pattern>
+<radialGradient id="sph" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#777"/><stop offset="1" stop-color="#fff"/></radialGradient>
+<linearGradient id="lin" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#111"/><stop offset="1" stop-color="#ddd"/></linearGradient>
+<mask id="mS"><rect width="2000" height="2000" fill="url(#sph)" transform="scale(1)"/></mask>
+</defs></svg>`);
+// halftone fill: dots pattern masked by a tone gradient; render inside its own svg with gradient sized to shape
+const ht=(x,y,w,h,shape,tone='sph',rot=0)=>{const id='m'+Math.floor(r()*1e9);return `<svg style="${P(x,y,w,h)}transform:rotate(${rot}deg)" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><clipPath id="c${id}">${shape}</clipPath><mask id="${id}"><rect width="${w}" height="${h}" fill="#fff"/><rect width="${w}" height="${h}" fill="url(#${tone})" opacity=".85"/></mask></defs><g clip-path="url(#c${id})"><rect width="${w}" height="${h}" fill="#F7F4EC"/><rect width="${w}" height="${h}" fill="url(#ht)" mask="url(#${id})" style="mix-blend-mode:multiply"/></g></svg>`};
+const gear=(cx,cy,R,n=12)=>{let d='';for(let i=0;i<n*2;i++){const a=i*Math.PI/n,rr=i%2?R:R*0.82,a2=a+Math.PI/n*0.5;d+=`${i?'L':'M'}${cx+rr*Math.cos(a)} ${cy+rr*Math.sin(a)} L${cx+rr*Math.cos(a2)} ${cy+rr*Math.sin(a2)} `}return `<path d="${d}Z M${cx+R*.32} ${cy} A${R*.32} ${R*.32} 0 1 0 ${cx-R*.32} ${cy} A${R*.32} ${R*.32} 0 1 0 ${cx+R*.32} ${cy}" fill-rule="evenodd"/>`};
+const word=(x,y,t,cls,size,rot,bg='#FBFAF5',c='#161412')=>`<div class="scrap ${cls}" style="${P(x,y)}font-size:${size}px;transform:rotate(${rot}deg);background:${bg};color:${c};clip-path:polygon(0 3%,100% 0,99% 100%,1% 96%)">${t}</div>`;
+const news=(x,y,w,h,rot=0,n=420)=>`<div class="news" style="${P(x,y,w,h)}transform:rotate(${rot}deg);clip-path:polygon(0 0,100% 2%,98% 100%,2% 98%)">${txt(n)}</div>`;
+render([
+`${news(820,40,380,620,2,900)}${ht(640,150,560,560,gear(280,280,270,12),'sph',8)}<div style="${P(1010,80,150,150)}background:#D7261E;border-radius:50%"></div>
+${word(80,170,'Neighbourhood','bd',92,-2)}${word(150,290,'ZINE','ab',120,1.5,'#D7261E','#FBFAF5')}${word(110,440,'fund','bd',100,-1,'#E3B23C')}
+<div style="${P(90,590,520)}font-size:19px;background:#FBFAF5;padding:8px 12px;transform:rotate(-.5deg)">Small grants for people who print things about where they live. Pitch to the arts council, March 2027</div>`,
+`${word(80,60,'What the money','bd',56,-1.5)}${word(560,72,'DOES','ab',56,2,'#D7261E','#FBFAF5')}
+${[['Paper and ink','Up to £300 per issue for stock','lin',gear(150,120,110,10)],['Riso time','Booked hours on the library riso','sph','<circle cx="150" cy="130" r="115"/>'],['A launch night','A room, snacks and a stack of copies','lin','<path d="M20 240 L150 10 L280 240 Z"/>']].map((c,i)=>`${news(80+i*385,190,350,420,i%2?1:-1,900)}${ht(105+i*385,215,300,260,c[3],c[2],0)}<div style="${P(100+i*385,490,310)}background:#FBFAF5;padding:10px 14px;transform:rotate(${i%2?-1:1}deg)"><div class="ab" style="font-size:24px">${c[0]}</div><div style="font-size:17px;margin-top:6px">${c[1]}</div></div>`).join('')}`,
+`${word(80,60,'Issues printed','bd',56,-1)}${word(530,64,'each year','ab',40,2,'#E3B23C')}
+${[['2023',6],['2024',11],['2025',17],['2026',29]].map((b,i)=>{const w=b[1]*28;return `${i==3?`<div style="${P(240,200+i*110,w,74)}background:#D7261E;clip-path:polygon(0 4%,100% 0,99% 100%,1% 92%)"></div>`:news(240,200+i*110,w,74,0,200)}<div class="ab" style="${P(80,222+i*110)}font-size:26px">${b[0]}</div><div class="bd" style="${P(260+w,212+i*110)}font-size:44px">${b[1]}</div>`}).join('')}
+<div style="${P(80,650)}font-size:15px;color:#4A4640">Count of issues funded per calendar year</div>`,
+`${ht(560,60,620,620,'<circle cx="310" cy="310" r="300"/>','sph',0)}${news(80,420,420,240,-2,400)}
+<div class="bd" style="${P(150,160)}font-size:230px;color:#D7261E;line-height:1;background:#FBFAF5;padding:0 18px;transform:rotate(-3deg);clip-path:polygon(0 2%,100% 0,98% 100%,2% 97%)">£9k</div>
+<div style="${P(170,420)}background:#E3B23C;padding:10px 16px;font-size:21px;transform:rotate(1.5deg)">is the whole fund for 2027</div>`,
+`${news(80,60,1120,600,0,4200)}
+<div style="${P(250,190,780,300)}background:#FBFAF5;transform:rotate(-1.5deg);clip-path:polygon(0 2%,100% 0,99% 100%,1% 97%)"></div>
+<div class="bd" style="${P(300,230,680)}font-size:40px;line-height:1.25;font-style:italic;transform:rotate(-1.5deg)">“We printed 200 copies and the corner shop asked for more by Friday.”</div>
+<div style="${P(310,410)}background:#D7261E;color:#FBFAF5;padding:6px 12px;font-size:17px;transform:rotate(1deg)">Editor, The Eastgate Paper</div>`,
+`${ht(80,80,420,420,gear(210,210,200,10),'lin',-10)}${news(860,320,340,340,3,380)}
+${word(470,250,'Thank','bd',110,-2)}${word(560,390,'YOU','ab',110,2,'#D7261E','#FBFAF5')}
+<div style="${P(500,560)}background:#E3B23C;padding:8px 14px;font-size:20px;transform:rotate(-1deg)">zines@eastgate.example</div>`
+]);
+</script></body></html>

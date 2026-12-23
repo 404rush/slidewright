@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{background:#34506E;color:#F3EDE0;font-family:'Inter Tight'}
+.b{font-family:'Bodoni Moda'}.mu{color:#F2C14E}
+.sp{position:absolute;left:22px;top:0;bottom:0;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:10px;letter-spacing:.2em;color:#C9D3DD}
+.cr{font-size:11px;letter-spacing:.14em;color:#C9D3DD;text-transform:uppercase}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover (record)","Running order","Key numbers","Release plan","Liner essay","Credits"],
+"desc":"A vinyl sleeve and its liner notes, for album launches and any talk told in sides and tracks. A faded blue sleeve, a record sliding out of the cover, Bodoni titles and a track list for an agenda.",
+"mode":"Dark","palette":{"bg":"#34506E","surface":"#2C4560","border":"#5B7591","accent":"#F2C14E","soft":"#4A6380","onAccent":"#151515","heading":"#F3EDE0","body":"#F3EDE0","muted":"#C9D3DD"},
+"series":["#F2C14E","#F3EDE0","#C9D3DD","#151515"],"roles":[["Bodoni Moda","titles and essays"],["Inter Tight","body and credits"]]}</script>
+<script>
+const sp=`<div class="sp">THE MARIGOLD ROOM · LP-024 · 33⅓ RPM · STEREO</div>`;
+const rec=`<svg width="560" height="560"><defs><pattern id="g" width="8" height="8" patternUnits="userSpaceOnUse"></pattern></defs><circle cx="280" cy="280" r="278" fill="#151515"/>${Array.from({length:26},(_,i)=>`<circle cx="280" cy="280" r="${270-i*6}" fill="none" stroke="#2A2A2A" stroke-width="1"/>`).join('')}<circle cx="280" cy="280" r="100" fill="#F2C14E"/><text x="280" y="270" text-anchor="middle" font-family="Bodoni Moda" font-style="italic" font-size="18" fill="#151515">Low Tide Hours</text><text x="280" y="300" text-anchor="middle" font-family="Inter Tight" font-size="9" letter-spacing="2" fill="#151515">SIDE A</text><circle cx="280" cy="280" r="5" fill="#34506E"/></svg>`;
+const tr=(n,t,d)=>`<div style="display:flex;align-items:baseline;gap:12px;font-size:17px;padding:9px 0"><span class="mu" style="width:22px">${n}</span><span>${t}</span><span style="flex:1;border-bottom:1px dotted #5B7591"></span><span style="font-variant-numeric:tabular-nums">${d}</span></div>`;
+render([
+`${sp}<svg style="${P(60,60)}" width="400" height="400"><circle cx="200" cy="200" r="180" fill="none" stroke="#5B7591"/></svg><div style="${P(760,80)}">${rec}</div><div style="${P(80,0,700,720)}background:#34506E"></div>
+<div class="cr" style="${P(90,200)}">The Marigold Room · Album launch plan</div><h1 class="b" style="${P(86,230,640)}font-size:100px;font-weight:600;line-height:.95">Low Tide Hours</h1><div class="b" style="${P(90,470)}font-size:26px;font-style:italic">Ten songs, one summer, released 14 March 2027</div>`,
+`${sp}<h2 class="b" style="${P(90,60)}font-size:56px;font-weight:600">Running order</h2>
+<div style="${P(90,170,500)}"><div class="cr">Side A</div>${[['Harbour Lights','4:12'],['Salt in the Radio','3:48'],['Low Tide Hours','5:21'],['Ferry to Nowhere','3:56'],['Paper Lanterns','4:40']].map((t,i)=>tr(i+1,t[0],t[1])).join('')}</div>
+<div style="${P(680,170,500)}"><div class="cr">Side B</div>${[['Gull Choir','2:34'],['August Undertow','4:05'],['The Long Pier','6:02'],['Saltwater Letters','3:31'],['Last Light, Westward','5:18']].map((t,i)=>tr(i+6,t[0],t[1])).join('')}</div>`,
+`${sp}<h2 class="b" style="${P(90,60)}font-size:56px;font-weight:600">The first single, in numbers</h2>
+<div style="${P(90,220,1100)}display:flex;gap:90px">${[['1.4M','streams in 30 days'],['38%','of listeners saved it'],['2,000','vinyl pre-orders']].map((k,i)=>`<div><div class="b ${i==0?'mu':''}" style="font-size:96px;font-weight:600">${k[0]}</div><div style="font-size:17px;color:#C9D3DD">${k[1]}</div></div>`).join('')}</div>
+<div style="${P(90,520,800)}font-size:15px;color:#C9D3DD">Harbour Lights, released 6 November 2026. Source: distributor dashboard, 6 December 2026.</div>`,
+`${sp}<h2 class="b" style="${P(90,60)}font-size:56px;font-weight:600">Release plan</h2>
+<div style="${P(90,170,1080)}">${[['Side A','6 Nov','Single one: Harbour Lights'],['','16 Jan','Single two: The Long Pier, with the Konkan coast film'],['','14 Mar','Album out on vinyl and streaming'],['Side B','Apr to May','Eleven-city tour, starting in Goa'],['','June','Live recording at the Marigold Room']].map(r=>`<div style="display:grid;grid-template-columns:90px 150px 1fr;padding:14px 0;border-bottom:1px solid #5B7591;font-size:19px"><span class="cr" style="padding-top:4px">${r[0]}</span><span class="mu" style="font-variant-numeric:tabular-nums">${r[1]}</span><span>${r[2]}</span></div>`).join('')}</div>`,
+`${sp}<div style="${P(180,150,900)}" class="b"><span style="float:left;font-size:120px;line-height:.85;margin:8px 14px 0 0;color:#F2C14E">W</span><span style="font-size:34px;font-style:italic;line-height:1.45">e recorded it in eleven days with the windows open, and you can hear the gulls on side B if you listen for them. Nothing was fixed later that we could leave alone.</span></div><div class="cr" style="${P(180,520)}">From the sleeve essay</div>`,
+`${sp}<h2 class="b" style="${P(90,60)}font-size:56px;font-weight:600">Credits</h2>
+<div style="${P(90,180,700)}">${[['Produced by','Ines Okafor'],['Recorded by','Tom Hale'],['Mixed by','Ruth Sandoval'],['Mastered at','Coastline Mastering'],['Sleeve design','Studio Fennel'],['Release','Self-released on vinyl and digital'],['Contact','hello@marigoldroom.in']].map(c=>`<div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #5B7591"><span class="cr">${c[0]}</span><span style="font-size:17px">${c[1]}</span></div>`).join('')}</div>`
+]);
+</script></body></html>

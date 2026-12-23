@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../base.css"><script src="../kit.js"></script>
+<style>
+.slide{font-family:'Commissioner';color:#4A4945;background:#fff}
+.b{font-family:'Besley';font-weight:500;color:#121212}
+.f{position:absolute;left:72px;top:56px;width:1136px;font-size:12px;font-weight:500;color:#6E6E6E;border-bottom:1px solid #E3E3E3;padding-bottom:10px}
+.pg{position:absolute;right:56px;bottom:26px;font-size:11px;color:#6E6E6E}
+.sw{background:linear-gradient(transparent 0,transparent 0);position:relative;display:inline}
+</style></head><body>
+<script type="application/json" id="meta">{"captions":["Cover (form header)","Business problem","Insight","Proposition","Tone","Deliverables"],
+"desc":"An agency creative brief walked through as slides. Each slide is one field of the brief, answered in a sturdy serif, and the single-minded proposition is the only thing in the whole deck with a highlighter swipe.",
+"mode":"Light","palette":{"bg":"#FFFFFF","surface":"#FFFFFF","border":"#E3E3E3","accent":"#FFF04D","soft":"#FFF9C2","onAccent":"#121212","heading":"#121212","body":"#4A4A4A","muted":"#6E6E6E"},
+"series":["#121212","#6E6E6E","#BDBDBD","#FFF04D"],"roles":[["Besley","answers and headlines"],["Commissioner","field labels and body"]]}</script>
+<script>
+const f=t=>`<div class="f">${t}</div>`;const pg=n=>`<div class="pg">${n}</div>`;
+render([
+`<div style="${P(72,70,1136)}border-top:2px solid #121212;border-bottom:1px solid #E3E3E3;padding:14px 0;display:flex;justify-content:space-between;font-size:13px"><span>Monsoon Tea Co. · Creative brief</span><span>Brief v2, approved 4 December 2026</span></div>
+<div class="b" style="${P(72,190)}font-size:80px;line-height:1">Slow Mornings</div><div style="${P(76,290)}font-size:20px">Spring 2027 brand campaign, loose-leaf range</div>
+<div style="${P(72,470,1136)}display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-top:1px solid #121212">${[['Client lead','Farah Kapadia'],['Agency team','Strategy, copy, art direction, production'],['Budget','₹1.8 crore, all media'],['Live date','1 March 2027']].map(x=>`<div style="padding:14px 16px 14px 0;border-right:1px solid #E3E3E3"><div style="font-size:12px;color:#6E6E6E">${x[0]}</div><div class="b" style="font-size:20px;margin-top:6px">${x[1]}</div></div>`).join('')}</div>${pg(1)}`,
+`${f('01 · What is the business problem?')}<div class="b" style="${P(72,120,1050)}font-size:40px;line-height:1.2">Loose-leaf sales have been flat for two years because buyers under 35 see it as a ritual they have no time for.</div>
+<div style="${P(72,380,1136)}display:grid;grid-template-columns:1fr 60px 1fr;border-top:1px solid #E3E3E3;padding-top:22px"><div><div style="font-size:12px;color:#6E6E6E">Where they are now</div><div class="b" style="font-size:30px;margin-top:10px;line-height:1.25">A fussy routine for people with an empty Sunday</div></div><div style="font-size:30px;text-align:center;padding-top:28px">→</div><div><div style="font-size:12px;color:#6E6E6E">Where we want them</div><div class="b" style="font-size:30px;margin-top:10px;line-height:1.25;font-style:italic">Four minutes on a weekday that belong to nobody else</div></div></div>${pg(2)}`,
+`${f('04 · What is the insight?')}<div class="b" style="${P(72,170,1080)}font-size:56px;line-height:1.15">The kettle is the only appliance in the house that makes you wait, and people secretly like it.</div>
+<div style="${P(72,480,700)}font-size:15px;line-height:1.6">From 22 home interviews in Pune and Bengaluru, November 2026. 17 of 22 described the boil as the one pause in their morning they do not try to fill.</div>${pg(4)}`,
+`${f('05 · What is the single-minded proposition?')}<div class="b" style="${P(72,230,1100)}font-size:80px;line-height:1.1">The kettle is the only meeting you can't be <span style="position:relative;white-space:nowrap"><span style="position:absolute;left:-8px;right:-10px;top:14px;bottom:4px;background:#FFF04D;opacity:.85;transform:skewX(-2deg) rotate(-1deg);z-index:0"></span><span style="position:relative">late for.</span></span></div>${pg(5)}`,
+`${f('07 · What is the tone?')}${[['Unhurried','Pour, wait, and we will talk after.'],['Dry','No new year, no new you. Just tea.'],['Warm','The pot is still hot if you want a second cup.']].map((t,i)=>`<div style="${P(72,130+i*150,1136)}display:grid;grid-template-columns:320px 1fr;border-top:1px solid #E3E3E3;padding-top:24px"><div class="b" style="font-size:44px">${t[0]}</div><div class="b" style="font-size:24px;font-style:italic;color:#4A4A4A;padding-top:12px">${t[1]}</div></div>`).join('')}${pg(7)}`,
+`${f('09 · Mandatories and deliverables')}<div style="${P(72,120,1136)}">${table([['Deliverable','Format','Channel','Due','Owner'],['Hero film','30s and 15s','Connected TV, YouTube','10 Feb','Rhea (AD)'],['Morning series','6 × 9:16 video','Instagram, Reels','15 Feb','Tanvi (copy)'],['Pack wrap','Limited tin, 3 designs','Retail','1 Feb','Studio'],['Out of home','Metro station takeover','Mumbai, Pune','24 Feb','Media team'],['Search and shop','Product listing refresh','Amazon, own site','20 Feb','Ecommerce']],{col:'#121212',hcol:'#6E6E6E',rule:'1px solid #E3E3E3',fs:17,pad:'14px 16px 14px 0'})}</div>
+<div style="${P(72,560,1136)}font-size:14px;line-height:1.6">Mandatories: the leaf logo on every frame, the 4-minute brew line on pack, no stock photography, Hindi and English cuts for film.</div>${pg(9)}`
+]);
+</script></body></html>
