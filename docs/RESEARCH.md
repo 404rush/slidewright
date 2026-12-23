@@ -1,6 +1,6 @@
 # Style research notes
 
-These are the sources and the rules taken from each one for the 34 style prompts. Each prompt turns a movement's defining traits into px, hex and font rules, and each avoid list bans the cliché or IP that the style tends to attract.
+These are the sources and the rules taken from each one for the 48 style prompts. The first 34 are in the sections below. The 14 added to reach 200 themes have their own section at the end. Each prompt turns a movement's defining traits into px, hex and font rules, and each avoid list bans the cliché or IP that the style tends to attract.
 
 ## What's trending in 2026
 
